@@ -1,0 +1,71 @@
+<html>
+<head>
+<title>Anytrim Control Help</title>
+</head>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+	<p>Subpage of <A HREF="v3_motorsport_menu.html"><b>Motorsport menu</b></A> 
+	</p>
+	<p><b>Anytrim Control</b><br>
+	</p>
+	<p>Anytrim is a tool to trim different functions from several input sources, the available input sources are:
+	</p>
+	<p>
+	<ul>
+	<li><b>MCP3208 ch0-ch7:</b> normal analog input channel 0-7.
+	<li><b>MAP:</b> Manifold pressure
+	<li><b>FPR ch1-ch7:</b> fuel pressure across injectors (Only using VEMS provided 700 KPa absolute sensor) with MAP signal subtracted internally from fuel pressure sensor at selected ch number.
+	<li><b>Speed input 1 or 2:</b> Wheel speed signal from the first of the second sensor; In case of trimming for a Flex Fuel application one of these (preferably wheelspeed 2) can optionally be used to sample sensors with frequency outputs (like the Continental 13577394-Fuel Composition Sensor)
+	<li><b>Speed1-Speed2:</b> Wheel speed 1 (usually front wheels) substracted by Wheel speed 2 (usually rear wheels), usefull for wheelslip based corrections (for instance boost/ign advance) based on absolute difference
+	<li><b>Speed1/Speed2:</b> Wheel speed 1 divided by Wheelspeed 2, usefull for wheelslip based corrections based on relative (ratio) difference.
+	<li><b>Launchtime:</b> the time (in seconds with 0.1s resolution) since last deactivation of launch control input.
+	<li><b>Launchtime + 50% TPS:</b> counts the same as Launchtime, but only activates trim when TPS > 50%.
+	<li><b>CLT:</b> Coolant temperature
+	<li><b>MAT:</b> Manifold air temperature
+	<li><b>TPS:</b> Throttle position
+	<li><b>VBATT:</b> Battery voltage
+	<li><b>EGT1:</b> Exhaust gas temperature 1
+	<li><b>EGT2:</b> Exhaust gas temperature 2
+	<li><b>SecTPos:</b> Secondary trigger postition
+	<li><b>ThirdTPos:</b> Third trigger postition
+	<li><b>SecTPos-Target:</b> SecTrigPos substracted by Camshaft inlet target, effectively camshaft intake difference from target; usefull for slight fuel and/or ingition adjustments when cam is on transition to target
+	<li><b>ThirdTPos-Target:</b> ThirdTrigPos substracted by Camshaft exhaust target, effectively camshaft exhaust difference from target; usefull for slight fuel and/or ingition adjustments when cam is on transition to target
+	</ul>
+	</p>
+	<p>
+	All 5 anytrim functions have a seperate 17 point adjustable trim curve which depends on chosen mode therefore always set the correct mode before editing the curve.
+	</p>
+	<p>
+	Anytrim trim capabilites per channel:
+	</p>
+	<p>
+	<ul>
+		<li><b>Anytrim 1:</b> fuel, lambda, cranking pulsewidth, launch rpm(add)
+		<li><b>Anytrim 2:</b> fuel, lambda, cranking pulsewidth, boost target(multiplicative), boost target(additive), boost reference DC (additive)
+		<li><b>Anytrim 3:</b> lambda, spark, cranking pulsewidth, adjustable fuel-cut rpm(add), redline rpm (add)
+		<li><b>Anytrim 4:</b> boost target(multiplicative), boost target(additive), boost reference DC (additive), adjustable fuel-cut rpm(add), redline rpm (add)
+		<li><b>Anytrim 5:</b> spark, launch rpm(add), adjustable fuel-cut rpm(add), redline rpm (add)
+	</ul>
+	</p>
+	<p>
+	The different trim functions are able to scale the variables within the following range:
+	</p>
+	<p>
+	<ul>
+		<li><b>Fuel trim:</b> from 78 % to 178 %
+		<li><b>Lambda target trim:</b> from 57 % to 141 %
+		<li><b>Cranking pulsewidth:</b> from 0% to 697%
+		<li><b>Launch rpm trim (additive):</b> from 0 RPM to 25500 RPM
+		<li><b>Boost target trim (mult):</b> from 0 % to 199 %
+		<li><b>Boost target trim (add):</b> from -256 Kpa to +254 Kpa
+		<li><b>Boost ref DC trim (add):</b> from -100 DC% to +100 DC%
+		<li><b>Spark trim:</b> from -32 Deg to +32 Deg (positive is higher ignition advance, negative is retard) 
+		<li><b>Adjustable Fuel-Cut rpm trim (add):</b> from -8192 RPM to +8128 RPM (redline rpm hard and soft unaffected)
+		<li><b>Redline rpm trim (add):</b> from -12800 RPM to +12700 RPM (both hard (fuel/ignition) and soft limit (ignition) adjusted with the same offset)
+	</ul>
+	</p>
+	<p>
+	<b>Lambda, Launch and Cranking pulsewidth can trimmed by only one Anytrim control at the same time (if you enable it multiple times, the first function will take action).</b>
+	</p>
+	</font></body>
+</html>

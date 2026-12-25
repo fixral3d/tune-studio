@@ -1,0 +1,29 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../main/gauges.html"><b>Gauges</b></A> </p><br>
+		<p></p><b>Expression Grid<br></b>
+
+This widget helps to understand and verify how the ECU calculates complex controller data (by model).<br>
+
+Components of the widget:<br>
+
+		<p></p><img src="../images/expression_grid.png"></img>
+<ul>
+<li>1: functions: name of functions which used while calculating
+<li>2: RT values: real-time result (sent by the ECU)
+<li>3: sub value: subresult of the function
+<li>4: operation: the way how the next result calculated (for example: sub value: 3, previous result: 15, operation is "-=", then next result will be 15 - 3 = 12)
+<li>5: calculations: result of the line
+<li>6: link: direct link to dialog
+<li>7: inactive line: some calculations work differently with different configurations, these lines are not used at this time.
+<ul><li><i>	note: (link may show where to enable it)</i>
+</ul>
+<li>8: Note: this icon means that some calculation can't be made by model, or there is some special note to this line. Click on it for more details.
+<li>9: Vt result: the final result of the calculation done by VemsTune
+<li>10: ECU result: the real-time data calculated by the ECU (not every time available, if modul is disabled or was not sent by RT)
+<li>11: Difference: difference between the results, it derives from calculation differences, and resolution differences
+</ul>
+	</font>
+	</BODY>
+</HTML>

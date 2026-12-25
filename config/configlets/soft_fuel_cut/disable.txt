@@ -1,0 +1,4 @@
+softcut_rpm1=FF
+softcut_rpm2=FF
+softcut_cut=FF
+softcut_enrich=00

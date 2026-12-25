@@ -1,0 +1,42 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+	<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A>
+	</p>
+	<p>
+	<b>Alpha-n/Speed Density settings<br></b>
+	</p><br>
+
+	<ul>
+	<li><b>VE table control startegy:</b> 
+	To configure VE table with TPS or MAP.<br>
+	
+	<li><b>MAP Sensor Connection:</b>
+	Choose if MAP hose is connected before or after throttle.<br>
+	<ul>
+	<li><b><i>After</i></b>, MAP lower than barometric pressure will be ignored in fuel calculation.
+	<li><b><i>Before</i></b>, MAP will be included in calculations.</li>
+	</ul><br>
+
+	<li><b>Ign+Lambda table Y axis:</b> 
+	To configure Ignition and Lambda table with TPS or MAP.<br>
+	For Alpha-N with boost compensation, use kPa.<br>
+	
+	<li><b>Ign+Lambda Kpa use:</b> 
+	For Alpha-N with boost compensation on firmware >= 1.2.32 a new Y axis using calculated load is available which 
+	smooths out the transitions when using ITB's VE(Alpha-N) and Turbo, normal users use KPA (or TPS)
+	<ul>
+	<li><b><i>kPa</i></b>, Kpa (or TPS depending on Hybrid MAP/TPS threshold) as Y axis on Ignition and Lambda table.
+	<li><b><i>Load</i></b>, Calculated load (airflow) as Y axis on Ignition and Lambda table.</li>
+	</ul><br>
+	
+	<li><b>Table lookup threshold:</b>
+	With Alpha-N (TPS) control strategy and Ign+Lambda table Y axis = kPa, you can choose to use TPS on the lower range below this pressure threshold.
+	<ul>
+	<li><b><i>110 kPa:</i></b> 0-100 in table Y-axis uses TPS, 110 and above uses kPa. 100-109 will use the same value as 100% TPS.
+	<li><b><i>0 kPa:</i></b> Use only kPa for ignition and lambda tables.<br>
+	</ul><br>
+	</ul>
+	
+</font></BODY>
+</HTML>

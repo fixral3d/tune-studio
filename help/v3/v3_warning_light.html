@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+	<TITLE>Warning Light Help</TITLE>
+</HEAD>
+<BODY bgcolor="#FCFCFC" text="#222">
+<font face="Arial">
+<P>Subpage of <A HREF="v3_outputs_menu.html"><B>Outputs
+menu</B></A></P>
+<P><B>Warning light</B> 
+</P>
+<P>Warning light, sometimes called
+Check Engine Light (CEL) has the purpose of signaling several
+potential warning conditions to the user with the aim of informing
+the user and protecting the engine from damage.</P>
+<P>Warning light can be in several
+modes, when multiple conditions are active at the same time, the
+highest takes precedence.</P>
+<P><B>Warning modes</B> appearing in
+order of priority:<br></P>
+<UL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>iButton
+	anti-theft armed/disarmed indicator</B>
+	when iButton anti-theft is enabled (see ecu calibrations / safety
+	mode) and the correct iButton has not yet been recognized the
+	warning light will blink slowly (around 2Hz frequency) indicating
+	that security is still active. Once the correct iButton is
+	recognized the armed/disarmed indicator is disabled which allows the
+	next condition to take precedence. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Engine
+	overheated warning</B> when engine coolant temperature is higher
+	than warning coolant temperature setting, the check engine light
+	will light continuously (only when the condition remains valid). 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Trigger
+	error warning</B> when a trigger error condition is present and
+	signaling of this error is enabled with trigger error activate
+	warning light setting, each trigger error will light up warning
+	light for 1.5 seconds 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Electronic
+	throttle control signal mismatch error</B> (either tps or pps) when
+	the ETC control code error counter has seen a signal mismatch more
+	than 10 times it triggers warning light continuously, if the error
+	persists and counter runs up more, eventually ETC control will be
+	shutdown. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Generic
+	check engine light</B> this function will light up CEL before
+	cranking, if rpm goes above cranking threshold CEL will turn of.
+	Additionally this function informs the user of FLOOD_CLEAR condition
+	(tps above 70% during cranking shuts of injectors to allow to clear
+	flooded engine) and MAP signal unexpectedly low value (below 80kpa)
+	by flashing warning light fast (5Hz). 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Exhaust
+	gas temperature to high</B> when engine is running, if temperature
+	of the first egt input goes above warning light egt value warning
+	light will light continuously (only when the condition remains
+	valid). 
+	</P>
+	<LI><P><B>ADC input higher or lower
+	than value</B> this function allows checking if sensor value over XX
+	or below XX, all sampled ADC channels can be selected. To disable
+	this function select &quot;below&quot; with adc value 0.00v. When
+	condition is true it will light check engine light continuously
+	(only when the condition remains valid).
+	</P>
+</UL>
+<P><B>Some warning light checks are
+only evaluated when engine rpm is above minimum rpm AND engine map is
+above minimum kpa:</B><br></P>
+<UL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Knock
+	signaling</B> when the advanced knock
+	detection system detects a knock event and signaling of this
+	condition is enabled, it will flash the check engine light fast
+	(5Hz) for 1 second, every consecutive knock event extends this flash
+	time by 1 additional second with a maximum of 5 seconds (length can
+	be used to judge the severity of the amount of knock) if knock
+	persists the check engine light will flash continuously (only when
+	the condition remains valid). 
+	</P>
+	<LI><P><B>Measured lean lambda</B>
+	when the measured lambda is leaner than desired lambda target by
+	amount &quot;lean threshold&quot; this will light check engine light
+	continuously (only when the condition remains valid). After a fuel
+	cut, overrun or accel condition this is not evaluated for &quot;skip
+	time after fuel resume&quot; seconds. This function is only active
+	when wideband control is used. 
+	</P>
+</UL>
+<P><B>Settings:</B><br>
+</P>
+<UL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Light
+	at cranking</B>: Enables/disables Generic check engine light
+	function 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Minimum
+	RPM</B>: Minimum RPM for activation of functions (above) with rpm
+	condition (both conditions need to be true for enable) 
+	</P>
+	<LI><P><B>Minimum MAP</B>: Minimum
+	MAP value for activation of functions (above) with MAP condition
+	(both conditions need to be true for enable) 
+	</P>
+</UL>
+<P><B>Values:</B><br>
+</P>
+<UL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Knock</B>:
+	Enables/disables Knock signaling
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>ADC
+	Channel</B>: Selection of ADC channel either internal or external
+	for value evaluation 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>ADC
+	Direction</B>: Enable warning light if value above or below set
+	value 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>ADC
+	Value</B>: Evaluation threshold voltage, to disable ADC warning
+	light set &quot;below&quot;, 0.00v. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>EGT</B>:
+	EGT threshold for Exhaust gas temperature to high warning. 
+	</P>
+	<LI><P><B>Coolant Temp</B>: Coolant
+	threshold for Engine overheated warning 
+	</P>
+</UL>
+<P><B>Lambda:</B><br> 
+</P>
+<UL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Lean
+	Threshold</B>: Lean threshold for Measured lean lambda warning light
+	function, to disable set a very high (max) allowed deviance 
+	</P>
+	<LI><P><B>Skip time after
+	fuel-resume</B>: Skip time for Measured lean lambda warning light
+	function 
+	</P>
+</UL>
+<P><B>Trigger error:</B><br> 
+</P>
+<UL>
+	<LI><P><B>Trigger Error</B>:
+	Enable/disable Trigger error detector warning light function
+	</P>
+</UL>
+<P><B>Output channel:</B> 
+</P>
+<UL>
+	<LI><P><B>Enable/Channel name</B>:
+	Select output channel to assign to warning light function, choose
+	output from <I>Outputs / Assign output channels</I> menu. 
+	</P>
+</UL>
+</font>
+</BODY>
+</HTML>

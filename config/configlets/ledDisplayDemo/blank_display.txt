@@ -1,0 +1,8 @@
+display_mask=00
+segment0=00
+segment1=00
+segment2=00
+segment3=00
+segment4=00
+segment5=00
+segment6=00

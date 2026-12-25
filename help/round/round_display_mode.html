@@ -1,0 +1,28 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="round_display_menu.html"><b>Display Menu</b></A> </p>
+		<p><b>Display mode settings</b><br>
+		The Round unit can display several information. The button (if enabled, see <A HREF="round_analog_input_settings.html">button threshold</A>) can switch between 8 slots.
+		Each slots is an array of settings, what to show on the upper and lower display. These are configurable (display mode dialog).
+<br>
+
+<HR>
+	<b>New mode: Blank display, for "night-cruising"</b><br>
+
+<UL>
+    <LI> <b>NO-Aim version:</b>
+	<UL>
+ 	<LI> select blank.x for any slot (in display mode menu) - Round goes blank except only one dot (fixed dot position)
+	<LI> OR select blank c0 .. c4 (in display mode menu) for any slot. Set the dot position in aim custom settings (adjustable dot position)
+	</UL>
+    <LI> <b>Aim version:</b>
+	<UL>
+	<LI> select for example "custom aim 3" (or other 0..4) (in display mode menu) for any slot
+	<LI> AND (in aim custom settings menu), "custom 3 mul" = 0. Zero multiplier has special meaning: blank.
+	<LI> set "custom 3 dot position"
+	</UL>
+</UL>
+		</p>
+	</font></BODY>
+</HTML>

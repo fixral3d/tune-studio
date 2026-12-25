@@ -1,0 +1,17 @@
+mat_curve[0]=FE
+mat_curve[1]=C7
+mat_curve[2]=AD
+mat_curve[3]=9F
+mat_curve[4]=93
+mat_curve[5]=8B
+mat_curve[6]=83
+mat_curve[7]=7C
+mat_curve[8]=76
+mat_curve[9]=70
+mat_curve[A]=6A
+mat_curve[B]=64
+mat_curve[C]=5D
+mat_curve[D]=55
+mat_curve[E]=4D
+mat_curve[F]=44
+mat_curve[G]=3C

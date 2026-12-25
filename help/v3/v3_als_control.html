@@ -1,0 +1,32 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_motorsport_menu.html"><b>Motorsport menu</b></A> </p><br>
+		<p><b>Als control</b>
+
+
+Advanced AntiLagSystem 
+<ul>
+<li><b>Input channel</b>: Specify ALS activation switch. Use onboard connector (SDA) or A/D converter input channel with pullup resistor, and a switch to ground.
+<li><b>ETC ALS TPS Used</b>: When ETC control is enabled the active ALS TPS variable is selectable either TPS or PPS1. If using the ETC to add the extra air choose PPS1.
+<li><b>Maximum fuel enrichment</b>: Percentage of fuel enrichment below 'Decrease start TPS'
+<li><b>Maximum retard</b>: Value to reduce ignition advance below 'Decrease start TPS'
+<li><b>Maximum cut level</b>: Spark cut level below 'Decrease start TPS'
+<ul>
+	<li>All ALS effects fades out over their specific 'Decrease end TPS'
+</ul>
+<li><b>ALS igncut & retard RPMs</b>: Fade-in (low) RPM ranges. Igncut and retard values below specific rpm1 are zeroed, and over the rpm2, get the full tps based effect.
+<li><b>Deactivation time</b>: If the given time passed the ALS function turns off. If set to zero ALS will turn on when input activated. 
+<li><b>Deactivation EGT</b>: Maximum exhaust temperature. ALS will be disabled if EGT is over this limit.
+<ul>
+	<li>At least one of the above two safety variables MUST be configured, or you might kill the exhaust system!
+</ul>
+<li><b>Reactivation minimum TPS</b>: Over this value, countdown timer constantly resetted to 'Deactivation time'.
+<li><b>Throttle kicker solenoid</b>: Set the output channel for the throttle opener solenoid.
+<br>Solenoid will be switched on by V3 while ALS is active, but disabled over 'Decrease end TPS', set on retarding.
+<!--<br>Currently solenoid will be always-on, if the one hundredth of 'Decrease start TPS' set at spark cutting is an odd number. E.g. 2100, because 21 is an odd number.-->
+</ul>
+		</p>
+
+	</font></BODY>
+</HTML>

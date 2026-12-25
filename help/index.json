@@ -1,0 +1,837 @@
+[
+{
+"t": "Intro",
+"p": "main/intro.html",
+"d": 0
+},
+{
+"t": "Gauges",
+"p": "main/gauges.html",
+"d": 0
+},
+{
+"t": "Expression Grid",
+"p": "gauges/expression_grid.html",
+"d": 1
+},
+{
+"t": "Multi Graph",
+"p": "gauges/multigraph.html",
+"d": 1
+},
+{
+"t": "Flags",
+"p": "gauges/flags.html",
+"d": 1
+},
+{
+"t": "Custom expression gauge",
+"p": "gauges/customvaluegauge.html",
+"d": 1
+},
+{
+"t": "TableEditor",
+"p": "gauges/table_editor.html",
+"d": 1
+},
+{
+"t": "TableMapper",
+"p": "gauges/table_mapper.html",
+"d": 1
+},
+{
+"t": "Gauge-groups",
+"p": "main/gauge_groups.html",
+"d": 0
+},
+{
+"t": "Main Dialogs",
+"p": "main/dialogs.html",
+"d": 0
+},
+{
+"t": "File menu",
+"p": "main/file_menu.html",
+"d": 1
+},
+{
+"t": "Open Vems files",
+"p": "main/file/open_vems_files.html",
+"d": 2
+},
+{
+"t": "Upload Advanced (to table A and B)",
+"p": "main/file/upload_advanced.html",
+"d": 2
+},
+{
+"t": "Password protection",
+"p": "main/file/v3password.html",
+"d": 2
+},
+{
+"t": "View menu",
+"p": "main/view_menu.html",
+"d": 1
+},
+{
+"t": "Toolbars",
+"p": "main/view/toolbars.html",
+"d": 2
+},
+{
+"t": "Layout",
+"p": "main/view/layout.html",
+"d": 2
+},
+{
+"t": "Gauge groups",
+"p": "main/view/gauge_groups.html",
+"d": 2
+},
+{
+"t": "Editors",
+"p": "main/view/editors.html",
+"d": 2
+},
+{
+"t": "Add new symbol descriptor",
+"p": "main/view/add_new_symbol_descriptor.html",
+"d": 3
+},
+{
+"t": "Tools menu",
+"p": "main/tools_menu.html",
+"d": 1
+},
+{
+"t": "Live VE analyze",
+"p": "main/tools/live_analyzer.html",
+"d": 2
+},
+{
+"t": "IAC pid control panel",
+"p": "main/tools/iac_pic_control.html",
+"d": 2
+},
+{
+"t": "Analyze/record trigger log",
+"p": "main/tools/triggerlog.html",
+"d": 2
+},
+{
+"t": "Trigger play",
+"p": "main/tools/playtrigger.html",
+"d": 2
+},
+{
+"t": "Preferences Menu",
+"p": "main/preferences_menu.html",
+"d": 1
+},
+{
+"t": "ECU Communication Dialog Overview",
+"p": "main/preferences/ecu_comm_overview.html",
+"d": 2
+},
+{
+"t": "ECU Communication Dialog",
+"p": "main/preferences/ecu_comm_dialog.html",
+"d": 3
+},
+{
+"t": "ECU Communication over TCP",
+"p": "main/preferences/ecu_serialovertcp.html",
+"d": 3
+},
+{
+"t": "GPS Communication Dialog",
+"p": "main/preferences/gps_comm_dialog.html",
+"d": 2
+},
+{
+"t": "Automatic file updates (description and settings)",
+"p": "main/preferences/automaticupdates.html",
+"d": 2
+},
+{
+"t": "Hotkey config",
+"p": "main/preferences/hotkeys.html",
+"d": 2
+},
+{
+"t": "Round",
+"p": "main/round.html",
+"d": 0
+},
+{
+"t": "Dialogs",
+"p": "round/round_dialogs.html",
+"d": 1
+},
+{
+"t": "Display menu",
+"p": "round/round_display_menu.html",
+"d": 2
+},
+{
+"t": "Main Display Settings",
+"p": "round/round_main_display_settings.html",
+"d": 3
+},
+{
+"t": "Display Settings",
+"p": "round/round_display_settings.html",
+"d": 3
+},
+{
+"t": "Display Peak Hold Settings",
+"p": "round/round_display_peak_hold_settings.html",
+"d": 3
+},
+{
+"t": "Display Demo",
+"p": "round/round_display_demo.html",
+"d": 3
+},
+{
+"t": "Display Mode",
+"p": "round/round_display_mode.html",
+"d": 3
+},
+{
+"t": "Aim custom settings",
+"p": "round/round_aim_custom_settings.html",
+"d": 3
+},
+{
+"t": "Analog menu",
+"p": "round/round_analog_menu.html",
+"d": 2
+},
+{
+"t": "Analog input settings",
+"p": "round/round_analog_input_settings.html",
+"d": 3
+},
+{
+"t": "Analog output",
+"p": "round/round_analog_output.html",
+"d": 3
+},
+{
+"t": "Analog input curve",
+"p": "round/round_analog_input_curve.html",
+"d": 3
+},
+{
+"t": "Advanced menu",
+"p": "round/round_advanced_menu.html",
+"d": 2
+},
+{
+"t": "Wideband Settings",
+"p": "round/round_wideband_settings.html",
+"d": 3
+},
+{
+"t": "Wideband Controller PID",
+"p": "round/round_wideband_controller_pid.html",
+"d": 3
+},
+{
+"t": "Egt input settings",
+"p": "round/round_egt_input_settings.html",
+"d": 3
+},
+{
+"t": "Rpm input settings",
+"p": "round/round_rpm_input_settings.html",
+"d": 3
+},
+{
+"t": "Boost Control menu",
+"p": "round/round_boostcontrol_menu.html",
+"d": 2
+},
+{
+"t": "Boost/Idle/Lambda settings",
+"p": "round/round_boost_idle_lambda_settings.html",
+"d": 3
+},
+{
+"t": "reference DC curve",
+"p": "round/round_reference_dc_curve.html",
+"d": 3
+},
+{
+"t": "Boost target curve",
+"p": "round/round_boost_target_curve.html",
+"d": 3
+},
+{
+"t": "Idle target curve",
+"p": "round/round_idle_target_curve.html",
+"d": 3
+},
+{
+"t": "Lambda target curve",
+"p": "round/round_lambda_target_curve.html",
+"d": 3
+},
+{
+"t": "Aim",
+"p": "main/aim.html",
+"d": 1
+},
+{
+"t": "Round Control Loop",
+"p": "round/round_control_loop.html",
+"d": 1
+},
+{
+"t": "Round Hardware",
+"p": "round/round_hardware.html",
+"d": 1
+},
+{
+"t": "V3",
+"p": "main/v3.html",
+"d": 0
+},
+{
+"t": "Dialogs",
+"p": "v3/v3_dialogs.html",
+"d": 1
+},
+{
+"t": "Base Setup",
+"p": "v3/v3_base_setup_menu.html",
+"d": 2
+},
+{
+"t": "Engine setup",
+"p": "v3/v3_engine_setup.html",
+"d": 3
+},
+{
+"t": "Alpha-N/Speed Density settings",
+"p": "v3/v3_alphan_settings.html",
+"d": 3
+},
+{
+"t": "Primary trigger settings",
+"p": "v3/v3_primary_trigger_settings.html",
+"d": 3
+},
+{
+"t": "Trigger Settings Visual",
+"p": "v3/v3_primary_trigger_settings_visual.html",
+"d": 3
+},
+{
+"t": "Secondary trigger settings",
+"p": "v3/v3_secondary_trigger_settings.html",
+"d": 3
+},
+{
+"t": "Trigger reference Tooth table",
+"p": "v3/v3_reference_trigger_tooth.html",
+"d": 3
+},
+{
+"t": "Injector settings",
+"p": "v3/v3_injector_settings.html",
+"d": 3
+},
+{
+"t": "Injector outputs",
+"p": "v3/v3_injector_outputs.html",
+"d": 3
+},
+{
+"t": "Injector trim",
+"p": "v3/v3_injector_trim.html",
+"d": 3
+},
+{
+"t": "Injector angle curve",
+"p": "v3/v3_injector_angle.html",
+"d": 3
+},
+{
+"t": "Ignition settings",
+"p": "v3/v3_ignition_settings.html",
+"d": 3
+},
+{
+"t": "Ignition outputs",
+"p": "v3/v3_ignition_outputs.html",
+"d": 3
+},
+{
+"t": "Ignition outputs dual",
+"p": "v3/v3_ignition_outputs_dual.html",
+"d": 3
+},
+{
+"t": "Ignition outputs visual",
+"p": "v3/v3_ignition_outputs_visual.html",
+"d": 3
+},
+{
+"t": "Cyl separated spark delay",
+"p": "v3/v3_spark_delay.html",
+"d": 3
+},
+{
+"t": "Gear or Speed dependent Spark retard",
+"p": "v3/v3_g_s_fix_retard.html",
+"d": 3
+},
+{
+"t": "Wideband settings",
+"p": "v3/v3_wideband_settings.html",
+"d": 3
+},
+{
+"t": "Injector staging",
+"p": "v3/v3_injector_staging.html",
+"d": 3
+},
+{
+"t": "Rev limit/ Overrun/ Safety",
+"p": "v3/v3_rev_limit.html",
+"d": 3
+},
+{
+"t": "Partial Fuelcut Idle control",
+"p": "v3/v3_partial_idle.html",
+"d": 4
+},
+{
+"t": "Adjustable Fuel Cut",
+"p": "v3/v3_soft_fuel_cut.html",
+"d": 3
+},
+{
+"t": "Ego closed loop control",
+"p": "v3/v3_ego_control.html",
+"d": 3
+},
+{
+"t": "ECU calibration",
+"p": "v3/v3_ecu_calibration.html",
+"d": 3
+},
+{
+"t": "Speed sensor",
+"p": "v3/v3_speed_sensor.html",
+"d": 3
+},
+{
+"t": "Config/Table switching",
+"p": "v3/v3_config_switch.html",
+"d": 3
+},
+{
+"t": "Electronic throttle control",
+"p": "v3/v3_electronic_throttle_control.html",
+"d": 3
+},
+{
+"t": "Tuning",
+"p": "v3/v3_tuning_menu.html",
+"d": 2
+},
+{
+"t": "Acceleration enrichment",
+"p": "v3/v3_acceleration_enrichment.html",
+"d": 3
+},
+{
+"t": "Starting / Idle",
+"p": "v3/v3_starting_idle_menu.html",
+"d": 2
+},
+{
+"t": "Priming, Cranking, Afterstart Setup",
+"p": "v3/v3_cranking.html",
+"d": 3
+},
+{
+"t": "Idle Control Setting",
+"p": "v3/v3_idle_control_menu.html",
+"d": 3
+},
+{
+"t": "Idle Control General",
+"p": "v3/v3_idle_settings.html",
+"d": 4
+},
+{
+"t": "Idle Control, PID",
+"p": "v3/v3_idle_pid.html",
+"d": 4
+},
+{
+"t": "Idle AC Control",
+"p": "v3/v3_idle_ac.html",
+"d": 4
+},
+{
+"t": "Idle Control, Ign. Advance",
+"p": "v3/v3_idle_ignition.html",
+"d": 4
+},
+{
+"t": "Idle Control, Spark-Cut Based",
+"p": "v3/v3_idle_spark_cut.html",
+"d": 4
+},
+{
+"t": "Idle PWM Hardware Settings",
+"p": "v3/v3_idle_pwm_hardware.html",
+"d": 4
+},
+{
+"t": "Idle Stepper Hardware Settings",
+"p": "v3/v3_idle_stepper_hardware.html",
+"d": 4
+},
+{
+"t": "Idle Cranking / Reference Curve",
+"p": "v3/v3_idle_cranking.html",
+"d": 4
+},
+{
+"t": "Boost Control",
+"p": "v3/v3_boost_control_menu.html",
+"d": 2
+},
+{
+"t": "Boost control PID",
+"p": "v3/v3_boost_control_pid.html",
+"d": 3
+},
+{
+"t": "Secondary PWM settings",
+"p": "v3/v3_alternate_boostcontrol_settings.html",
+"d": 3
+},
+{
+"t": "Outputs",
+"p": "v3/v3_outputs_menu.html",
+"d": 2
+},
+{
+"t": "Assign output channels",
+"p": "v3/v3_output_channels_visual.html",
+"d": 3
+},
+{
+"t": "Misc Output Settings",
+"p": "v3/v3_misc_output_settings.html",
+"d": 3
+},
+{
+"t": "WOT/ Rpm actuators",
+"p": "v3/v3_wot_rpm.html",
+"d": 3
+},
+{
+"t": "Fan/ Water pump/ Fuelpump",
+"p": "v3/v3_fan_water_pump.html",
+"d": 3
+},
+{
+"t": "Display settings",
+"p": "v3/v3_display_settings.html",
+"d": 3
+},
+{
+"t": "LCD pages",
+"p": "v3/v3_lcd_pages.html",
+"d": 3
+},
+{
+"t": "Tach/ BoostGauge",
+"p": "v3/v3_tach_boostgauge.html",
+"d": 3
+},
+{
+"t": "Warning light",
+"p": "v3/v3_warning_light.html",
+"d": 3
+},
+{
+"t": "Motorsports",
+"p": "v3/v3_motorsport_menu.html",
+"d": 2
+},
+{
+"t": "Shift cut settings",
+"p": "v3/v3_shiftcut_settings.html",
+"d": 3
+},
+{
+"t": "Als control",
+"p": "v3/v3_als_control.html",
+"d": 3
+},
+{
+"t": "N2O control",
+"p": "v3/v3_n2o.html",
+"d": 3
+},
+{
+"t": "Trans Brake Creep",
+"p": "v3/v3_transbrakecreep.html",
+"d": 3
+},
+{
+"t": "Launch control",
+"p": "v3/v3_launch_control.html",
+"d": 3
+},
+{
+"t": "Launch RPM curve",
+"p": "v3/v3_launch_curve.html",
+"d": 3
+},
+{
+"t": "Anytrim control",
+"p": "v3/v3_anytrim_control.html",
+"d": 3
+},
+{
+"t": "Rotary Trailing Spark curve",
+"p": "v3/v3_rotary_trailing_curve.html",
+"d": 3
+},
+{
+"t": "Camshaft angle control",
+"p": "v3/v3_camshaft_angle_control.html",
+"d": 3
+},
+{
+"t": "ECU logger",
+"p": "v3/v3_ecu_logger_menu.html",
+"d": 2
+},
+{
+"t": "ECU Log settings",
+"p": "v3/v3_ecu_logger.html",
+"d": 3
+},
+{
+"t": "Inputs",
+"p": "v3/v3_inputs_menu.html",
+"d": 2
+},
+{
+"t": "Analog Input Calibration",
+"p": "v3/v3_analog_input_calibration.html",
+"d": 3
+},
+{
+"t": "Knock control",
+"p": "v3/v3_knock_control.html",
+"d": 3
+},
+{
+"t": "Flags",
+"p": "main/v3_flags.html",
+"d": 1
+},
+{
+"t": "Basic flags",
+"p": "v3/flags/basic_flags.html",
+"d": 2
+},
+{
+"t": "Afterstart state flag",
+"p": "v3/flags/isafterstart.html",
+"d": 3
+},
+{
+"t": "Config/Table state flag",
+"p": "v3/flags/isconfsw.html",
+"d": 3
+},
+{
+"t": "EGO state",
+"p": "v3/flags/isego.html",
+"d": 3
+},
+{
+"t": "Engine states flag",
+"p": "v3/flags/isrunningorcranking.html",
+"d": 3
+},
+{
+"t": "IAC state flag",
+"p": "v3/flags/isiac.html",
+"d": 3
+},
+{
+"t": "isAcceleration flag",
+"p": "v3/flags/isaccel.html",
+"d": 3
+},
+{
+"t": "isCranking flag",
+"p": "v3/flags/iscranking.html",
+"d": 3
+},
+{
+"t": "isRunning flag",
+"p": "v3/flags/isrunning.html",
+"d": 3
+},
+{
+"t": "Staging state flag",
+"p": "v3/flags/isstage2.html",
+"d": 3
+},
+{
+"t": "Knock detected state flag",
+"p": "v3/flags/isknocking.html",
+"d": 3
+},
+{
+"t": "Trigger error flag",
+"p": "v3/flags/trigger_error_flag.html",
+"d": 3
+},
+{
+"t": "Warmup state flag",
+"p": "v3/flags/iswarmup.html",
+"d": 3
+},
+{
+"t": "Warning Light flag",
+"p": "v3/flags/iswarninglight.html",
+"d": 3
+},
+{
+"t": "Analog flags",
+"p": "v3/flags/analog_flags.html",
+"d": 2
+},
+{
+"t": "Analog input flags",
+"p": "v3/flags/analog_input_flags.html",
+"d": 3
+},
+{
+"t": "analog input inverted flags",
+"p": "v3/flags/analog_input_inverted_flags.html",
+"d": 3
+},
+{
+"t": "Motorsport flags",
+"p": "v3/flags/motorsport_flags.html",
+"d": 2
+},
+{
+"t": "ALS activation flag",
+"p": "v3/flags/isalsactive.html",
+"d": 3
+},
+{
+"t": "Launch activation flags",
+"p": "v3/flags/islaunch.html",
+"d": 3
+},
+{
+"t": "N2O Activation flag",
+"p": "v3/flags/isn2oactive.html",
+"d": 3
+},
+{
+"t": "ShiftCut state flag",
+"p": "v3/flags/isshiftcut.html",
+"d": 3
+},
+{
+"t": "Output flags",
+"p": "v3/flags/output_flags.html",
+"d": 2
+},
+{
+"t": "Misc state flags",
+"p": "v3/flags/ismiscout.html",
+"d": 3
+},
+{
+"t": "Wot state flags",
+"p": "v3/flags/iswot.html",
+"d": 3
+},
+{
+"t": "Fuel pump state flags",
+"p": "v3/flags/isfuelpump.html",
+"d": 3
+},
+{
+"t": "Spark-cut state flags",
+"p": "v3/flags/issparkcut.html",
+"d": 3
+},
+{
+"t": "General",
+"p": "main/v3_general.html",
+"d": 1
+},
+{
+"t": "Bootloader Upgrade",
+"p": "v3/general/bootloader_upgrade.html",
+"d": 2
+},
+{
+"t": "Firmware upload procedure before fw 1.1.84",
+"p": "v3/general/firmware_upload.html",
+"d": 2
+},
+{
+"t": "Firmware upload procedure from fw 1.1.84",
+"p": "v3/general/firmware_upload_1.1.84.html",
+"d": 2
+},
+{
+"t": "Wire userguide",
+"p": "v3/general/wire_userguide.html",
+"d": 2
+},
+{
+"t": "V3 econoseal pinouts",
+"p": "v3/general/v3_econoseal_pinout.html",
+"d": 2
+},
+{
+"t": "3b pinouts",
+"p": "v3/general/3b_doc.html",
+"d": 2
+},
+{
+"t": "AAN pinouts",
+"p": "v3/general/aan_doc.html",
+"d": 2
+},
+{
+"t": "Datalog analysis",
+"p": "main/v3_datalog.html",
+"d": 1
+},
+{
+"t": "Individual Power",
+"p": "v3/datalog/individual_power.html",
+"d": 2
+},
+{
+"t": "Error reporting",
+"p": "main/error_reporting.html",
+"d": 0
+}
+]

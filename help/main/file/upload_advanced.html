@@ -1,0 +1,64 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../file_menu.html"><b>File Menu</b></A> </p>
+		<p><b>Upload Advanced (to table A and B)</b><br><br>
+		You can upload two different configs to the ECU. Of course only one of them can be active at the same time. You can switch between the configs with an external switch if
+		the <i>Config switch</i> is enabled.<br><br>
+		Config switch can be enabled/disabled on the <b>Base Setup >> Config/Table switching</b> dialog.
+		See the <a href="../../v3/v3_config_switch.html">Config switch help</a> for details.
+		<br>
+		<br>
+		<font color="#ffa000">Notice:</font> config switching is not supported on firmwares <b>before 1.1.7x</b>!
+		<br>
+		<br>
+		The currently selected config is displayed on the <i>Flags</i> panel<br>
+		<img src="../../images/configswitch.png"><br>
+		<font size="-2">(Config B is selected)</font>
+
+		<br><br>
+		
+		<b>How to use <i>Upload Advanced dialog</i></b><br>
+		<ol>
+			<li>Open <b>File >> Upload Advanced (to table A and B)</b></li>
+			<br>
+			
+			<li>Choose one of the options according to which table you want to upload config to
+			<br>
+			
+			<ul>
+				<li><b>Upload to A and B</b> <br>
+					The same config will be uploaded to table A and B too. (It is recommended)<br>
+					Choose this option if config switch is not in use.
+				</li>
+				
+				<br>
+				
+				<li><b>Upload to A only</b> <br>
+					The selected config will be uploaded only to table A<br>
+					<font color="#ffa000">Notice:</font> this option is disabled if config switch is not available (on firmwares not supporting it)
+				</li>
+				
+				<br>
+				
+				<li><b>Upload to B only</b> <br>
+					The selected config will be uploaded only to table B<br>
+					<font color="#ffa000">Notice:</font> this option is disabled if config switch is not available (on firmwares not supporting it)
+				</li>
+			</ul></li>
+			<br>
+			
+			<li>Click on OK to proceed and select to vemscfg file you want to upload</li>
+		</ol>
+		<br><br>
+		<b>Note</b><br>
+		<b>DO NOT SWITCH</b> between Config A and B while uploading a Config, please wait until upload has been finished.
+		
+		<br><br>
+		<b>Important</b><br>
+		The config switch function may get disabled after config upload so please check its state after you have uploaded a config file to the ECU
+		and re-enable it if you want to use it.
+</p>
+	</font>
+	</BODY>
+</HTML>

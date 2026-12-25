@@ -1,0 +1,13 @@
+#rotary trailing spark configlet (c012)
+h[1]=00 80 06 80 00 00 00 00
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=78
+tooth_wheel=0C
+trigger_tooth=00
+another_trigger_tooth=06
+primary_trigger=03
+secondary_trigger=19
+config11=30
+b[C]=3C 3C 3C 3C 3C 3C 3C 3C 3C 3C 3C 3C
+max_prim_per_sec_count=FF
+strig_validation=00

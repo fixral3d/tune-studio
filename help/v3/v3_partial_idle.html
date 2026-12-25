@@ -1,0 +1,40 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_rev_limit.html"><b>Rev limit / Overrun / Safety dialog</b></A> </p>
+		<p><b>Partial fuelcut idle control </b><br>
+		</p>
+
+<ul>
+<li> With partially open throttle (ALS racecar) idleing and driving slowly is a pain.
+<li> Ignitioncut based idle pours a lot of exhaust through the engine, which has several problems:
+	<ul>
+	<li>fuel consumption
+	<li>fuel can burn in exhaust (and exhaust can cause fire)
+	<li>sparkplugs can be fouled
+	<li>fuel can wash down into engine oil, degrading oil
+	<li>possibly other
+	</ul>
+<li>Fuelcut (individuel fueling events are skipped, with a pseudo-random algorithm, according to fueling demand) based power-control eliminates a lot of these. But care is needed, as always.
+<li>Configuration:
+	<ul>
+	<li>overrun_fuelcut - overrun_fuelresume = 10 that is 1000 RPM. If you don't want partial fuelcut, configure differently (like difference can be 900 or 1200 RPM)
+	<li>example:
+		<ul>
+		<li>overrun_fuelcut=23 (3500 RPM)
+		<li>overrun_fuelresume=19 (2500 RPM)
+		</ul>
+	<li>Which means
+		<ul>
+		<li>when TPS <= iac_tps_threshold, fuelcut grows from 0..100% while RPM grows 2500..3500 (above that full fuelcut, injpw=0)
+		<li>TPS >= iac_tps_threshold + 25% no fuelcut at all (the +25% might change according to experience)
+		<li>when TPS between these, partial fuelcut is still allowed accoring to TPS and RPM:
+		<li>TPS pushes the 1000 RPM partial fuelcut window up by +4000 RPM / 24% TPS
+		</ul>
+
+	<li>partial fuelcut for TPS direction ONLY when rpmdiff is 1100rpm
+	</ul>
+</ul>
+	</font></body>
+</html>
+

@@ -1,0 +1,44 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_outputs_menu.html"><b>Outputs menu</b></A> </p>
+
+		<p><b>Fan, Water and Fuel Pump Outputs</b><br>
+		These functions are used to drive relays for
+		functions around the engine. For a better
+		overview of what the available outputs are, see
+		<i>Output Channels</i> in the <i>Outputs</i>
+		menu.
+		<BR>Make sure the relays have internal diode (or resistor) flyback protection on the coil side
+		(diode anode at the negative ; cathode at the +12V). If not, apply in the harness, eg. at the relay-socket (even for a standard harness).
+	      	</p>
+
+		<p>
+		The coolant fan and water pump use a start
+		temperature at which point the outputs are
+		activated, and will deactivate when the
+		temperature has fallen below this temperature
+		minus the hysterisis value.
+		<br>
+	       	You can use the water pump output function
+		to drive a second stage coolant fan if that is
+		more useful to you.
+		</p>
+
+		<p>
+		When the ECU is started it will drive the fuel
+		pump relay for a given number of seconds, this
+		is used to prime the system and can be useful if
+		you have no check valve in the system and need
+		to build pressure before starting.<br>
+		Once the engine stops turning (no trigger signal) the pump will turn off after N seconds of inactivity
+		<BR>
+		Configure N=1..4 sec, not more. Min 0.75 sec please;
+		(0.25 or 0.0 sec not supported; only available for power-users with some smart electronics attached to this output; might lead to intermittent output with directly connected relay or simple switch or amplifier).
+		<P>
+		<B>Please prefer any free injector (FET) output, or ignition IGBT output, or stepper output first; low current output only as last chance. This is recommended for any relay, or other inductive output in general</B>
+                See the relay page of <A HREF="http://vems.hu/download/v3/doc/">Rescuekit</A> paper included with each device.
+		Low current outputs are best for LEDs, CEL (Check Engine Light), or low current signals to noninductive devices.
+		</p>
+	</font></body>
+</html>

@@ -1,0 +1,49 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="round_advanced_menu.html"><b>Advanced Menu</b></A> </p>
+		<p><b>Rpm input settings</b><br>
+		The Round Unit has a Rpm/Wheelspeed input to show on display or for special control features like boost control or idle control.<br>
+		The Rpm input is on the DSub15 connector pin 10. It has a 10k pullup to 5V. The input signal have to pull down.<br><br>
+
+
+		<b>RPM input config</b>
+		    <b>rpm_toothcount:</b> The number of pulses per crank rotation.
+         <ul>
+<li>02 for a 4 cyl 2 events per rotation</li>
+<li>58 for a 60-2 wheel</li>
+<li>35 for a 35-1 wheel</li>
+</ul>
+
+		 <b> rpm_multiplier</b>
+          o 229 - default for RPM display. Different value can be used to cheat, or for vehicle-speed.<br><br>
+
+The precision is 1 RPM. Note that display from 230 .. 15999 is possible. Above 9999 the first digit is hexa, so
+<ul>
+<li>a845 (=10845 RPM)</li>
+<li>b231 (=11231 RPM)</li>
+<li>c000 (=12000 RPM)</li>
+<li>d888 (=13888 RPM)</li>
+<li>e792 (=14792 RPM)</li>
+<li>f999 (=15999 RPM)</li>
+<li>fffu (above 16000 RPM)</li></ul>
+
+For <b>wheelspeed input</b>
+<ul>
+<li>set rpm_multiplier=255 first, than adjust according to shown value (calibrate)</li>
+          <li>or you can calculate from the pulses / km.</li>
+		  <ul><li>
+          example: 10 pulses / m = 10000 pulses / km</li>
+		  <ul>
+               <li>=> 1km/h = 10000 pulses / hour = 166.67 pulses / minute (to be displayed as "0001")</li>
+               <li>with tooth_count=167</li>
+               <li>and rpm multiplier= 229 (same as used for RPM)</li>
+			   </ul>
+			   </ul>
+			   </ul>
+
+
+		</p>
+
+	</font></BODY>
+</HTML>

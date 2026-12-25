@@ -1,0 +1,15 @@
+#Trigger settings for Mitsubishi Evo 6-7-8-9
+#for 1.2.19
+config11=31
+primary_trigger=03
+secondary_trigger=58
+tooth_wheel=04
+trigger_tooth=00
+another_trigger_tooth=01
+tooth_wheel_twidth[0]=02
+tooth_wheel_twidth[1]=D0
+ignchmax=03
+toothrel_normal=30
+strig_validation=00
+h[1]=00 03 02 01 00 03 02 01
+max_prim_per_sec_count=FF

@@ -1,0 +1,38 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_tuning_menu.html"><b>Tuning menu</b></A> </p><br>
+		<b>Acceleration enrichment / retard<br></b>
+
+<ul>
+	<li><b>Type:</b> The source sensor of acceleration.
+	<li><b>Fadeout time:</b> Time for enrich / retard after the acceleration.
+	<li><b>Acc Cold Multiplication Factor:</b> Extra enrichment(multiplicative) at -40degree.
+	<li><b>Cold Acceleration Added Amount:</b> Extra enrichment(additive) at -40degree.
+	<li><b>Max Ign Retard:</b> Aceleration retard scalar.
+</ul>
+<p>for more details see the Acceleration Retard / Enrichment Expression grid</p>
+<br><img src="../images/acceleration_enrichment.png"></img><br>
+<p>details of the lines:</p>
+<br><ul>
+	<li>1:result of the Acceleration enrichment curve
+<br><img src="../images/acceleration_curve.png"></img><br>
+	<li>2:result of the Rpm scaling curve
+<br><img src="../images/accel_rpm_scaling_curve.png"></img><br>
+	<li>3:result of the multiplicative Cold enrichment
+<br><img src="../images/accel_coolant_mult.png"></img><br>
+	<li>4:result of the additive Cold enrichment
+<br><img src="../images/accel_coolant_add.png"></img><br>
+	<li>5:result of the calculated retard<br>
+		(maximum retard without time based fadeout)
+	<li>6:result of the calculated enrichment 
+		(maximum enrichment without time based fadeout)
+	<li>7:result of the enrichment from the ECU
+		(actual enrichment with time based fadeout)
+
+</ul>
+
+
+
+	</font></body>
+</html>

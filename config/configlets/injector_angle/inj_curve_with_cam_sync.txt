@@ -1,0 +1,2 @@
+# 410-432 injection end angle range
+b[D]=9B 9A 99 98 97 96 95 94 93 92 91 90

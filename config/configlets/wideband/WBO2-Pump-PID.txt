@@ -1,0 +1,4 @@
+wbo2_pump_pid_kp=15
+wbo2_pump_pid_ki=4E
+wbo2_pump_pid_kd=00
+wbo2_pump_pid_ilimit=FF

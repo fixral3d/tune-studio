@@ -1,0 +1,235 @@
+<HTML>
+<title>Advanced knock control</title>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_inputs_menu.html"><b>Inputs menu</b></A> </p>
+		<hr>
+		<p><font size="+3"><b>Table Of Contents</b></font><br><br>
+		<a href="#outline">Knock system outline</a><br>
+		<a href="#sampling">Knock sampling setup</a><br>
+		<a href="#detection">Knock detection setup</a><br>
+		<a href="#action">Knock control action setup</a><br>
+		</p>
+		<hr>
+		<p>
+		<a name="outline"><font size='+3'><u><b>Knock system outline</b></u></font></a><br>
+		<br>
+		Vems Advanced knock control system can detect engine knock reliably and differentiate its characteristic sound from
+		normal engine noise using the vehicle's original, factory-fitted knock sensors, to detect detonation.
+		To improve this detection and reduce the influence of background engine noise a combination of a configurable knock window start angle/length and 
+		frequency filtering is used. <br><br>
+		The engine sound energy during engine operation will vary for different frequencies in the spectrum. The knock sound energy will be more prominent
+		at certain frequencies. A competent tuner needs to carry out a frequency analysis to determine the frequency where the difference of the engine sound 
+		with and without detonation is most clear to detect. The center frequency setting of the Knock system must match this frequency. The Knock Control 
+		system in the ECU can then be configured to adjust the ignition according to measured knock levels. <br><br>
+		</p>
+		<p><font size="+1"><b>Knock Sensor</b></font><br></p>
+		<p>
+		The knock sensor measures the engine vibrations and turns this into an AC waveform output. <br><br>
+		<img src="../images/knock/knock.png"><br>
+		<i>Audio signal output from a knock sensor</i>
+		</p>
+		<p>
+		With increasing engine RPM, the higher engine vibrations will result in an increase in the amplitude of the knock sensor signal. A race engine operating
+		at high RPM will show high amplitudes making it difficult to detect knock. <br><br>
+		<img src="../images/knock/knock_rpm.png"><br>
+		<i>Knock sensor signal with increased engine RPM</i>
+		</p>
+		<p>
+		Vems Advanced knock control system improves knock detection by reducing the influence of background engine noise using a combination of knock data windowing, frequency
+		filtering and definable background noise tables.
+		</p><br>
+		<p><font size="+1"><b>Knock window</b></font><br></p>
+		<p>
+ 		The knock window is the period in the combustion cycle during which knock is likely to occur, normally between 10 and 50 degrees
+		after TDC (top dead center). The ECU sends a knock window signal to onboard knock control chip to mark the start and end angle in the engine
+		cycle. The knock chip will measure the knock sensor signal during this window and sends the information to the ECU. The ECU uses the
+		measurement to calculate the knock levels for each cylinder of the engine.<br>
+		<img src="../images/knock/knock_window.png"><br>
+		<i>Knock window relation to engine cycle</i>
+		</p>
+		<p><font size="+1"><b>Frequency Bandpass Filtering</b></font><br></p>
+		<p>
+		To correctly identify knock, the ecu bandpass filter must be set to match the theoretical best center frequency. The center frequency 
+		is normally set to the frequency of the engine that shows the greatest energy difference between normal engine
+		operation and active detonation. Although this can be determined by frequency analysis as a good default this can be calculated as follows:
+		<br><br>
+		<b>Knock frequency (kHz) = 900/(Pi * d * 0.5) where d = the bore in millimeters. </b>
+		<br><br>
+		The knock chip filters and amplifies the signal transmitted from the knock sensor based on 
+		the center frequency. Signals of the selected center frequency pass the frequency filter amplified, while signals in other
+		frequencies will be reduced. The further away from the center frequency, the more the signal will be reduced. Filtering will reduce the
+		influence of background engine noise resulting in improved knock detection. 
+		</p>
+		<p><font size="+1"><b>Gain Factor</b></font><br></p>
+		<p>
+		A gain factor is required for knock sensors which normally have a relatively low signal output level. Vems has a dual channel knock interface, this allows you
+		to choose, per cylinder, the knock sensor which is the closest (in distance) to the cylinder in question and to set the gain on a per cylinder base.
+		</p>
+		<br><br>
+		<a name="sampling"><font size='+3'><u><b>Knock sampling setup</b></u></font></a><br>
+		<br>
+		<p>
+		In this section we will be focusing on the settings of the advanced knock control system which are related to the sampling of the knock data. Below you find an example of the 
+		knock settings dialog as it is available in inputs/knock sampling in VemsTune. The variables which are needed for the setup of knock sampling only (the rest we will outline in the next 
+		paragraphs) are highlighted in the <font color="red"><b>red rectangle</font></b>.<br><br>
+		Within vemstune we have included several safe defaults for you to use. It is highly recommended to start out using one of these defaults; the default selection is available in the area within the
+		<font color=#FFBF00><b>yellow rectangle</font></b>. In this example we are using <b>"Enabled_All_Ch1_Log_Only"</b>.
+		</p>
+		<p>
+		<img src="../images/knock/knock_settings.png"><br>
+		<i>Knock sampling settings VemsTune dialog</i>
+		</p><br><br>
+		<p><font size="+1"><b>Knock Sampling Settings</b></font><br></p>
+		<p>
+		<b>Knock Channel:</b> This is the decimal representation of the knock channel byte from the input/knock channels drop down list, you should not have to modify this manually<br><br>
+		<b>Knock Window Start:</b> The knock window start angle in degrees (ATDC)<br><br>
+		<b>Knock Window Length:</b> The knock window length in degrees<br><br>
+		<b>Knock Band-Pass Frequency (kHz):</b> The center frequency of the knock band pass filter, this should be set to the calculated knock frequency of your engine (see frequency bandpass filtering section for 
+		more details); Example a BMW m54b25 engine (6 cyl 2.5 liter) with 85mm bore: <br><br><i><b>Knock frequency (kHz) = 900/(Pi * 85 * 0.5) = 6.741 kHz.</i></b><br><br>
+		Choose the nearest frequency from the dropdown list, in our example this would be 6.64 kHz.<br><br>
+		<b>Knock Integrator Time Constant (uS):</b> Works as an amplifier, we will use this together with channel gain setting to get our reference measurement setting correct. Larger time constant results in lower knock reading. 
+		For the best accuracy try to keep time constant between 100-150uS and use lower gain settings<br><br>
+		</p>
+		<p><font size="+1"><b>Knock Realtime Data</b></font><br></p>
+		<p>
+		<b>Realtime data option:</b> This option allows you to switch realtime data stream the ecu transmits to VemsTune, you can select <b>either</b> "ADC/Individual power" or "Individual knock data" keep in mind that you can only watch
+		one stream, not both at the same time. It is recommended to use <b>"ADC/Individual power"</b> in most cases this still allows you to watch individual knock channel data (although at slightly lower resolution) without compromising 
+		the individual power data. For setting up knock gain and cylinder calibrations (or if you prefer to monitor high resolution knock data above individual power data) it is possible to select <b>"Individual knock data"</b> when this
+		option is selected the Individual power gauge and logging of its data is disabled.
+		<br><br>
+		</p>
+		<p><font size="+2"><b>Knock Sampling Base Reading Calibration</b></font><br></p><br>
+		When setting up your knock control sampling we will start out from the save defaults as outlined in the previous paragraph, this also includes safe settings for the dialogs inputs/knock channels and 
+		inputs/knock gain and ref. Examples of what your dialogs should look like if you have successfully applied the default <b>"Enabled_All_Ch1_Log_Only"</b>:
+		</p>
+		<p>
+		<img src="../images/knock/knock_channels.png"><br>
+		<i>Knock channel settings VemsTune dialog</i>
+		</p>
+		<p>
+		In this example setup we have loaded a default which uses knock sensor 1 for all cylinders, if your engine is equipped with multiple knock sensors make sure you choose the right sensor for each cylinder. The right sensor for
+		your cylinder is the sensor which is the closest (in absolute distance) this usually gives the best reading for that specific cylinder.
+		</p><br>
+		<p>
+		<img src="../images/knock/knock_gain_ref.png"><br>
+		<i>Knock gain and reference settings VemsTune dialog</i>
+		</p><br><br>
+		<p>
+		Before starting the actual calibration process you need to calculate the knock frequency for your engine bore and select this in the band pass frequency dropdown. For proper setup of gain levels also need to make sure 
+		that in the dialog inputs/knock sampling settings, section "realtime data option", the option individual knock data is selected (bottom red box from the dialog of previous section). 
+		Updated dialog with settings for our example engine (highlighted in purple). 
+		</p>
+		
+		<p>
+		<img src="../images/knock/knock_settings_updated.png"><br>
+		<i>Knock sampling with updated bandpass settings m54b25</i>
+		</p><br><br>
+		
+		<p>
+		It is now safe to start up the engine (prerequisite for this being that there is already a tuned map in your ecu to start engine on). Knock sample base reading can be calibrated in a few simple steps:<br><br>
+		<ul>
+			<li> If you open up the knock screen in VemsTune/View/Group/Knock, you should see monitoring of individual knock values for each cylinder. With the same gain level for each cylinder you will 
+			most likely notice some cylinders produce a bit higher knock level than others and the knock level mean might be at a sub-optimal level for accurate knock detection.
+			<li>Our aim is to get the <b>average knock value</b> for all cylinders around the <b>knock reference average</b> both values are in the bottom side of your knock screen in VemsTune. This should be done at one specific engine rpm and 
+			low load (rpm between 2000 and 2500 rpm). <u>Try to keep rpm steady.</u> 
+			<li>If your knock average value is lower than required (lower than knock reference average) decrease the integrator time constant, if higher than increase integrator time constant;
+			<li>Iterate until you cannot get any closer by adjusting integrator time constant
+			<li>We will now focus on evening out the specific cylinder readings by adjusting the per cylinder gain in inputs/gain and ref.
+			<li>If your knock specific cylinder value is lower than required (lower than knock value average) increase the gain for that specific cylinder, if higher than decrease gain for that specific cylinder
+			<li>Iterate until you cannot get any closer by adjusting per cylinder gains, all cylinder readings should be even now.
+			<li>Finally check if your average knock value is still closest possible reading to knock reference average, adjust integrator time constant when needed.
+		</ul>
+		<br><br>
+		Your Vems ecu is now properly calibrated for <b><u>knock sampling only</b></u> it is not calibrated to accurately differentiate noise from knock, setup of these parameters will be handled in the next paragraph.<br
+		</p><br><br>
+		<a name="detection"><font size='+3'><u><b>Knock detection setup</b></u></font></a><br>
+		<p>
+		This section will handle the setup of parameters which allows the ecu to accurately differentiate engine noise from engine knock. Within the Vems firmware there are two active algorithms to determine if knock occurs 
+		(both are active at the same time):<br><br>
+		<ul>
+			<li> Knock is detected if: <i>current_knock_value > knock_noise_table_value(rpm/kpa) * calibration_value</i> where in calibration value is knock_reference_value (from knock gain ref dialog) for the active cylinder
+			<li> Knock is detected if: <i>current_knock_value > mean_knock_value * threshold_for_mean_value </i> where in mean_knock_value is the exponential average over 16 historical current_knock_value samples, 
+			threshold_for_mean_value from dialog knock sampling settings.
+		</ul>
+		</p><br>
+		<p>
+		Below you will find dialogs which are required for setup of knock detection and outline of the required settings
+		</p><br><br>	
+		
+		<p>
+		<img src="../images/knock/knock_settings_detect.png"><br>
+		<i>Knock sampling dialog with detect settings highlighted</i>
+		</p><br><br>
+		<p><font size="+1"><b>Knock Detect Settings</b></font><br></p>
+		<p>
+		<b>Threshold for mean value:</b> this is a scalar, which is multiplied by the mean value to determine knock 300% should be a safe value to start, if you want to detect knock earlier (mean based) lower this although values 
+		lower than 250% are not recommended, valid good range 250-400%.<br><br>
+		<b>Min noise val/Max noise val:</b> Values used in gain self calibration mode (currently disabled), however mean of both values is used as a low limiter for knock_mean (knock reference average value on your knock screen)
+		stay with the default values until instructed otherwise<br><br>
+		</p>
+		
+		<p>
+		<img src="../images/knock/knock_noise_tbl.png"><br>
+		<i>Knock noise table default</i>
+		</p><br><br>
+		
+		<p><font size="+1"><b>Knock Noise Table</b></font><br></p>
+		<p>
+		<b>Knock noise table:</b> this table is used for your active noise reading (kpa/rpm based) for the current cylinder, it can be upscaled using knock_reference_value per cylinder although it is recommended to keep these 100% for
+		all applications. Entering a value of 797 disables knock control in this area, useful for overrun/low map or very low rpm conditions.<br><br>
+		</p><br>
+		
+		<p><font size="+2"><b>Knock Detection Calibration</b></font><br></p><br>
+		
+		<p>Now that the meaning of the knock noise table is clear it is required to setup the knock noise table with measured values for your engine, procedure will be explained in a few simple steps:
+		<ul>
+			<li>Start the engine and open up the knock screen in VemsTune/View/Group/Knock, you should see monitoring of individual knock values for each cylinder (like before during gain calibration). If you take a look at the bottom of the knock 
+			screen you will see a gauge knock reference noise. This is the gauge we will need for the setup of our knock noise table.
+			<li>Start a datalog, then sweep rpm slowly from min rpm knock noise table val (around idle) to max rpm table val (around redline) all at low/light load, than stop datalog.
+			<li>Now that we have logged our data we need to analyze it, replay log and monitor knock reference noise levels at your table rpm bin values. Now enter your knock noise thresholds into the 
+			table, <b>for each logged knock_reference_noise add 100 to threshold in table, fill same value for entire column</b>. Remember we want to trigger detection above noise level (hence the added 100). 
+			<li>If possible make a log at full load and fill in the noise levels for the top row of the knock_noise table; using the same procedure (without setting to entire column) as before, afterwards table can be interpolated
+			from max to min load values.
+			<li>If desired you can fill area where knock detection is not desirable with 797 to disable detection in those area's usually overrun/low map or idle
+		</ul>
+		<br><br>
+		An example of what your knock noise table might look like when finished is included below<br>
+		</p>
+		<p>
+		<img src="../images/knock/knock_noise_tbl_withact.png"><br>
+		<i>Knock noise setup example</i>
+		</p><br><br>
+			
+		Your Vems ecu is now properly calibrated for <b><u>knock sampling and detection</b></u> but does not yet act on it, setup of these parameters will be handled in the next paragraph.<br
+		</p><br><br>
+
+			
+		<a name="action"><font size='+3'><u><b>Knock control action setup</b></u></font></a><br>
+		<p>
+		In this section we will be focusing on the settings of the advanced knock control system which are related to knock action, e.g. what happens when knock is detected. <br><br>
+		Below you find an example of the knock settings dialog as it is available in inputs/knock sampling in VemsTune. The variables which are needed for the setup knock action are highlighted in the <font color="green"><b>green rectangle</font></b>.
+		Included are safe defaults for the knock action variables, these are also available in the default "Enabled_All_Ch_1". 
+		<br><br><b>Do not apply this default but manually enter settings otherwise this will overwrite your previously done calibration!</b><br><br>
+		</p>
+		<p>
+		<img src="../images/knock/knock_settings_withact.png"><br>
+		<i>Knock sampling with updated action settings</i>
+		</p><br><br>
+		<p><font size="+1"><b>Knock Sampling Action Settings</b></font><br></p>
+		<p>
+		<b>Retard all simultaneously:</b> When enabled all cylinders will be retarded if one cylinder (or more) detects knock, when disabled the cylinders are retarded on a per cylinder base (requires cam sync)<br><br>
+		<b>Max Retard:</b> The maximum allowed knock retard in degrees, knock control will not retard more than this even if there still is knock present<br><br>
+		<b>Default Retard:</b> Default applied retard this is applied on first start, if there is no knock present it will be removed quickly, take care this also applies knock enrichment on startup.<br><br>
+		<b>Retard Step:</b> Amount of degrees to retard timing (for that cylinder or all) immediately if knock is detected, will be increased each iteration if still knock and below max retard<br><br>
+		<b>Advance Step:</b> Amount of degrees to advance timing when knock is no longer detected, will be advanced each iteration until all retard is removed (or knock detected)<br><br>
+		<b>Advance Delay:</b> Time to wait before advancing timing (mS), will wait after each iteration for advance delay mS (e.g. advance slowly/retard fast)<br><br>
+		<b>Rich Slope:</b> Applied enrichment (in %/1 degree) this acts on lambda target, when knock retard is present, lambda is corrected with retarded_degrees * this percentage. This way knock enrichment is also present in closed loop (ego ON).<br><br>
+		This concludes your Vems ecu knock system setup. It is now properly calibrated for <b><u>knock sampling, detection and action</b></u><br
+		</p><br><br>
+
+		</p>
+		
+				
+	</font></BODY>
+</HTML>

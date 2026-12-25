@@ -1,0 +1,40 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p><br>
+		<b>Engine setup<br></b>
+
+<ul>
+	<li><b>Req Fuel:</b>Calculate the base fuel multiplier for the engine. This value is calculated using the following formula :
+	<ul>
+		<li>		<p>
+		Req_fuel = 6.49 * (D / N / I) <br>
+		D: engine displacement (cc) <br>
+		N: number of primary injectors <br>
+		I: injector flowrate (cc/min)
+		</p>
+		<li>This formula applies to gasoline, this value needs to be increased to run with fuels that have lower air fuel ratios. Typically 30-40% higher with E85, and more than double with methanol.
+	</ul>		
+	<li><b>Injector Flow Rate: </b>This is used solely to calculate fuel consumption if a wheel speed sensor is connected.
+	<li><b>Number Of Cylinders: </b>Total number of cylinders.
+	<li><b>Two/Four Stroke: </b>The system supports two or four stroke engines.
+	<li><b>Injection Type: </b>Most common is port injected using one injector per cylinder.
+	<li><b>Engine Type: </b>Most common is Even Fire where all cylinders fire evenly divided over time in one engine cycle.
+	<li><b>VE Table Control Strategy: </b>If you use Alpha-N (RPM/TPS) please check the Alpha-N/Speed-Density dialog.
+	<li><b>MAT Dependant Retard: </b>Enables or disables the MAT/TPS ignition retard table.
+	<li><b>Barometric Pressure Correction:</b>
+	<ul>
+	<li><b>Static Mode: </b> When the ECU starts up the MAP sensor is sampled once, and stores this value for barometric correction. The maximum accepted deviation from 100 kPa (atmospheric pressure) can be set (eg. 10 kPa). Outside the accepted range, 100 kPa will be used: if the ECU is restarted while engine is running, 45kPa should under no circumstances be used as ambient pressure.
+	<li><b>Dynamic Mode: </b>The secondary MAP sensor (on the selected analog input)  is sampled frequently and used for barometric correction. Minimum pressure can be set. Above 101 kPa (atmospheric pressure), 101 kPa will be used.
+		<br>The calibration method of the barometric sensor is the same as the MAP sensor.
+		<br>1.1.81 or newer firmware required.
+
+	<li><b>Barometric Correction with Anytrim control: </b> The barometric correction can be applied by "Anytrim" too. (1.1.7x or newer firmware)
+		<br> Non-linear barometric correction also possible.
+		<br> Calculation: Fuel correction[%] = 100% + 0.47% * (101 kPa - Air preassure[kPa]).
+		<br> Example: 109% fuel for 81 kPa absolute pressure. Do NOT forget to set 100% above 101kPa.
+		<br><br> <img src="../images/baro.png">
+	</ul>
+</ul>
+	</font></BODY>
+</HTML>

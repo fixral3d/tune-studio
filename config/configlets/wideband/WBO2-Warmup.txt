@@ -1,0 +1,4 @@
+wbo2_abs_limit=F8
+wbo2_limit_maxt=FF
+wbo2_fallback=B1
+wbo2_retry_t=03

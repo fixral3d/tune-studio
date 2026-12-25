@@ -1,0 +1,53 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_idle_control_menu.html"><b>Idle Control Settings</b></A> </p><br>
+		<p><b>Idle Stepper Hardware Settings</b><br></p>
+		
+		<p><b>IAC Float</b><br>
+		<ul>
+			<li>Normal: Stepper is moved to reference position when leaving idle mode.
+			<li>Float: Stepper is left at the current position when leaving idle mode.
+		</ul>
+		</p>
+				
+		<p><b>IAC Stepper Speed (steps / second)</b><br>
+		Stepper move speed in steps / second. As speed goes up, stepper torque goes down which (above a certain threshold) might lead to skipped steps and bad position control. Test on bench to see what works best for accurate control.
+		</p>
+					
+		<p><b>Max Steps Allowed</b><br>
+		Maximum allowed Stepper position, any command above this will be railed at Max allowed.
+		</p>
+		
+		<p><b>Min Steps Allowed</b><br>
+		Mimimum allowed Stepper position, any command below this will be railed at Min allowed. 
+		</p>
+		
+		<p><b>Power Off Stepper After Steps</b><br>
+		When Enabled, this powers off the stepper driver after steps; Will reduce the stepper IAC temperature on long drives, but might cause a slight skew in position (without power the position is mechanicly limited only). When in doubt use Disabled. 
+		</p>
+		
+		<p><b>IAC Stepper Polarity</b><br>
+		To select the polarity when using a unipolar stepper (5 wires or more). Normally Positive.
+		</p>
+		
+		<p><b>IAC Stepper Facility</b><br>
+		<ul>
+			<li> Normal: the output is the stepper
+			<ul>
+				<li> A (EC18/4), 
+				<li> B (EC18/10),
+				<li> C (EC18/5),
+				<li> D (EC18/11) outputs.
+			</ul>
+			<li> Special(P259): the output is the P259 channel 
+			<ul>
+				<li>A = EC36/3 (p259/4), 
+				<li>B = EC36/15 (p259/5), 
+				<li>C = EC36/31 (p259/6), 
+				<li>D = EC36/30 (p259/7).
+			</ul>
+		</ul>
+		</p>
+	</font></body>
+</html>

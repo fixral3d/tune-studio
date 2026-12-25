@@ -1,0 +1,14 @@
+#trigger settings for coil-type 24tooth (c024)  for 6 cyl
+trigger_tooth=00
+another_trigger_tooth=04
+tooth_wheel=18
+primary_trigger=03
+secondary_trigger=19
+ignchmax=05
+alternate=15
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=78
+config11=51
+max_prim_per_sec_count=FF
+strig_validation=00
+h[1]=00 14 10 0C 08 04 FF FF

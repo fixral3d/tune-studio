@@ -1,0 +1,54 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_idle_control_menu.html"><b>Idle Control Settings</b></A> </p><br>
+		<p><b>Idle Control, PID</b><br></p>
+		
+		<p><b>Assymetric PID Conf</b><br>
+		When Enabled, PID will act more agressive (higher gain) when engine RPM is below target to reduce chance of engine stall.
+		</p>
+		
+		<p><b>Idle Control P</b><br>
+		Kp of the idle control PID controller.
+		</p>
+		<p><b>Idle Control I</b><br>
+		Ki of the idle control PID controller. Only affects change to IAC Integral when rpm error is bigger than Integral Deadband.
+		</p>
+		<p><b>Idle Control D</b><br>
+		Kd of the idle control PID controller.
+		</p>
+		
+		<p><b>Integral Decrease Limit</b><br>
+		Low limit for the IAC Integral, any desired Integral value lower than this is railed to Low Limit.
+		</p>
+		
+		<p><b>Integral Increase Limit</b><br>
+		High limit for the IAC Integral, any desired Integral value higher than this is railed to High Limit.
+		</p>
+		
+		<p><b>Integral Deadband</b><br>
+		Bandwith in which the IAC integral does not change when RPM close to target (+-deadband). 0..30 RPM Recommended. 
+		</p>
+		
+		<p><b>IAC Integral Minmap</b><br>
+		Iac integral is either FROZEN or ZEROED depending on the setting of "IAC Integral under Integral Minmap" when engine MAP is below this value. 
+		</p>
+		
+		<p><b>IAC Integral under Integral Minmap</b><br>
+		Action to take when engine MAP is below integral lowmap setting, either reset integral (disable integral action) or freeze integral (keep current integral action).
+		</p>
+		
+		<p><b>IAC Integral zero when car moving</b><br>
+		When enabled this keeps IAC integral zero (disable integral action) until car has stopped moving (speed = 0).
+		</p>
+		
+		<p><b>Important note:</b>
+		</p>
+		<p>
+		A good idle behaviour requires a properly tuned VE table. A bad tune will cause idle rpm fluctations.<br><br>
+		<b>Before any IAC PID tuning is attempted the VE table must be set correctly!</b><br><br>
+		Normally allow the engine to run stable (without rpm fluctuation) without Idle PID enabled first (P = I = D = 0) before attemping to tune PID idle controller<br>
+		Also watch the ignition table, the advance will affect idle as well.
+		</p>
+	</font></body>
+</html>

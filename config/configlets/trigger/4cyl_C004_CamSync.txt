@@ -1,0 +1,15 @@
+#Trigger settings for C004 trigger with Cam sync
+primary_trigger=03
+secondary_trigger=19
+tooth_wheel=04
+trigger_tooth=00
+another_trigger_tooth=01
+tooth_wheel_twidth[0]=02
+tooth_wheel_twidth[1]=d0
+crank_minper=00
+toothrel_normal=02
+toothrel_missing=70
+ignchmax=03
+max_prim_per_sec_count=FF
+strig_validation=00
+h[1]=00 03 02 01 00 00 00 00

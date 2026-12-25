@@ -1,0 +1,50 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../main/round.html"><b>Round</b></A> </p>
+		<p><b>PID Control loops</b><br>
+<ul>
+	<li>The PID control loop feedback signal can be chosen from several input sources ( analog, temperature, rpm, lambda, etc).
+ 	<li>The dialog is named "Boostcontrol" (after the first such application).
+	<li>Round V1 has only 1 PWM output pin named "boost-out".
+	<li>Round V2 has altogether 3 independent controllers, driving 3 independent PWM output (boost-out, PWM0 out, PWM4 out) 
+	<li>For PID controller settings see:  <A HREF="round_boost_idle_lambda_settings.html">Boost/Idle/Lambda settings</A>  
+	<li><b>Example Nr.:1</b> : Woodgas temperature control on Egt input
+	<ul>
+		<li>The target parameters : 650 Celsius -> 95%PWM duty cycle, 700Celsius -> 80% DC with 33 seconds period time, minimum DC is 80% maximum DC is 100% 
+		<li>Steps:
+		<ol>
+			<li>Choose control unit: PWM 0,4 have configurable period, use PWM0
+			<li>Limit Duty cycle: set PWM0 min and max duty
+			<li>Select input source: Egt target
+			<li>Set target, reference DC and PID parameters 
+			<li>Set Period time (note: PWM DC refresh on period ends)
+			<img src="../images/round/reduction_temperature_control_egt.png"></img>
+		
+		</ol>
+	</ul>
+
+	<li><b>Example Nr.:2</b> : Woodgas temperature control on Analog input
+	<ul>
+		<li>The target parameters : 650 Celsius -> 5%PWM duty cycle, 700Celsius -> 15% DC with 33seconds period time, minimum DC is 0% maximum DC is 20% 
+		<li><i>note: this example is the same as above with different hardware settings</i>
+		<li>Steps:
+		<ol>
+			<li>Need hardware converter from temperature sensor to analog ( Egt amplifier ) -> 650C -> 2.71V ; 700C -> 2.91V
+			<li>Choose control unit: PWM 0,4 have configurable period, use PWM4
+			<li>Limit Duty cycle: set PWM4 min and max duty
+			<li>Select input source: Analog 2 target
+			<li>Set target, reference DC and PID parameters 
+			<li>Set analog 2 input curve and analog input calibration, offset
+			<li>Set Period time (note: PWM DC refresh on period ends)
+			<img src="../images/round/reduction_temperature_control_analog.png"></img>
+		
+		</ol>
+	</ul>
+</ul>
+
+		
+
+
+	</font></BODY>
+</HTML>

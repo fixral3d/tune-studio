@@ -1,0 +1,14 @@
+#Trigger settings EXAMPLE, 60-2 4cyl
+ign_tdcdelay=78
+trigger_tooth=04
+another_trigger_tooth=1E
+tooth_wheel=3A
+primary_trigger=01
+secondary_trigger=02
+ignchmax=03
+alternate=03
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=18
+max_prim_per_sec_count=FF
+strig_validation=00
+h[1]=00 1E 00 1E 00 00 00 00

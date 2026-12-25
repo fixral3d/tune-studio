@@ -1,0 +1,29 @@
+<html>
+<title>Analog Input Calibration</title>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_inputs_menu.html"><b>Inputs menu</b></A> </p><br>
+		<p><b>Analog Input Calibration</b><br>
+			
+		<p>
+		
+			To the calibrated values select View/Groups/Analog inputs calibrated group.<br>
+			
+			To use external EGT amplifier correctily in V3 board the input pullup resistor (on the given ADC channel) must be removed.<br>
+			
+			Scale calculation example with external EGT amplifier:<br>
+			
+			EGT amplifier output: 239C/V<br> 5V means 1195C<br>
+			Calibration gauge default range is 0(0V) ... 1 (5V)<br>
+			we need 0 .. 1195(5V)<br>
+			So the calculated multiplier will be <b>1195</b><br>
+			<br>
+			<br>
+			External EGT amplifier example:<br>
+			Use scale: 119<br>
+			Scale multiplier: 10<br>
+			Offset: 0<br>
+		</p>
+	</font>
+	</body>
+</html>

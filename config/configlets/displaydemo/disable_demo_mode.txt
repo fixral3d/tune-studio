@@ -1,0 +1,9 @@
+
+display_mask=FF
+segment0=FF
+segment1=FF
+segment2=FF
+segment3=FF
+segment4=FF
+segment5=FF
+segment6=FF

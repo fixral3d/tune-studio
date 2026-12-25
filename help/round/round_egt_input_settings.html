@@ -1,0 +1,91 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="round_advanced_menu.html"><b>Advanced Menu</b></A> </p>
+		<p><b>Egt input settings</b><br>
+
+		The Exhaust Gas Temperature (EGT) sensor is a K-type thermocouple
+		 it is important to note the wires colour and polarity of the wires. 
+		The green insulated wire is the positive (+) and white negative (-),
+		 it is vital that you ensure that the polarity is observed otherwise
+		 incorrect readings will result. The wire must be joined using correct K-type connector.<br>
+		Use the calibration settings atached with the Round Unit<br>
+
+<b>
+The following two settings is a Factory calibrating value for your Round unit. Do Not change it, just verify from the calibration values sheet you get with the ECU. 
+</b>
+<b>Suggested method of EGT input calibration / verification.</b><br>
+
+Quick hint: if EGT reading goes down (often rails to 0) when sensor temp goes up, swap the EGT sensor polarity.<br>
+
+Needed for calibration:<br>
+<ul>
+<li>DVM</li>
+<li>2 resistors ( with a ratio of 100-500, like 4k7 and 1Mohm ) or sensor in gas-flame</li>
+</ul>
+
+For offset-calibration, only an alligator clip is needed.<br><br>
+
+Round device typical EGT calibration value: 157 (0x9d).<br>
+
+If calibrating, start from this.<br>
+
+Calibration is for device input, NOT the sensor. No need to calibrate if using with a different sensor.<br>
+
+Recently (since 2008-03) EGT input is calibrated.<br>
+
+(the default value gives smaller reproducible error than the error related to sensor placement).<br>
+
+Calibration is useful verification any time one .<br><br>
+
+<b>Offset calibration</b><br>
+
+Before adjusting offset, make sure egt calibration has a reasonable (near 157 value, say +- 8). If it's way off, like 0 or 255, you will have to repeat offset step later, so better start with a reasonable offset.<br>
+<ul>
+<li>attach 0mV to input (alligator clip between white and green)</li>
+<li>start with offset =255. (EGT will read a bit high)</li>
+<li>decrease offset (offset -= 2 for -1C) to a value until it displays the cold junction temp, which is the end of green compensational cable (the green and white wires at the alligator clip) (eg. +27C)</li>
+          <ul><li>This step is easier if EGT is displayed on bottom, but can be watched in megatune.</li>
+		  </ul></ul>
+
+offset: 0-255 (device dependent, no typical value)<br><br>
+
+Now follow to EGT calibration step:<br>
+
+EGT calibration with 15-45mV signal<br>
+
+A voltage divider (or hot EGT sensor) can be used to provide a small appr 30 mV signal. Maybe divide from a 4V signal (eg. temporarily steal from wbo2 pump- ),<br>
+<ul>
+<li>1k between green wire and GND</li>
+<li>100k between green wire and 4V</li>
+
+
+result: 4V * 1k / (100k + 1k) = 39.6mV<br>
+</ul>
+<ul>
+<li>white: 0mV</li>
+<li>green: +39.6mV measure this with DVM (digital voltmeter)</li></ul><br>
+
+<b>Example calculation:</b><br>
+
+This 39.6mV is equivalent to 39.6 * 25C + 27C = 990C + 27C = 1017C<br>
+
+(where +27C is the cold junction temperature).<br>
+
+Adjust EGT calibration until reading is 1017C.<br>
+
+That's all. Attach the alligator-clip again (0mV) and verify that cold-junction temperature is still OK. (if offset was adjusted with a weird calibration value, it might be off now: than go back to offset adjustment).<br>
+
+Take note of the offset and calibration values for future reference (with permanent pen on the side or on a white tape on a cable).<br>
+
+Ice / Boiling water - because of the 100C (=4mV) not as precise as the 15-45mV signal above<br>
+
+Set the offset to 255 and the calibration to 157.<br>
+
+Adjust the calibration until you get a 100degree difference between the ice and boiling water - then use the offset to set the temperature so that it reads 0 in ice, and check the boiling water temperature to ensure that the temps are scaling properly.<br>
+
+
+		</p>
+
+	</font></BODY>
+</HTML>

@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<title>Automatic file updates</title>
+</head>
+
+<body bgcolor="#fcfcfc" text="#222">
+	<font face="Arial">
+	<p>Subpage of <a href="../preferences_menu.html"><b>Preferences menu</b></a></p>
+	<p>
+	<font size="+1">Automatic file updates</font><br><br>
+	VemsTune can update some essential files found in the VemsTune directory. The update process requires a live internet connection to the VEMS server.<br><br>
+	If file update is enabled, every time you start VemsTune, VT will check for <u>new/missing</u> or <u>updated</u> files.<br><br>
+	<table border=1>
+	<tr><td>
+	<b>New/missing</b> file: the file can be found on the server but it is has not been downloaded yet into the appropriate VemsTune directory<br>
+	<b>Updated</b> file: the file can be found on the server and also in the appropriate VemsTune directory, but on the server there exists an updated version of the file (e.g. a modified INI-file)
+	</td></tr>
+	</table><br>
+	<br>
+	<font size="+1">Automatic file updates settings</font><br><br>
+	Click on <b>Preferences >> Automatic updates settings</b><br><br>
+	<img src="../../images/automaticupdates.png"><br><br>
+	<b>Choose</b>
+	<ul>
+		<li><i>Never update files</i> - if you do not let VemsTune to automatically search and download files</li>
+		<li><i>Show confirmation dialog on update</i> - if you want the VemsTune to ask you for confirmation every time when it founds files to update (see <a href="#confdialog">confirmation dialog</a>) (<b>Recommended setting</b>)</li>
+		<li><i>Update automatically</i> - if you want VemsTune to download and update files without any question</li>
+	</ul>
+	<br><br>
+	<a name="confdialog"><font size="+1">Confirmation dialog</font></a>
+	<br><br>
+	<img src="../../images/automaticupdates2.png"><br><br>
+	<ul>
+	<li>If you choose <i>Yes</i>, the VemsTune will download and overwrite the missing/updated files</li>
+	<li>If you choose <i>No</i> <b>AND</b> <i>Do not ask me...</i> checkbox is <b>ON</b>, the VemsTune will not download/update anything, and it will not ask you again until other or newer updates are available.</li>
+	<li>If you choose <i>No</i> <b>AND</b> <i>Do not ask me...</i> checkbox is <b>OFF</b>, the VemsTune will not download/update anything now but it will check the files and ask you for confirmation next time you run the program</li>
+	</ul>
+	<br><br>
+	However you have disabled the automatic updates or missed an update, you can always check&download manually if you click on <b>Preferences >> Update files manually</b> menu.<br>
+	<br><br>
+
+	<font size="+1">For advanced users</font><br><br>
+	At this moment <i>INI</i>, <i>help</i> and <i>default firmware config</i> files are under "version control". It is supposed that you do not modify these files manually!<br>
+	VemsTune will not check for files that you have removed or modified. If you want to restore them, use must use the <b>Update files manually</b> feature. Missing files will be downloaded,
+	and the modified files will be overwritten with the original version. Before overwriting VemsTune creates a backup of your modified file (with .bak extension)
+	</font>
+</body>
+
+</html>

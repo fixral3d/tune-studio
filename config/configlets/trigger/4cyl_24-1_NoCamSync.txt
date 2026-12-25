@@ -1,0 +1,15 @@
+#Trigger settings for, 24-1 4cyl with camsync
+ign_tdcdelay=78
+trigger_tooth=00
+another_trigger_tooth=0C
+tooth_wheel=17
+primary_trigger=11
+secondary_trigger=02
+ignchmax=03
+alternate=03
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=3C
+max_prim_per_sec_count=FF
+h[1]=00 0C 00 0C 00 00 00 00
+config11=30
+strig_validation=00

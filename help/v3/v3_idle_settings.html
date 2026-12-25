@@ -1,0 +1,75 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_idle_control_menu.html"><b>Idle Control Settings</b></A> </p><br>
+		<p><b>Idle Control General</b></p>
+
+		<p><b>Control Type</b></p>
+		<ul>
+			<li>PWM: Used with PWM type idle control valves, either two wire or three wire types, for best control apply external Schottky diode flyback.
+			<li>Stepper: Used with stepper motor type idle control valves both bi-polar and uni-polar stepper motors are supported.
+			<li>ON/OFF: Used with old-style bi-metallic valves.
+		</ul>
+		
+		<p><b>Control Enable, Max TPS Value</b><br>
+		Idle control (and <i>Overrun Fuelcut</i>) are active below this TPS threshold.  
+		</p>
+		
+		<p><b>Idle Target RPM Cold Engine</b><br>
+		Enter the RPM you wish to hold the engine when cold.
+		</p>
+		<p><b>Max Temperature for Cold Idle RPM</b><br>
+		The cold idle RPM is held up to this temperature.
+		</p>
+		<p><b>Idle Target RPM Warm Engine</b><br>
+		Enter the RPM you wish to hold the engine when warm.
+		</p>
+		<p><b>Min Temperature For Warm Idle RPM</b><br>
+		The warm idle RPM is held above this temperature.
+		</p>
+		<p><b>Idle Afterstart RPM, Added Value</b><br>
+		Just after starting up, raise the idle RPM by this much, while afterstart active.
+		</p>
+		<p><b>Idle Afterstart Rampdown Time</b><br>
+		Lower the Afterstart added RPM linearly down to 0 after each set cycle Time. 
+		<ul>
+				<li>Before 1.2.15 firmware trapeziod behaviour is used, this means: after Idle Afterstart Rampdown Time seconds lower "afterstart added rpm" with 10 rpm per 100msec until 0. 
+									As can be seen "Idle Afterstart Rampdown Time" in trapezoid behaviour is wait time before decrease. Example: "afterstart added rpm" = 200, "Idle Afterstart Rampdown Time" = 5; Total Afterstart duration = 5 + 200/10rpm * 0.1 = 7 seconds.
+				<li>From 1.2.15 firmware and up a triangle behaviour is used, this means: after Idle Afterstart Rampdown Time lower "afterstart added rpm" with 10 rpm, reload timer with "Idle Afterstart Rampdown Time", iterate until added rpm 0. 
+									As can be seen "Idle Afterstart Rampdown Time" in triangle behaviour is cyle time. Example: "afterstart added rpm" = 200, "Idle Afterstart Rampdown Time" = 5; Total Afterstart duration = 200/10rpm * 5 = 100 seconds.
+		</ul>		
+		</p>
+		
+		<p><b>Refpos Addition for MAT, Slope</b><br>
+		Compensation curve for IAC reference position based on MAT, selected slope scaled with current MAT reading and is added to IAC reference position. <br><br>
+		Example: Selected slope 12.5%, 32 Step / 70C: <br><br>
+		@ 35 degree C MAT this would result in: 35 / 70 * 32 = 16 added Steps (or 6.25 % Duty). <br>
+		@100 degree C MAT this would result in: 100 / 70 * 32 = 45 added Steps (or 17.8 % Duty). <br>
+		</p>	
+		
+		<p><b>IAC Follows TPS When Not Idle</b><br>
+		When the TPS is above the idle threshold, normally the IAC
+		reverts back to the reference position selected from the
+		<i>IAC Reference Curve, PWM</i>. You can choose to let the IAC
+		valve follow the TPS for smoother transients in low load
+		driving.<br>
+		
+		<p><b>IAC Forced Closed Minmap</b><br>
+		When Map value is bigger the this threshold the IAC Position will be set to the Iac Forced Closed Position.<br>
+		Normally 510 (disable); Useful when Turbo pressure escapes through IAC valve on boost.<br>
+		</p>
+		
+		<p><b>IAC Forced Closed Position</b><br>
+		When engine MAP value is bigger than IAC Forced Closed Minmap value, the IAC position is forced to IAC Forced Closed Position.<br>
+		</p>
+		
+		<p><b>IAC Alpha-N Load Compensation</b><br>
+		Alpha-N only, IAC contribution to internal load (added to TPS). 
+		Max 12.4% (at 100% IAC duty or 255 IAC steps). To disable set this to 0<br>
+		
+		<p>
+		<b>For testing:</b><br>
+ 		VemsTune can set a fixed IAC position, see: Tools menu/IAC Lock.
+		</p>
+	</font></body>
+</html>

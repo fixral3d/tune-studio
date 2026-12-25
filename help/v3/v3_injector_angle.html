@@ -1,0 +1,31 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<p><b>
+		Injector Timing (Injection End Angle tune)
+		</b><br>
+
+<!--nocomment
+<img src="../images/injector_angle_curve.png"></img><br>
+nocomment-->
+
+
+Set the desired injection end angle before TDC.
+
+<ul>
+	<li>This feature requires cam sync and is tuneable from Firmware 1.1.80 an onwards.
+	<li>To disable, or in case of no cam sync sensor, use 720 degrees everywhere.
+	<li>The injector outputs must match the relevant ignition output, to make the angle relate properly to TDC.
+</ul>
+
+<p>
+The fuel pulse is not allowed to start before the last ignition event on the same cylinder, if that is exceeded the end angle will be delayed. For a 360 degree setting the max duty cycle is 50%. Total pulsewidth will always be correct, only the end angle will move.
+</p>
+
+<p>
+Suggested value for new installs is between 210 and 370 degree BTDC.
+</p>
+
+	</font></BODY>
+</HTML>

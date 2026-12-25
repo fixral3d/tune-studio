@@ -1,0 +1,158 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p><br>
+		<b>Secondary trigger settings<br></b>
+
+		<p><b>Mode</b><br>
+		<ul>
+		<li><b>Use as Primary:</b> Secondary trigger input is used as primary trigger input.
+		<li><b>Disabled:</b> Secondary trigger is disabled.
+		<li><b>Cam-sync:</b> Allows syncing of engine phase to cam phase, so the ECU knows if it's exhaust or power stroke. Required for full sequential ignition and timed end-angle fuel injection.  
+		</ul>
+		</p>
+		
+		<p><b>Edge</b><br>Select either Falling or Rising, for VR sensor, always use Rising. 
+		<br><br><b>Changes to Trigger Edge, when burned to ecu, are applied on next ecu powerup; make sure to power cycle the ecu for changes to take effect.</b>
+		</p>
+		
+		<p><b><u>Advanced settings</u></b>
+		</p>
+		
+		<p><b>Edge while cranking</b><br>Typically use 'Single' edge. Setting 'Both' is experimental.
+		</p>
+		
+		<p><b>Raw value</b><br>For reference only.</b>
+		</p>
+		
+		<p><b><u>Special trigger options</u></b>
+		</p>
+		
+		<p><i>These settings are for advanced users and normally not changed unless from primary trigger dialog with configlets.</i></p>
+		
+		<p><b>Audi hall scope</b><br>When auditigger is enabled, activates (onboard) p259/ch2 to allow scoping of hall signal.
+		</p>
+		
+		<p><b>Subaru special</b><br>To use special Subaru or Suzuki trigger enable this.
+		</p>
+		
+		<p><b>Suzuki VVT special trigger</b><br>To use special Suzuki VVT trigger enable this together with Subaru special.
+		</p>
+		
+		<p><b>Subaru or Suzuki VVTI measure pulse</b><br>The trigger pulse from which to measure cam angle for cam angle control.
+		</p>
+		
+		<p><b>Nissan special trigger</b><br>To use special Nissan trigger enable this.
+		</p>
+		
+		<p><b>Nissan hardware divider</b><br>Enable only when Nissan hardware divider is applied.
+		</p>
+		
+		<p><b>Nissan sec. trigger ignore above</b><br>Ignore secondary trigger above this RPM.
+		</p>
+		
+		<p>
+		<b>Nissan widest window measurement in cam degrees (sectrigpulses) setup procedure:</b>
+		<ul>
+			<li>Setup safe mode Base setup/ECU calibrations. Set prohibit_h=0 (remember old value).</li>
+			<li>Start cranking (min 3 crank revolution).</li>
+			<li>Check Nissan count (right click, change gauge data->Basic->Nissan count). Previously: "Air correction gauge". Window length = (value_on_thegauge-100)*4.</li>   
+			<li>Set <b>Base Setup/Secondary trigger settings/Ignore sectrig pulses above</b> (secignore) Window length - 3 is a good starting value.<br>
+				Ignore sectrig pulses above (secignore), for Nissantrigger has the special meaning "synchronize to primary trigger HIGH-window longer than X sectrig pulses".</li>
+			<li>For example: 104 means 4*4=16 camdegrees (secignore=13 seems a good starting value).<br>
+			 102 means 2*4=8 camdegrees (secignore=5 seems a good starting value).<br>
+			 103 means 3*4=12 camdegrees (secignore=9 seems a good starting value).</li>
+			<li>Set back prohibit flag (Disable safe mode)</li>
+		</ul>
+		</p>
+		
+		<p><b>EVO, Minimum valid sectrig->primtrig angle</b><br>EVO minimum angle at which sectrig is accepted.
+		</p>
+		
+		<p><b>EVO, Maximum valid sectrig->primtrig angle</b><br>EVO maximum angle at which sectrig is accepted.
+		</p>
+		
+		<p><b>LS-1 forgiving</b><br>  
+		<img src="../images/LS1_triggers_around_cyl1TDC_idling_labelled.png">
+		<ul>
+			<li>With "LS1 forgiving" disabled, sectrig pulse must always come in window B or C ("A" would cause resync and advance ignition 1 crankpulse)</li>
+			<li>With HALL type primary trigger (secondary trigger can be either HALL or VR) and "LS1 forgiving" enabled (only recommended for 48+1 type LS1 trigger), during syncronisation, sectrig pulse must come in window A or B. After syncronisation, C is also allowed (without resync).</li>
+		</ul>
+		</p>
+		
+		<p><b>Missing tooth primary allow sync without camsync receive</b><br>Allows engine to enter sync without receival of valid cam-sync. Generally not recommended.
+		</p>
+		
+		<p><b><u>Filtering options</u></b>
+		</p>
+		
+		<p><b>Delayed reenable filtering</b><br>
+		The simple filter is mostly used for single pulse-type trigger, do not use with missing-tooth or multi-pulse triggers. It disables triggering for the first half of the
+		trigger period to avoid noise problems.</p>
+		
+		<p><b>Hall dirac filtering</b><br>Some installation of Hall sensors there are very small noise pulses (like dirac pulses) without information. This feature filters it.</p>	
+		
+		<p><b>Ignore sectrig pulses above</b><br>Ignore sectrig pulses above this primary tooth count. 255 to disable.
+		</p>
+		
+		<p>
+		<u>Example:</u>
+		<br><br>
+		A setting of 20 means that the secondary trigger is only considered from primary trigger tooth 0-20 (not the full window, which is 0-57 for a 60-2 wheel).
+		Only the secondary pulse which occur in the green windows highlighted on the triggerlog below are considered/accepted, all others are ignored/dropped.
+		<br><br>
+		<img src="../images/secignore.png">
+		</p>
+		
+		<p><b>Maximum primary edge between secondary edges</b>
+		<br>Ignore sectrig pulse if primary tooth count between sectrig pulses is greater than this value (neglect sectrig gap larger than this).
+		255 to disable.
+		128+N: special value (where N practically: 10..40) means:
+		Ignore sectrig pulse if primary tooth count between sectrig pulses is lower than N (neglect sectrig gap smaller than N). 
+		</p>
+		
+		<p>
+		<u>Examples:</u>
+
+		<ul>
+		<li>a setting of 20 means that the secondary trigger is only considered when the amount of primary triggers between two consecutive secondary pulses is <b>smaller</b> than 20, highlighted in green 
+		window on the triggerlog below. Only the secondary pulse at the end of the green window is accepted, all others are ignored.</li>
+		<li>a setting of 128+40 means that the secondary trigger is only considered when the amount of primary triggers between two consecutive secondary pulses is <b>greater</b> than 40, highlighted in red 
+		window on the triggerlog below. Only the secondary pulse after the end of the red window is accepted, all others are ignored.</li>
+		</ul>
+		<br><br>
+		
+		<img src="../images/max_prim_per_sec_count.png">
+		
+		</p>	
+	
+		<!-- <p><b>Event at bad trigger position</b><br> The ECU can check the camshaft trigger position if primary trigger is missing-type and secondary trigger is coil-type.<br>
+		The checker window is from sectrig minimum angle to maximum angle (located under this combobox).
+		The recomended use is to only show the bad position to you, but it can filter out the bad signals or disable injection when error found (it is not recommended, just if you now what you are doing).<br>
+		To disable this function set to just show and the min angle to 1 , max angle to 360.
+		To the details for measuring method see: <A HREF="v3_camshaft_angle_control.html">Camshaft angle control</A> -->
+		
+		<!-- <p><b>Active</b><br>  
+		Enable or disable the secondary trigger.
+		</p>
+
+		<p><b>Edge</b><br> 
+	    Always rising for VR type sensors, and typically falling for Hall sensors.
+		</p>
+
+		<p><b>Edge While Cranking</b><br>  
+		Typically use 'Single' edge. Setting 'Both' is experimental.
+		</p> -->
+
+		<!-- <p><b>Type</b><br>  
+		This is usually coil-type. One trigger point per cam revolution.
+		</p>
+
+		<p><b>Use</b><br>  
+		Always set to 'Cam sync' for normal use.
+		</p> -->
+			
+	</font></body>
+</html>
+
+

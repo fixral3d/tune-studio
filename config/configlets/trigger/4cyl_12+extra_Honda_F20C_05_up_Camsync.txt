@@ -1,0 +1,17 @@
+# Trigger settings for, 12+1extrapulse crank 4+extrapulse on cam 4cyl Honda F20C late type 2005-up DBW engine camsync
+# Primary trigger VR / others Hall 
+trigger_tooth=00
+another_trigger_tooth=06
+tooth_wheel=0C
+primary_trigger=0B
+secondary_trigger=18
+ignchmax=03
+alternate=03
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=78
+toothrel_normal=FF
+h[1]=00 12 0C 06 00 00 00 00
+config11=30
+strig_validation=08
+secignore=FF
+max_prim_per_sec_count=2

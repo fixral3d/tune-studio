@@ -1,0 +1,112 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p><br>
+		<b>Trigger Reference Tooth table<br></b>
+
+		<p>
+		This table specifies which trigger teeth represent each ignition event from the <i>Ignition Output Table</i>.
+		</p>
+
+		<p>
+		It is recommended to have tooth 0 on top, it will make the system synchronize to the engine quicker and initiate fuel and ignition events.
+		</p>
+
+		<p>
+		This table is traversed backwards just as the <i>Ignition Output Table</i>.
+		</p>
+
+		<p>
+		Example settings for auditrigger: (last three rows not used)<br>
+		0: 0<br>
+		1: 72<br>
+		2: 54<br>
+		3: 36<br>
+		4: 18<br>
+		5: 0<br>
+		6: 0<br>
+		7: 0<br>
+		</p>
+
+
+		<p><b>Special configuration for rotary trailing spark</b></p>
+		
+		<p>Full trailing-spark support is implemented since firmware 1.1.77 for these types of engines:</p>
+	<ul>
+		<li>Rotary (usually 2 or 3 rotor Wankel engines) or 
+		<li>Twin-sparkplug
+	</ul>
+	<p>With the latter system there are usually 4-8 cylinders where each cyl has 2 sparkplugs (many Alfa-Romeo). Low trailing spark delay is common here (often just a 0.5 degree to be softer on the harness and supply and for less electro-noise).</p>
+ 
+<p>
+	Important note for benchtesting: remember to generate double RPM, eg. "10000 RPM" signal when you want 5000 RPM signal for a wankel/rotary. Reason: the mazda wankel has 1 sectrig pulse every 360 degree. While the signal generators assume 1 sectrig per 720 deg. (eg. VemsTune Tools / Play trigger).
+</p>
+
+<br>
+
+<p><b>Rotary trailing spark configlet examples</b></p>
+
+<p>
+	Below we assume 12 primary trigger pulses for 1 secondary trigger pulse, but almost any other trigger should work 	(including missing tooth and even subaru/fiatstilo which does not allow HALL-dirac filtering, but works with rotary).
+</p>
+
+<p>
+	<ul>
+		<li>Adjust everything (including ign_tdcdelay) for the leading spark
+		<li>then configure reftooth=128 for trailing spark
+	</ul>
+</p>
+	This means : timed from the same tooth as the leading, just with the configured RPM-dependent delay, and using different output.<br>
+    In practice every second reftooth will be 128. The first (topmost in VemsTune) must not be 128 ... normally 0 anyway for faster sync.
+</p>
+
+
+<p><b>2 rotor example</b></p>
+
+<p>
+	(<i>note: hexadecimal 80 = 128</i>)
+</p>
+
+<p>
+	ignout2 and ignout3 are leading sparks (at 0 and 6 tooth offset respectively). The trailing spark is wasted spark on ignout6.
+</p>
+
+<ul>
+    <li>Another_trigger_tooth=06
+    <li>h[1]=00 80 06 80 ...
+    <li>h[2]=20 60 30 60 ...
+</ul>
+
+<p>
+	<b>3 rotor example</b>
+</p>
+
+<p>
+	(<i>ignch 2,3,4 are leading, 5,6,7 are trailing</i>)
+</p>
+
+<ul>
+	<li>another_trigger_tooth=04
+	<li>h[1]=00 80 08 80 04 80 ...
+	<li>h[2]=20 70 40 60 30 50 ...
+</ul>
+
+<p>
+	The delay is adjustable (0..63.75 degree) in function of RPM<br>
+	Note that the definition of degree is not as self-evident as for the alternating piston engines.
+</p>
+
+
+
+
+
+
+
+
+
+
+	
+		</p>
+	</font></body>
+</html>
+

@@ -1,0 +1,17 @@
+# Trigger settings for, 360 + 4 Nissan SR20 4cyl with 16-4-8-12 windowlengths, sync on window longer than 13 with Camsync
+# verified with firmware 1.2.27
+# no hardware divider
+trigger_tooth=00
+another_trigger_tooth=01
+tooth_wheel=04
+primary_trigger=A3
+secondary_trigger=59
+ignchmax=03
+tooth_wheel_twidth[0]=02
+tooth_wheel_twidth[1]=D0
+h[1]=00 03 02 01 00 00 00 00
+config11=31
+strig_validation=04
+secignore=0D
+max_prim_per_sec_count=FF
+sectrig_maxrpm=1F

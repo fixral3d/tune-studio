@@ -1,0 +1,17 @@
+clt_curve[0]=FE
+clt_curve[1]=C7
+clt_curve[2]=AD
+clt_curve[3]=9F
+clt_curve[4]=93
+clt_curve[5]=8B
+clt_curve[6]=83
+clt_curve[7]=7C
+clt_curve[8]=76
+clt_curve[9]=70
+clt_curve[A]=6A
+clt_curve[B]=64
+clt_curve[C]=5D
+clt_curve[D]=55
+clt_curve[E]=4D
+clt_curve[F]=44
+clt_curve[G]=3C

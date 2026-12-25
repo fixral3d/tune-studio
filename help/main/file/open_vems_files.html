@@ -1,0 +1,89 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../file_menu.html"><b>File Menu</b></A> </p>
+		<p>
+		<font size="+1"><b>Open Vems files advanced</b></font>
+		<br>
+		<p>
+		<font size="+1"><b>Table of Contents</b></font><br><br>
+		<a href="#overview">Overview</a><br>
+		<a href="#parts_of_the_dialog">Parts of the dialog</a><br>
+		<a href="#buttons">The buttons</a><br>
+		<a href="#columns">Select columns to be shown</a><br>
+		<a href="#search">Searching</a><br>
+		</p>
+		<hr>
+
+		<a name="overview">This dialog is an extended file open dialog showing some important data of the VemsTune related files.</a><br><br>
+		<img src="../../images/openvemsfilesadv_1.png"><br><br>
+
+		<a name="parts_of_the_dialog"><b><font size="+1">Parts of the dialog</font></b></a><br>
+		<ol>
+			<li>The currently selected folder. You can navigate with this combobox in the directory structure</li>
+			<li>The buttons. See description <a href="#buttons">below</a></li>
+			<li>The file list. You can order files by name, size, modification date, type, firmware version, maximum value of RPM, maximum value of MAP, the number of trigger errors, and the GPS data (present or not)<br>
+			You can select which columns should be shown and change the column order (see <a href="#columns">below</a>)
+			</li>
+			<li>The selected file name and the file filter: <i>all VemsTune related files</i> or <i>only config files</i> or <i>only log files</i> or <i>only triggerlog files</i></li>
+		</ol>
+
+		<br><br>
+		If you go into a directory, the VemsTune scans for new files which are not parsed yet. The found files will be parsed and saved to database. This may take a while so please be
+		patient.<br><br>
+		
+		If you do not see values in the RPM Max, MAP Max etc columns of a vemslog file, it means that the file is not analyzed yet. It will be analyzed <b>ONCE</b> if you open it and the values will be stored in database. You can force the analysis to all files in the directory if you press the <b>Analyze button</b> (see <a href="#buttons">below</a>)<br>
+		Triggerlog and config files will not be analyzed since they do not contain such kind of realtime data to analyze<br>
+		
+		<br>
+		<img src="../../images/ul-info-xl.png" width="16" height="16">&nbsp;<b>What does "parsed" and "analyzed" mean?"</b><br>
+		Every time you open this dialog, the VemsTune scans for new files which are not described in the database. If files are found, some elementary data are extracted from the headers (like
+		firmware version, modification date, the type - log or config file etc). These data are stored in the database (the file is <u>parsed</u>).<br>
+		Some properties of the log files can be stored also in the database - the maximum RPM/MAP values, the number of trigger errors and the present of GPS data. To store them, an analysis
+		should be run on the file. This is done automatically in the background if you open the file, or manually if you click on the <a href="#buttons">Analysis button</a>. If VemsTune has calculated the RPM, MAP etc values, it stores them in the database and from this point the file is <u>analyzed</u>.
+		
+		<br><br>
+		<b><font color="#ff0000">IMPORTANT:</font></b> only valid VemsTune related (vemsconfig, vemslog, triggerlog) files will be (parsed and) listed. There is no option to show other types of files
+	
+		<br>
+		<br>
+		<a name="buttons"><font size="+1"><b>The buttons</b></font></a>
+		<table border="1" cellpadding="5" cellspacing="1">
+			<tr><td><img src="../../images/fadv_icon_1.png"></td><td>Go to the parent folder</td></tr>
+			<tr><td><img src="../../images/fadv_icon_2.png"></td><td>Analyze all files in the current directory (it may take a while)</td></tr>
+			<tr><td><img src="../../images/fadv_icon_3.png"></td><td>Search files in the VEMS home directory (see <a href="#search">below</a>)</td></tr>
+			<tr><td><img src="../../images/fadv_icon_4.png"></td><td>If the VEMSLog contains GPS data, you can export the data into KML or GPX format</td></tr>
+			<tr><td valign="top"><img src="../../images/fadv_icon_5.png"></td><td>Show GPS route toggle button.<br><br>If GPS data is present in the log file, a small map is shown next to the filelist.<br>
+				<img src="../../images/fadv_gpsmap.png">
+			</td></tr>
+		</table>
+		
+		<br><br>
+		<a name="columns"><font size="+1"><b>Select columns to be shown</b></font></a><br>
+		Right-click on the header of the filelist (marked by No.3 on the image), you will see this dialog:<br>
+		<img src="../../images/fadv_columns.png"><br><br>
+		- Check/uncheck the appropriate checkbox to choose the columns you want to see on the dialog<br>
+		- You can also set up the column order by moving up/down the elements (click on the element to select it and then click on <i>Move up/Move down</i> buttons)<br>
+		<br><br>
+		
+		<a name="search"><font size="+1"><b>Searching</b></font></a><br><br>
+		<img src="../../images/fadv_search.png"><br><br>
+		You can search VemsTune related files by giving search criteria, like:
+		<ul>
+			<li>the minimum and maximum filesize (in bytes)</li>
+			<li>modification date</li>
+			<li>firmware version</li>
+			<li>the minimum and maximum value of the RPM</li>
+			<li>the minimum and maximum value of the MAP</li>
+			<li>the minimum and maximum number of trigger errors</li>
+			<li>whether the logfile should contain GPS data or not</li>
+		</ul>
+		- You can set the same value to the Min. and Max. value input box by clicking on the <b>=</b> button.<br>
+		- Only non-empty values are considered as search criteria.<br>
+		<br>
+		<u><font color="#ffa000">Notice:</font></u> the result of the search <u>can not be sorted</u> in the filelist<br><br>
+		
+</p>
+	</font>
+	</BODY>
+</HTML>

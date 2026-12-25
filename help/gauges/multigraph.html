@@ -1,0 +1,74 @@
+<HTML>
+<title>Multi Graph</title>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../main/gauges.html"><b>Gauges</b></A> </p><br><br>
+		<b>The parts of the Multi Graph:</b><br><br>		
+		<img src="../images/mvg.png"></img>
+		<br><br>		
+		<table><tr><td width=50></td><td>
+		<ul>
+			<li><font size="+1"><b>Toolbar</b></font><br>
+				Contains:<br>
+				<table class="table">
+					<tr><td><img src="../images/refresh16.png"></td><td>Switch on/off gauge refresh. If click somewhere in the multigraph, the selected position will be refreshed on the gauges, if this setting is on.</td></tr>
+					<tr><td><img src="../images/drawingpin-16.png"></td><td>Open markers settings dialog. Show/hide the markers on the graph.</td></tr>
+					<tr><td><img src="../images/update.png"></td><td>Update graph log history. <a href="#update">details...</a></td></tr>
+					<tr><td><img src="../images/graphedit-16.png"></td><td>Open descriptor editor for current profile. <a href="multigraph_desc.html">details...</a></td></tr>
+					<tr><td><img src="../images/themeedit-16.png"></td><td>Open theme editor for current profile. <a href="multigraph_themes.html">details...</a></td></tr>
+					<tr><td><img src="../images/search-16.png"></td><td>Open search dialog. <a href="../gui/loghistorysearch.html">details...</a></td></tr>					
+					<tr><td><img src="../images/zoom16-in.png"></td><td>Zoom in</td></tr>
+					<tr><td><img src="../images/zoom16-out.png"></td><td>Zoom out</td></tr>
+					<tr><td><img src="../images/zoom16-toori.png"></td><td>Zoom to 100%</td></tr>
+					<tr><td><img src="../images/zoombox.png"></td><td>Select zoom from 2000% (max) to fitted ratio(1/n)</td></tr>
+				</table>
+					</li>
+			<li><font size="+1"><b>Time ruler</b></font><br>
+			Shows the graph time with milliseconds.				
+			</li>
+			<li><font size="+1"><b>The graph</b></font><br>
+			
+			</li>			
+			<li><font size="+1"><b>Summary bar</b></font><br>
+				Shows the whole log memory.
+				Contains:<br>
+				<ul>
+					<li>Symbol expression based search result.</li>
+					<li>Actual selection</li>
+					<li>Current cursor position</li>
+					<li>Markers
+						<ul>
+							<li><a href="#usermarker">User</a></li>
+							<li><a href="#staticmarker">Static</a></li>
+						</ul>
+					</li>
+				</ul>	
+			</li>
+			<li><font size="+1"><b>Status bar</b></font><br>				
+				Contains:<br>
+				<ul>
+					<li>Info about the selection (start -> end = different, if the selection exists)</li>
+					<li>Zooming info</li>					
+		</ul>
+			</li>
+		</ul>
+		
+		<br><br>		
+		Good to know...<br>
+		<ul>
+			<li>If the opened file doesn't have enough data, the MultiGraph will not draws a graph.</li>			
+		</ul>
+		<br><br><br><br>
+		
+		<b><a name="update">Update overwiev</a></b><br>
+		<div style="margin-left: 20px;">
+		If connected an ECU, the log memory of the VemsTune is beeing empty and the MultiGraph will not draws a graph. 
+		The multigraph has no "realtime" mode at the moment, so altough the log memory of the VemsTune is growing, the graph will not refreshing automatically.<br>
+		If you want to watch the new data press the "Update" button on the MultiGraph toolbar. This is refreshing the scrollbar of the MultiGraph, and you will be able to scroll to.
+		</div>
+		
+		</td></tr></table>
+		
+	</font>
+	</BODY>
+</HTML>

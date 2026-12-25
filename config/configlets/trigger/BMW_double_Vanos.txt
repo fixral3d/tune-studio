@@ -1,0 +1,19 @@
+#trigger settings for missing tooth 60-2 primary 6+extra secondary and 6 pulse third trigger for 6 cyl
+trigger_tooth=04
+another_trigger_tooth=14
+tooth_wheel=3A
+primary_trigger=01
+secondary_trigger=19
+ignchmax=05
+alternate=15
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=18
+config11=50
+strig_validation=00
+secignore=0C
+vvti_measure_tooth=0E
+max_prim_per_sec_count=0F
+#camshaft control : 375 Hz, Vanos, Third trig enable
+vvti_cold=1C
+h[1]=00 64 50 3C 28 14 FF FF
+

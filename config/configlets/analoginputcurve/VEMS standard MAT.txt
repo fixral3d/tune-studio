@@ -1,0 +1,17 @@
+analin_curve[0]=9A
+analin_curve[1]=63
+analin_curve[2]=49
+analin_curve[3]=3B
+analin_curve[4]=2F
+analin_curve[5]=27
+analin_curve[6]=1F
+analin_curve[7]=18
+analin_curve[8]=12
+analin_curve[9]=0C
+analin_curve[A]=06
+analin_curve[B]=00
+analin_curve[C]=00
+analin_curve[D]=00
+analin_curve[E]=00
+analin_curve[F]=00
+analin_curve[G]=00

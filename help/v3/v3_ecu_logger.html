@@ -1,0 +1,79 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_ecu_logger_menu.html"><b>ECU Logger menu</b></A> </p>
+		<p><b>ECU log settings</b><br>
+
+<p>After enabling ECU internal logging, log recording will start every time the engine is started. </p>
+<p>Logs can be downloaded from <i>Tools / SD Card Log / Search SD files </i>. All logs can be erased from the same menu</p>
+<p>A new file is created for every engine start. Appears in the Overview window (ordered by time)</p>
+<p><b>ECU Logger dialog settings:</b></p>
+<ul>
+	<li>ECU Logger enabled : enable or disable SD logging function.<b> Enabling SD log disables Knock sensing</b>.
+	<li>RT logging condition :
+	<ul>
+		<li>SD logging can be enabled by user defined condition (eg. during "boost").
+		<li>SD logging active when function active.
+		<li>Possible enable condition: Misc outputs, WOT actuator, or Enable after first engine start (default option).
+	</ul>
+	<li>Stop condition afterlogging:
+	<ul>
+		<li>In conditional logging, logging stops after specified time, after the logging condition no longer holds.
+	</ul>
+	<li>ECU Log uses Byte stuffed format (experimental, NOT recommended):
+	<ul>
+		<li>It is a new format: VemsTune support since 2011-02-17.
+		<li>Benefits: can store more type of data on SD card (Datalog, GPS, Triggerlog, related config).
+		<li>Minor disadvantage: displayed time in the "Search SD files" (estimated from file length) might be slightly longer than real. After download the log length is precisely known, the log has good timestamps.
+	</ul>
+	<li>Automatic GPS Log on main serial port: Enables GPS log to SD card on the main serial (ECU configuration port ), for more details see: GPS log section.
+	<li>GPS Log Baud rate: set GPS baud rate (reboot v3 after changing).
+</ul>
+
+<p><b>Search SD files (SD Card overview):</b></p>
+<ul>
+	<li>The displayed time is estimated from file length.
+	<li>If logged GPS data is available in the file, then GPS date and time (log-start time) shown in the summary window.
+	<li>Preferrably load the matching config before downloading SD-log directly (from a PC-connected) SD-card. 
+	<li>If config/tables changed after the log was captured, the tables in the vemslog might be misleading.
+	Eg. runtime VE_current differ from VE table, or runtime sparkadv differ from sparkadvance table. Note: runtime MAP, RPM and lambda, and almost all runtime values (except EGT, that depends on calibration in config) will be correct anyway.
+</ul>
+<p>Typically a 1GByte SD-card can store: ~360 hours of logging.</p>
+
+<p><b>GPS log:</b></p>
+<ul>
+	<li>GPS (NMEA) data can be logged to V3 internal SD Card (interleaved with other runtime data) if a GPS module is connected to the ECU (1st or 2nd) serial port.
+	<li>If connected to the main (1st) serial port ( ECU configuration port ) Enable "Automatic GPS Log on main serial port", and disable AIM.
+	<li>If connected to 2nd serial port, Disable "Automatic GPS Log on main serial port. Incompatible with 1-wire/iButton (because 1-wire uses the 2nd serial port). 
+	<li>To verify the GPS log settings see the config Overview Expression grid.
+</ul>
+
+<br>
+<!--nocomment
+Connecting RS232 GPS to 2nd serial port (GND and TX signal, since GPS RX signal not needed):
+<BR>
+<img src="../images/GPS_to_v32ndSerialport_31052011037_m.jpg" ALT="Connecting the GPS RS232 to 2nd serial port"></img><br>
+nocomment-->
+
+<p><b>Testing the second serial input:</b></p>
+<ol>
+	<li>Upload a firmware with second serial port support (fw 1.1.89 or later) 
+	<li>Set up the GPS log to second serial:
+	<ul>
+		<li>ECU Logger enabled: SDCard
+		<li>ECU Log use Byte stuffed format: Enable 
+		<li>Automatic GPS Log on main serial port: Disable
+		<li>GPS Log Baud rate: 4800
+	</ul>
+	<li>Reboot the ECU
+	<li>Erase the SD Card or check which is the latest file number
+	<li>Start SD logging manually (Tools/SDcard/Start SD log)
+	<li>Connect PC to second serial port
+	<li>Start a Serial terminal program, open the correct port with 4800 Baud
+	<li>Send the <A HREF="misc/20110208115553_auto.log">GPS saved log</A> file
+	<li>Search SD files, save the latest log
+	<li>Open Vemslog, verify that GPS data is available (shift + 2: GPS gauge group) Search SD files, save the latest log
+
+</ol>
+</font>
+</body></html>

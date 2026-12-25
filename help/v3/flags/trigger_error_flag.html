@@ -1,0 +1,34 @@
+<HTML>
+<title>Trigger error flag</title>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="basic_flags.html"><b>V3 basic flags</b></A> </p><br>
+		<b>Trigger error type flag or isTriggerError flag<br></b>
+		<br>
+<ul>
+	<li>The isTriggerError flag shows if any trigger error occured, for details use the Trigger error type flag.
+	<li>The Trigger error type flag shows which type of trigger error has been detected by the ECU.
+	<li>The error message will show the problem at least 1.6 seconds.
+	<li>If more then one error has been detected, the latest error message will be shown.
+
+	<li>Meaning of values:
+	<ul>	
+		<li><b>No Tr Error</b>: no trigger error detected.
+		<li><b>Too many Pr.trig</b>: too many primary triggers detected (secondary trigger can be missing).
+		<li><b>Less Pr.trig</b>: less primary trigger detected than it should be.
+		<li><b>Too many Sec.trig</b>: too many secondary trigger detected than it should be.
+		<li><b>Less many Sec.trig</b>: less secondary trigger detected than it should be.
+		<li><b>Sec trig pos bad</b>: secondary trigger detected on bad position according to sectrig validation (to disable it just set minimum to zero and maximum to 360. at <A HREF="../v3_secondary_trigger_settings.html">Secondary trigger settings</A>).
+		<li><b>Tooth length bad</b>: the tooth width seems to be wrong (only if Advanced filter is enabled).
+		<li><b>Safe Mode</b>: the ignition and injection are prohibited, because
+		<ul>
+			<li> on the ECU calibration dialog the "prohibit configuration" is bad 
+			<li> <b> OR </b>configured to iButton and not yet touched it </b>
+			<li> check these settings at <A HREF="../v3_ecu_calibration.html"><b>ECU calibration</b></A>
+		</ul>
+	</ul>
+</ul> 
+
+	</font>
+	</BODY>
+</HTML>

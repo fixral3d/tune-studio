@@ -1,0 +1,16 @@
+# Trigger settings for Rover-k, Lotus Elise e324 4cyl without camsync
+# Verified against firmware 1.2.27
+ign_tdcdelay=78
+trigger_tooth=00
+another_trigger_tooth=12
+tooth_wheel=20
+primary_trigger=11
+secondary_trigger=02
+ignchmax=03
+alternate=03
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=28
+h[1]=00 12 00 12 00 00 00 00
+config11=30
+max_prim_per_sec_count=FF
+strig_validation=00

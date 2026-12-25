@@ -1,0 +1,33 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_motorsport_menu.html"><b>Motorsport menu</b></A> </p><br>
+
+		<p><b>Shift-Cut</b><br>
+
+		Shift-cut is a tool to protect the clutch and the gearbox while changing gear at high engine speed.<br>
+		Button is active when the chosen input channel voltage is out of the configured thresholds.<br>
+
+		<p><b>Shift-Cut settings</b><br>
+			
+		<p>
+		<ul>
+		<li><b>Activating condition:</b>When shiftcut input voltage is out of low and high threshold and Throttle position is bigger then Shiftcut Min TPS and engine speed is higher than Shiftcut Min RPM.
+		<li><b>Deactivating condition for fuelcut and shiftcut retard:</b> The deactivating time elapsed or if time was set to 1020(means forever) then at the button release.
+		<li><b>Deactivating condition for ignition cut:</b> Same as above or when engine speed is under Shiftcut Min RPM.
+		</ul>
+		Configure variables: <br>
+		<ul>
+
+		<li><b>Cut Spark:</b> if it is active then the ECU uses fix ignition cut and ignition retard.
+		<li><b>Cut Fuel:</b> if active then the ECU sets injection pulse width to zero.
+		<li><b>Input Channel:</b> which analog input connected to shiftcut button.
+		<li><b>Deactivating time:</b> time while shiftcut functions are active, if set to 1020 shiftcut enable while button active.
+		<li><b>Shiftcut min TPS:</b> if throttle position is higher than this value, shiftcut is enabled otherwise shiftcut is disabled.
+		<li><b>Shiftcut min RPM:</b> if engine speed is higher than this value, shiftcut is enabled otherwise shiftcut is disabled.
+		<li><b>Shiftcut Retard:</b> if shiftcut is active then the ignition is set to fixed spark angle <b>after</b> TDC.
+		<li><b>Shiftcut Ignition cut:</b> if shiftcut is active and the RPM is higher than the limit, the ECU will not ignite always, you can set here how many percents the ECU does not ignite
+		</ul>
+		</p>
+	</font></body>
+</html>

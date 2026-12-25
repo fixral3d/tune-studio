@@ -1,0 +1,8 @@
+display_mode[0]=02
+display_mode[1]=0A
+display_mode[2]=8A
+display_mode[3]=0A
+display_mode[4]=8A
+display_mode[5]=0A
+display_mode[6]=8A
+display_mode[7]=8A

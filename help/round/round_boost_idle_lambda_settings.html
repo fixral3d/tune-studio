@@ -1,0 +1,56 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="round_boostcontrol_menu.html"><b>Boost Control Menu</b></A> </p>
+		<p><b>Boost/Idle/Lambda settings</b><br>
+</p>
+
+<ul>
+<li>The Round Unit has a High Power control output (named Boost solenoid).
+<li>The output can use for several control feature: <b>Boost control (2 adc input available),Idle control, Lambda control or EGT control.</b>
+<li>The output is on the DSub15 connector pin 12. It can pull down to GND.
+<li>All control method has a PID controller a reference and a target.
+<li>The Boost output PWM period is 52ms (19Hz).
+<li><b>The PID controller</b>
+	<ul>
+	<li>The PID controls the output to set the system to the target point.
+	<li>The output PWM value = reference curve(RPM) + P term + I term + D term
+		<ul>
+		<li>P term(boost out): ( target value - measured value) * KP / 163.84 
+		<li>P term(pwm0,4 out): ( target value - measured value) * KP / 655.36
+		<li>I term: Boost integral * KI /10.24 (Boost integral increments by (target value - measured value) / 16 in every ms)
+		<li>D term: (Previous measued value - actual measured value) * KD / 8192 (measurement are in every ms)
+		<li>Integral limit : maximum of boost integral change
+		</ul>
+	</ul>
+<li><b>The reference</b><br>
+	<ul>
+	<li>It is the base PWM output when the measured value equals to the target.
+	<li>If enabled RPM dependent curve can use.
+	</ul>
+<li><b>The target</b>
+	<ul>
+	<li>The target is the value which needed in the system. (For example: 200Kpa)
+	<li>It is different in different method, see at the target curves.
+	<li>If enabled RPM dependent curve can use.
+	</ul>
+<li><b>Special note to Boost target:</b>
+	<ul>
+	<li>The Boost method use the analog input as a MAP sensor.
+	<li>Before use the control function, calibrate your Analog in to show value in Kpa (
+	<A HREF="round_analog_input_settings.html"><b>Analog input settings</b></A>). 
+	</ul>
+<li><b>PWM 0 and PWM 4 outputs only on Round V2</b>
+	<ul>
+	<li> Round V2 has 3 pwm outputs:
+		<ul>
+		<li>Boost output: same as Round V1 on Dsub15 pin 12
+		<li>PWM 0 output: on Dsub15 pin2 
+		<li>PWM 4 output: on Dsub15 pin3 
+		</ul>
+	<li> Functionality is the same as Boost control above with configurable period.
+	<li> <b>Only one output can use the RPM dependent curve at the same time.</b>
+	</ul>
+</ul>
+	</font></BODY>
+</HTML>

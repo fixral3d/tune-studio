@@ -1,0 +1,24 @@
+# Trigger settings for Maserati Oddfire v6 90+150 engine
+# Primary trigger VR 
+# Secondary trigger VR
+# from 1.2.6 ODDFIRE must be set (adjust alpha-N and MAT-retard after applying this)
+# verified correct operation on 1.2.27, watch out different h[3] than pre 1.2.27 firmware
+config13=03 
+config11=50
+primary_trigger=A3
+secondary_trigger=19
+tooth_wheel=06
+trigger_tooth=00
+another_trigger_tooth=01
+tooth_wheel_twidth[0]=01
+tooth_wheel_twidth[1]=E0
+ignchmax=05
+toothrel_normal=42
+toothrel_missing=F0
+max_prim_per_sec_count=FF
+secignore=FF
+strig_validation=00
+ign_tdcdelay=C8
+h[1]=00 05 04 03 02 01 00 00
+h[3]=00 78 00 78 00 78 00 00
+

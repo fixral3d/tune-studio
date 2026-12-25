@@ -1,0 +1,15 @@
+#trigger settings for 60-2 5 cyl
+ign_tdcdelay=78
+trigger_tooth=00
+another_trigger_tooth=18
+tooth_wheel=3A
+primary_trigger=01
+secondary_trigger=19
+ignchmax=04
+alternate=14
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=18
+config11=40
+max_prim_per_sec_count=FF
+strig_validation=00
+h[1]=00 60 48 30 18 FF FF FF

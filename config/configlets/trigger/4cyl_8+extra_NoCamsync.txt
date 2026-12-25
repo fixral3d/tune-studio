@@ -1,0 +1,16 @@
+#Trigger settings for, 12+1extrapulse 4cyl honda engine with camsync
+trigger_tooth=00
+another_trigger_tooth=04
+tooth_wheel=08
+primary_trigger=0A
+secondary_trigger=02
+ignchmax=03
+alternate=03
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=B4
+toothrel_normal=FF
+h[1]=00 04 00 04 00 00 00 00
+config11=30
+strig_validation=08
+secignore=FF
+max_prim_per_sec_count=2

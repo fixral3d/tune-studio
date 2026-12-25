@@ -1,0 +1,16 @@
+#Trigger settings for BMW M20 engine with VR trigger
+ign_tdcdelay=78
+trigger_tooth=04
+another_trigger_tooth=14
+tooth_wheel=3A
+primary_trigger=01
+secondary_trigger=02
+ignchmax=05
+tooth_wheel_twidth1=18
+tooth_wheel_twidth2=00
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=18
+max_prim_per_sec_count=FF
+strig_validation=00
+h[1]=28 14 00 28 14 00 00 00
+

@@ -1,0 +1,59 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../main/round.html"><b>Round</b></A> </p>
+		<p><b> Round Hardware </b><br>
+<ul>
+	<li><b>Connectors Pinouts:</b>
+	<li><b>RS232</b> - DSUB9 female. Note that any extension cable needs to be straight through and not cross-over.
+	<ul>
+		<li> 2: RX
+		<li> 3: TX
+		<li> 5: GND
+	</ul>
+	<li><b>Main connector</b> -  DSUB15 male. 
+	<li>On <b>Round V1</b> (serial number is under 3000):
+	<ul>
+		<img src="../images/round/15PinPortV1.png"></img>
+		<li><i>Note that the (now standard) flying loom version has the WBO2 pins on the WBO2 connector, so those 5 pins (pin 2,3,4,5 and 7) of the DSUB15 are NOT connected:</i>
+		<li>1: Vout (Lambda output signal +) - configurable as either Narrow band, wideband 0-1v through to 0-5v.
+		<li>6: VBatt+ (12V)
+		<li>8: analog input for conditioned signal or NTC-type temperature sensor. The input has internal pullup to 4V. As a side-effect, an unconditioned signal (TPS) can slightly be raised (recalibrate TPS, or use 10k series resistor to decrease this effect). Pressure-sensors (MAP and boost) and MAF are usually conditioned (though we heard that a certain MAF was not), see: <A HREF="round_analog_input_settings.html">Analog input settings</A> 
+		<li>9: Vout-gndref (voltage output signal) -. Connect to GND or max 2..5V potential (with higher voltage on this pin, max output voltage on Vout will be limited).
+		<li>10: RPM/Wheel Speed input
+		<li>11: RPM reference (input threshold can be adjusted; normally leave open)
+		<li>12: 5A Power control (Boost output)
+		<li>13: Power GND connect all GND-s
+		<li>14: Power GND connect all GND-s
+		<li>15: GND (Power or signal) connect all GND-s. If you connect this ground to the EGT- (sensor - white wire) than this can be separate from the pin14 and pin14 (pin12 and pin14 always used for powerGND)
+		<li>Also wire supply voltage to WBO2 Heater to sensor pin 3 through 5A fuse (already wired this way in the supplied harness)
+	</ul>
+	<li>On <b>Round V2</b> (serial number is from 3000):
+	<ul>
+		<img src="../images/round/15PinPortV2.png"></img>
+		<li><i>Note that the (now standard) flying loom version has the WBO2 pins on the WBO2 connector, so those 5 pins (pin 2,3,4,5 and 7) of the DSUB15 are NOT connected:</i>
+		<li>1: Vout (Lambda output signal +) - configurable as either Narrow band, wideband 0-1v through to 0-5v.
+		<li>2: 5A Power control (PWM 0 output) Protected with flyback diode, connect max VBatt+ (absolute maximum is 15V)
+		<li>3: 5A Power control (PWM 4 output) Protected with flyback diode, connect max VBatt+ (absolute maximum is 15V)
+		<li>4: analog 2 input (0-5V maximum) 
+		<li>5: digital input 0 (0-5V maximum)
+		<li>6: VBatt+ (12V)
+		<li>7: digital input 4 (0-5V maximum)
+		<li>8: analog input for conditioned signal or NTC-type temperature sensor. The input has internal pullup to 4V. As a side-effect, an unconditioned signal (TPS) can slightly be raised (recalibrate TPS, or use 10k series resistor to decrease this effect). Pressure-sensors (MAP and boost) and MAF are usually conditioned (though we heard that a certain MAF was not), see: <A HREF="round_analog_input_settings.html">Analog input settings</A> 		<li>9: Vout-gndref (voltage output signal) -. Connect to GND or max 2..5V potential (with higher voltage on this pin, max output voltage on Vout will be limited).
+		<li>10: RPM/Wheel Speed input
+		<li>11: RPM reference (input threshold can be adjusted; leave open)
+		<li>12: 5A Power control (Boost output) Protected with flyback diode, connect max VBatt+ (absolute maximum is 15V)
+		<li>13: Power GND connect all GND-s
+		<li>14: Power GND connect all GND-s
+		<li>15: GND (Power or signal) connect all GND-s. If you connect this ground to the EGT- (sensor - white wire) than this can be separate from the pin14 and pin14 (pin12 and pin14 always used for powerGND)
+		<li>Also wire supply voltage to WBO2 Heater to sensor pin 3 through 5A fuse (already wired this way in the supplied harness)
+	</ul>
+
+
+</ul>
+
+		
+
+
+	</font></BODY>
+</HTML>

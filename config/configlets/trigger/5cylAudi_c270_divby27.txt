@@ -1,0 +1,15 @@
+# Audi 5 cyl c270 (135 tooth) divby27
+config11=41
+primary_trigger=C3
+secondary_trigger=19
+strig_validation=00
+sectrig_maxrpm=3C
+toothrel_missing=1A
+tooth_wheel=0A
+trigger_tooth=00
+another_trigger_tooth=02
+tooth_wheel_twidth[0]=01
+tooth_wheel_twidth[1]=20
+ignchmax=04
+h[1]=00 08 06 04 02 00 00 00
+

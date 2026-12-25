@@ -1,0 +1,20 @@
+# Trigger settings for Mazda Miata  99-01 NB 4 pulse crank, 3 pulse cam.
+# all trigger sensors HALL
+# compatible with firmware 1.2.32 and up
+# tdc delay strobed on real engine by Jorgen
+primary_trigger=A2
+secondary_trigger=58
+tooth_wheel=04
+trigger_tooth=00
+another_trigger_tooth=01
+tooth_wheel_twidth[0]=02
+tooth_wheel_twidth[1]=D0
+crank_minper=00
+ign_tdcdelay=9E
+toothrel_normal=34
+toothrel_missing=F0
+ignchmax=03
+h[1]=00 03 02 01 00 00 00 00
+max_prim_per_sec_count=FF
+strig_validation=00
+secignore=02

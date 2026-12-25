@@ -1,0 +1,2 @@
+# Ignition trimm 0 deg
+h[3]=00 00 00 00 00 00 00 00

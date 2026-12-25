@@ -1,0 +1,86 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<title>Error reporting</title>
+	<font face="Arial">
+		<p>Subpage of <A HREF="../index.html"><b>Help index</b></A></p>
+		<h2>Error reporting</h2>
+		<p>
+
+For support, the following is <B>required</B> so that we can review the setup and help:
+<BR> <B>1)</B>  <B>Editable</B> thematically organized <B>page</B> (separate page for each project). Preferrably: <A HREF="http://www.vems.hu/wiki/index.php?page=MembersPage">according to this</A>
+<BR> <B>2)</B> Reasonable <B>description of engine</B>, trigger wheel, igncoils, output wiring; anything special, and any effected input. (for 20VT motronic55 : auxiliaries on SSC6 or econoseal10, and deviations from standard would be listed)
+<BR> <B>3)</B> See the "validate check" in VT, and declare that there are <B>no VT-validation errors</B>. Otherwise full listing of VT-validate errors and while they are considered acceptable instead of fixing
+<BR> <B>4)</B> <B>Triggerlog (first without ign and inj; but also with ign and inj) ... and vemslog</B> ; Notes about what seem good and bad with them; try to separate experienced symptoms from guesses. Eg.: "in ... log at 3:42 igadv is ... but I would expect ... because..."
+Note: <A HREF="http://vems.hu/vt/help/gauges/expression_grid.html">VT calc model</A> (SHIFT+5) shows details/intermediate results for spark advance (fuel pw, iac, ...): useful to see which firmware functions / config variables contribute to the final result.
+<P>
+
+<BR><B>Step 1-2)</B> applies always (even pre-purchase, for preparation of components to buy).
+<BR><B>Step 3)</B> applies after 1st powerup and communication with controller.
+<BR><B>Step 4)</B> applies for any no-start condition or RPM-jerk, or camshaft-control related procedure (best to do it always anyway).
+<BR>Please note that <B>cooperative behavior</B> is required for support.
+Bypassing steps, not mentioning important details (about pre-life of ECU/install also) misleads support crew (=> drawing wrong conclusions)
+=> makes it virtually impossible to support (and support requirements must be met for support obviously).
+<BR><B>Follow steps, and be clear about what is intended</B>, what procedure is followed, what exact steps have been completed, what is the result of each;
+which have been bypassed (sometimes justifiable) and why. What is not according to expectations and in what way, what indications show this
+(and what can be shown to a remote party). What is feeling, conclusion, symptom, measurement, intention (try to clearly separate these and mark as such).
+<BR>
+Might seem a bit long but it isn't. It saves time (if applied) from the very first issue, and saves a lot of time for any complex or tricky situation
+(which initially usually looks like "just a simple question" of course). Please read
+<A HREF="http://www.chiark.greenend.org.uk/~sgtatham/bugs.html">How to Report Bugs Effectively</A>
+article and while you read, think about similar non-software examples that happened, or could happen.
+It will help you (and your partners) in all areas of your professional career, for granted. 
+
+<BR>
+		<b>VemsTune</b> can help with steps 3-4. In simple trivial cases that might be enough (usually 1-2 also required).
+		</p>
+		<p><b>Creating attachments from VemsTune / Help / Sharing (or Issue-report) menu:</b>
+		</p>
+		<p>
+		<ol>
+			<li>Start VemsTune.</li>
+			<li>Connect the problematic ECU or load the relevant (which shows the problem) config (.vemscfg) or data log file (.vemslog)</li>
+			<li>Open the "Error reporting" dialog in the Help menu.</li>
+			<li>Choose "Create a new report" or if you have an excisting saved error report which you want to upload now, choose the "Send previously created report").</li>
+			<li>Press Next button.</li>
+			<li>Select files: Vemslog / Config file, when this checkbox is ticked, the active ECU configuration, the opened vemscfg or the opened vemslog is included in the report.</li>
+			<li>If you want to append some extra files to the report, click the "Other files" link, browse to their location and include them. <br>
+			<br>
+			<b>Extra files which provide more information about the problem are absolutely required when:</b><br>
+			<p>
+			<ul>
+			<li>making a trigger related report, make sure to include a .triggerlog of engine cranking 8-10 seconds <b>without injector fuse</b>.</li>
+			<li>the ECU is connected but you also want to include a .vemslog, supply the additional .vemslog.</li>
+			<li>you have multiple .vemslogs which show the offending behaviour, include them all.</li>
+			</ul>
+			<br>
+			</p>
+			</li>
+			<li>
+			<p>
+			In the message box:<br>
+			<br>
+			<b>Please provide a detailed description of the found error e.g. when does it occur, what are the observations; A good description is imperative for the developers to be able to recreate, 
+			narrow down and fix the potential offending behaviour.</b><br>
+			</p>
+			</li>
+			<li>Select report type: "Firmware/Hardware" or "VemsTune" related problem</li>
+			<li>Optionally provide your username</li>
+			<li>When reporting a problem (optionally) provide a direct link to your Memberspage with more info about your engine setup.<br>
+				If it is related to an engine specific setting, reference to a <a href="http://www.vems.hu/wiki/index.php?page=MembersPage">Members Page</a> with detailed info is absolutely essential; It is also recommended to copy the received "sharing URL" to your wiki Members page</li>
+			<li>Press "Create and send" button, and wait until the report is created. If there is no active internet connection, press "Create and send later" button, save the report and send it later when internet is available.</li>
+		</ol>
+		</p>
+		<p>
+		Minimum VemsTune version in which in VemsTune error reporting is available: 0.20.26. 2010-02-10.
+		</p><br>
+<!--nocomment
+<p>Find earlier shared report / issue by key:
+<form method="get" action="http://vems.hu/vemstune/bugreports/reports.php">
+<input type="text" name="key"  size="10" />
+<input type="hidden" name="cmd" value="view" />
+<input type="submit">
+</form>
+nocomment-->
+
+	</font></BODY>
+</HTML>

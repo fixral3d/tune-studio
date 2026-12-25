@@ -1,0 +1,153 @@
+<html>
+<head>
+<title>Boost Control PID Help</title>
+</head>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_boost_control_menu.html"><b>Boost control menu</b></A> </p>
+		<p><b>Boost control PID<br></b></p>
+
+    <p>The Boost PID controller controls a PWM output with the aim of controlling the engine boost as accurately as possible. Within the boost control algorithm, several ways of
+    controlling the engine boost can be deployed. All algorithms can be used in open loop and closed loop, in closed loop a tunable PID controller will act on top of the reference
+    table values to get better spool up and compensate for any potential deviance from target value (when tuned properly).</p>
+		<p><ul>
+			<li><p><b>Open loop boost control (reference lookup = rpm/gear/speed based, PID = 0)</b><br><br>In its simplest form the boost control algorithm can be used in open loop boost control mode (reference lookup = rpm/gear/speed based). 
+					When active boost sensor value is below "boost valve off below this pressure", duty cycle is forced 0% effectively turning off boost valve. Otherwise output duty cycle is influenced by the refence table values only. The reference table can be configured with a few dependencies either <i>none-
+					, gear- or speed based dependency</i> and several modifiers can be applied <i>anytrim, mat, egt and tps.</i></p>
+					<p>
+					<ul>
+							<li><b>No Dependent</b> in this mode the boost control reference table value lookup is based solely on engine rpm in a single axis boost refdc table.
+							<li><b>Gear Dependent</b> in this mode the boost control reference table value lookup is based on engine gear and engine rpm in the multi axis gear dependent refdc table.
+							<li><b>Speed Dependent</b> in this mode the boost control refence table value lookup is based solely on wheel speed in a single axis boost refdc table, 
+											this mode is mostly used on cars with automatic transmissions or in drag race "increase boost from start to end" applications.
+					</ul><br></p>		
+					
+			<li><p><b>Open loop boost control (reference lookup = target based, PID = 0)</b><br><br>Open loop boost control, but reference table value is indexed with boost target/rpm (reference lookup = target based). 
+					When active boost sensor value is below "boost valve off below this pressure", duty cycle is forced 0% effectively turning off boost valve. Otherwise output duty cycle is influenced by the refence table values only. 
+					The reference value is only dependent on boost target/rpm, however boost target look up itself can be configured with several dependencies. More about this in section <i>Closed loop boost control (reference lookup = target based, PID != 0)</i>.
+					On top of the reference value multiple modifiers can be applied <i>anytrim, mat, egt and tps.</i><br></p>		
+			
+			<li><p><b>Open loop boost control (reference based only) common modifiers and limiters</b></p>			
+					
+					<p>On top of the reference table value there are modifiers which can take action (listed in order of application):</p>
+					<p>
+					<ul>
+							<li><b>Anytrim Add</b> when anytrim2 is active in mode "boost_ref_trim(add)" active value from anytrim table is added to current ref_dc. See: <A HREF="v3_anytrim_control.html">"Motorsports menu" / "Anytrim Control"</A>.
+							<li><b>Mat</b> when "reducing refdc above egt or mat" is enabled and mat goes above "boost target reduction above mat value" then reference duty cycle is reduced with 1.5625 %/degree over threshold 
+														 See: <A HREF="v3_rev_limit.html">"Base setup menu" / "Rev limit / Overrun / Safety"</A>.
+							<li><b>Egt</b> when "reducing refdc above egt or mat" and egt goes above "boost target reduction above egt value" then reference duty cycle is reduced with 1.5625 %/4 degree over threshold 
+														 See: <A HREF="v3_rev_limit.html">"Base setup menu" / "Rev limit / Overrun / Safety"</A>.
+							<li><b>Tps</b> when "tps weight for refdc" is set to a non-zero value (normally recommended 100%, no up scaling supported, however rate (and amount of change is adjustable)) the ref_dc is scaled with "boost vs tps curve" looked up percentage times this value. 
+														 Tps scaling is applied on top of all previously applied scalers. 
+					</ul>
+					</p>		
+					<p>Finally the total reference value (table lookup and modifiers) is limited within the range set in "boost pwm minimum value" and "boost pwm maximum value" any value outside of range is railed.<br>
+					</p>
+					
+			<li><p><b>Closed loop boost control (reference lookup = rpm/gear/speed based, PID != 0)</b><br><br>On top of the pure reference based open-loop boost control a target based PID feedback is applied. When active boost sensor value is 
+					above "boost valve off below this pressure", PID control (and reference calculation) is active. The boost target table is either rpm or gear/rpm based both no- and speed dependent use rpm based,
+					gear dependent uses gear/rpm based boost target table. After target lookup from table several modifiers can be applied <i>anytrim, mat, egt, launch control and tps</i></p>
+					<p>
+					<ul>
+					  	<li><b>No Dependent/Speed Dependent</b> boost target table value lookup is based solely on engine rpm in a single axis boost target table.
+							<li><b>Gear Dependent</b> boost control target table value lookup is based on engine gear and engine rpm in the multi axis gear dependent boost target table.
+					</ul>
+					</p>
+					<p>PID settings:</p>
+					<p>
+					<ul>			
+					   <li><b>Boost P</b>: This is the proportional addition of duty cycle to the baseline and is instantly added.
+						 <li><b>Boost I</b>: This is the integral addition of duty cycle to the baseline and is constantly being updated based on the amount of error.
+						 <li><b>Boost D</b>: The output of the D will be based on the rate of change of the error each time. The higher the value the more the D will work against fast spooling, however lower D will not be able to counter overshooting the target.
+						 <li><b>Boost control PID integral limit</b>: This controls how much adding or removing the I can do to reach the target, if you have to high of a value the I could wind on until you have 100% or 0%.
+					</ul>
+					</p>	 
+					<p>PID controller needs to be tuned in a way that produces little to no overshoot from target, fast spool up and preferably no under shoot. Although attainable with this algorithm, usage of reference lookup = target based control is recommended<br></p>
+					
+					
+			<li><p><b>Closed loop boost control (reference lookup = target based, PID != 0)</b><br><br>Most advanced boost control system, simple and easy to tune, fast and steady response. On top of the target based reference open-loop
+					boost control a target based PID feedback is applied. When active boost sensor value is above "boost valve off below this pressure", PID control (and reference calculation) is active. The boost target table is either rpm or gear/rpm based both no- and speed dependent use rpm based,
+					gear dependent uses gear/rpm based boost target table. After target lookup from table several modifiers can be applied <i>anytrim, mat, egt, launch control and tps</i></p>
+					<p>
+					<ul>
+					  	<li><b>No Dependent/Speed Dependent</b> boost target table value lookup is based solely on engine rpm in a single axis boost target table.
+							<li><b>Gear Dependent</b> boost control target table value lookup is based on engine gear and engine rpm in the multi axis gear dependent boost target table.
+					</ul>
+					</p> 
+					
+					<p>The advanced boost control system doesnt operate a simple PID loop on top of the baseline duty cycle table, it allows you to turn on and off individual aspects of the closed loop functions to better 
+						 maintain smooth operations and remove all erratic behavior.</p>
+					<p>PID settings:</p>
+					<p>	 
+					<ul>
+						 <li><b>Apply max DC until</b>: Force the output to "Boost pwm maximum value" when you are still this far away from the target, the closer you get the more likely you are to overshoot your target. So start off with a long range and shorten and test. Start with 90kpa in this case.
+						 <li><b>PD control (far from target)</b>: When active boost sensor value is within this value of current boost target then the P value and D value become active in where the P value will increase the output duty cycle and the D will lower it if the rate of change of the MAP is high to avoid overshooting.
+						 <li><b>PI control (close to target)</b>: When active boost sensor value is within this value of current boost target then P and I value are active and D is disabled. The P still maintains its function as before applying instant correction to the baseline duty cycle based on the amount of error. The I will accumulate duty cycle based on the amount of error at any given time. Simply put since the P doesnt get you to the target the I will increase and increase continuously, and since the error will lower each time the accumulation will also decrease.
+						 <li><b>PID overlap range</b>: When active boost sensor value is within this from current boost target value D is enabled again. "Forever" means always PID.
+				     <li><b>Boost P</b>: This is the proportional addition of duty cycle to the baseline and is instantly added.
+						 <li><b>Boost I</b>: This is the integral addition of duty cycle to the baseline and is constantly being updated based on the amount of error.
+						 <li><b>Boost D</b>: The output of the D will be based on the rate of change of the error each time. The higher the value the more the D will work against fast spooling, however lower D will not be able to counter overshooting the target.
+						 <li><b>Boost control PID integral limit</b>: This controls how much adding or removing the I can do to reach the target, if you have to high of a value the I could wind on until you have 100% or 0%.
+					</ul><br>
+					</p>	 
+			
+			<li><p><b>Closed loop boost control common target sensor input selection, target modifiers and limiters</b></p>	
+			
+					<p>On top of the boost target table values there are modifiers which can take action (listed in order of application):</p>
+					<p>
+					<ul>
+							<li><b>Anytrim Add</b> when anytrim2 is active in mode "boosttrim(add)" active value from anytrim table is added to current boost target (-256 to +254kpa). See: <A HREF="v3_anytrim_control.html">"Motorsports menu" / "Anytrim Control"</A>.
+							<li><b>Anytrim Mul</b> when anytrim2 is active in mode "boosttrim(mul)" active value from anytrim table scales boost target (0-200%). See: <A HREF="v3_anytrim_control.html">"Motorsports menu" / "Anytrim Control"</A>.
+							<li><b>Mat</b> when mat goes above "boost target reduction above mat value" then boost target is reduced with 4 kpa/degree over threshold 
+														 See: <A HREF="v3_rev_limit.html">"Base setup menu" / "Rev limit / Overrun / Safety"</A>.
+							<li><b>Egt</b> when egt goes above "boost target reduction above egt value" then boost target is reduced with 1 kpa/degree over threshold 
+														 See: <A HREF="v3_rev_limit.html">"Base setup menu" / "Rev limit / Overrun / Safety"</A>.
+							<li><b>Launch control</b> when launch control is active, active boost target is reduced to "Start boost decrease of Enrich+Retard at" + half of "Range for boost decrease " when it is lower 
+														than active boost target (launch control function can only reduce target when needed), see: <A HREF="v3_launch_control.html">"Motorsports menu" / "Launch Control"</A>.
+							<li><b>Tps</b> current boost target is scaled with "boost vs tps curve" looked up target scaler. 
+					</ul>
+					</p>
+					<p>The active boost sensor value used in PID calculations and also enabler for valve actuation is selectable, it can be either engine Map (boost target = map target) or external Boost sensor (boost target = boost target).
+					</p>
+					<p>	
+					<ul>
+							<li><b>Map target</b> engine map sensor is used as boost controller target.
+							<li><b>Boost target</b> external boost sensor is used for boost control target, select sensor input channel and set calibration for accurate reading.
+							<li><b>Rpm/Pgas target</b> special modes, do not use.
+					</ul>
+					</p>	
+		</ul>
+		<p>General boost control settings:</p>
+		<p>
+		<ul>
+		<li><b>PWM period</b>: Select the desired PWM frequency for the boost control solenoid, most like 18-32Hz.
+		<li><b>Boost PID group/channel</b>: Select output channel to assign to boost control PID function, choose output from <I>Outputs / Assign output channels</I> menu.
+		</p> 
+		</ul>	
+		</p>
+		
+					
+									 
+   <!--   <li> OR if external input used, the external pressure (Boost target).
+      <li><b>Target</b> can be set 2 mode: gear dependent or no dependence.
+      <li>Boost target= target table/curve * TPS Scaling - MAT & EGT reduction, see the BoostTarget <A HREF="../gauges/expression_grid.html">Expression Grid</A>.
+      <li>The Safety MAT & EGT reduction settings, located in <A HREF="v3_rev_limit.html">"Base setup menu" / "Rev limit/ Overrun/ Safety"</A>.
+      <li>The PID <b>reference DC</b> comes from RPM dependent table (or curve).
+      <ul>
+      <li>The reference DC can be set in 3 mode: gear dependent, speed dependent, or no dependence.
+      <li>It means the 3 different mode uses 3 different table settings (located under this dialog in the menu system).
+      <li>(If set to speed dependent mode, target has no dependence).
+      <li>The reference DC can reduce by MAT/EGT limit too if enabled. 
+			</ul> -->
+  <!---  <li><b>Tps weight for ref dc</b>:
+      <ul>
+      <li>tps weight for refDC is to reduce (or eliminate) surge at high rpms and low tps.
+      <li>For drag car put 0, but for street car its recommend 15-30% (spool better with 0%). 
+      <li>And control of car when starts to lose tracking is better. 
+      <li>Because if releasing a little the throttle ,waste gate would open more=> less boost.
+      </ul> -->
+		
+   	</font>
+		</body>
+</html>
+

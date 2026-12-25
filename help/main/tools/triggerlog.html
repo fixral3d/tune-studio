@@ -1,0 +1,160 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<title>Analyze/record trigger log</title>
+<style type="text/css">
+th { background-color:#cccccc; }
+table { width: 680px; border-collapse:collapse; }
+td, th { border: 1px solid #aaa; }
+</style>
+</head>
+
+<body bgcolor="#fcfcfc" text="#222">
+	<font face="Arial">
+	<p>Subpage of <a href="../tools_menu.html.html"><b>Tools menu</b></a></p>
+	
+	<hr>
+
+	<p><font size="+1"><b>Analyze/record trigger log<br>
+	Table Of Contents
+	</b></font><br><br>
+	<a href="#whatisthis">What is this?</a><br>
+	<a href="#screen">The trigger log screen</a><br>
+	<a href="#buttons">Buttons and controls</a><br>
+	<a href="#kb">Navigating with keyboard</a><br>
+	<a href="#result">Show result</a><br>
+	<a href="#settings">Change settings</a><br>
+	</p>
+	
+	<br>
+	<hr>
+	
+	<p>
+	<a name="whatisthis"><font size='+1'><u><b>What is this?</b></u></font></a>
+	<br><br>
+	Triggerlog is mostly used to <B>analyze input triggers during cranking. Use higher baudrate for idle and higher RPM</B>, especially important with 60-2 trigger (low baudrate can be misleading: some teeth might appear missing).
+	<ul>
+	<li>Analyze a previously saved trigger log (<b>offline</b> mode)
+		<ol>Click on Tools > Analyze/record trigger log, click on <i>Log File</i> and select a trigger og to load
+		<ol>Or drop the trigger log file on the VemsTune main window
+	<li>Record and analyze trigger log live: connect ECU, click on Start V3 (<b>online</b> mode)
+	</ul>
+	<br>
+	<font color='red'>Note:</font> in offline mode <i>Start V3</i> and <i>Stop V3</i> buttons are disabled and <i>Pause</i> and <i>Scroll as real-time</i> buttons do nothing when you click on them<br>
+	In online mode triggerlog files will be created in the current working directory. Each time you click on <i>Start V3</i> a new trigger logfile will be created<br>
+	
+	<br>
+	</p>
+	
+	<p>
+	<a name="screen"><font size='+1'><u><b>The trigger log screen</b></u></font></a>
+	<br><br>
+	<img src="../../images/triggerlog/tlog_screen.png"><br><br>
+	
+	Triggers appear almost like on an oscilloscope - but <B>pulse heights are related to time gaps, NOT the signal amplitude.</B>
+	Trigger pulses are represented by color vertical lines.<br>
+	If you move the mouse on the screen, or select an area, the current position or/and the length of the selection will be displayed.<br>
+	Also the number of primary and secondary triggers in the selection is displayed.<br>
+	The theme (colors of the screen, triggers) and the vertical offsets of the triggers can be changed, see <a href="#settings"><i>Change settings</i> section.<br>
+	<br>
+	The buttons in the right-top corner (left-to right):
+	<ol>
+	<li>Click on the double arrow button to maximize (or restore) the window
+	<li>Click <i>?</i> button (or Press F1 hotkey) to show/hide help
+	<li>click <i>X</i> button to close the window
+	</ol>
+	<br>
+	Under the scope-screen there are some data gained from the triggerlog.<br><br>
+	See also the next section to read about the buttons.
+	<br><br>
+	</p>
+	
+	<p>
+	<a name="buttons"><font size='+1'><u><b>Buttons and controls</b></u></font></a>
+	<br><br>
+	<img src="../../images/triggerlog/tlog_buttons.png"><br><br>
+	
+	<ol>
+	<li><b>Pause</b>: in online mode you can pause/resume the continuous display of the triggers. The incoming triggers are registered but not displayed. Press Pause again 
+	to display the incoming triggers. In offline mode, this button has no effect
+	<li><b>Scroll as real-time:</b> in online mode if you zoom into an aream, or navigate with the cursor, this area will be displayed on the scope however there may be incoming triggers. Press this button 
+	to show the new triggers rather than the selected area. In offline mode, this button has no effect.
+	<li><b>Save to PNG</b>: save the scope screen to PNG file
+	<li><b>Save to audio</b>: export primary and secondary triggers to WAV or RAW audio file
+	<li><b>Change settings</b>: see <a href="#settings">settings</a> section
+	<li><b>Start V3</b>: set status for waiting for incoming triggers from V3. This button is enabled only in online mode.
+	<li><b>Stop V3</b>: stop waiting for incoming triggers. See also <i>Pause</i> button! This button is enabled only in online mode.
+	<li><b>Trigger on sec.trig</b> checkbox: if it is checked, the position of the secondary trigger is fixed. All other triggers are aligned to the last secondary trigger
+	<li><b>Result</b>: <a href="#result">Show result</a>
+	</ol>
+	<br>
+	</p>
+	
+	<p>
+	<a name="kb"><font size='+1'><u><b>Navigating with keyboard</b></u></font></a>
+	<br><br>
+	The yellow vertical line on the scope is the cursor. You can move it by clickin on the screen or with keyboard.<br>
+	Note: with mouse you can not select bigger area than as shown on the scope. To do this, you need use the arrows<br>
+	
+	<table cellpadding="2" border="1">
+	<tr><th><b>Key</b></th><th><b>Action</b></th></tr>
+	<tr><td>Up / Down</td><td>Zoom in/zoom out</td></tr>
+	<tr><td>+ / -</td><td>Zoom in/zoom out</td></tr>
+	<tr><td>Mouse wheel</td><td>Zoom in/zoom out</td></tr>	
+	<tr><td>Left / right</td><td>Move cursor left/right</td></tr>
+	<tr><td>J / K</td><td>Move cursor left/right</td></tr>
+	<tr><td>Ctrl + Left / right</td><td>Navigate left/right - small steps ("with the half of the screen")</td></tr>
+	<tr><td>Ctrl + J / K</td><td>Navigate left/right - small steps ("with the half of the screen")</td></tr>
+	<tr><td>PgUp/PgDown</td><td>Navigate left/right - big steps ("with the whole screen")</td></tr>
+	<tr><td>H / L</td><td>Navigate left/right - big steps ("with the whole screen")</td></tr>
+	<tr><td>Shift + Left / right</td><td>Select an area</td></tr>
+	<tr><td>Shift + J / K</td><td>Select an area</td></tr>
+	<tr><td>Enter</td><td>Zoom selection</td></tr>	
+	<tr><td>Backspace</td><td>Zoom back to previous level.</td></tr>
+	<tr><td>Space</td><td>Center cursor (if possible)</td></tr>
+	<tr><td>F1</td><td>Show/hide quick help</td></tr>	
+	<tr><td>F2</td><td>Advanced help</td></tr>
+	<tr><td>F5</td><td>Set a 720deg cycle length on selection</td></tr>		
+	<tr><td>F6</td><td>Unset the 720deg cycle length</td></tr>
+	</table>
+	<br>
+	</p>
+	
+	<p>
+	<a name="result"><font size='+1'><u><b>Show result</b></u></font></a>
+	<br><br>
+	You can display the triggers (only primary and secondary triggers) in a table format by clicking on the <i>Result</i> button.
+	<br>
+	A sample result with only primary triggers, m582 trigger type. (Missingtooth, N-2)<br>
+	<img src="../../images/triggerlog/tlog_results.png"><br><br>
+	The table can be exported to CSV file which can be opened by any spreadsheet
+	<br>
+	</p>
+	
+	<p>
+	<a name="settings"><font size='+1'><u><b>Change settings</b></u></font></a>
+	<br><br>
+	
+	On the settings dialog you can change
+	<ol>
+	<li>the color of the background and the scope
+	<li>the color of the texts and each trigger type
+	<li>the vertical offset of a trigger (it prevents to draw triggers on each other)
+	</ol>
+
+	<ul>
+	<li>Save & close - the settings will be applied and saved to file, and the dialog will be closed
+	<li>Apply & close - the settings will be applied and the dialog will be closed without saving the settings
+	<li>Cancel - close dialog without any modification
+	<li>Default values - Restore colors and offset values to pre-defined settings
+	</ul>
+	<br>
+	</p>	
+	
+	<!-- end of contents -->
+	
+	</font>
+	</body>
+
+</html>
+	

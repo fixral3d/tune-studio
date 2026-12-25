@@ -1,0 +1,77 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<p><b>Ignition settings</b><br>
+		</p>
+		<p>These setting influence the ignition pulse generation of the VEMS ecu, ignition is scheduled from last possible occasion to get very accurate and precise ignition timing on
+		all running conditions. Between channels overlapping dwell is used, but only when ignition output selection allows it (no collisions allowed) and desired dwell requires it, example:
+    <ul>
+    <li>simple trigger no cam sync, no overlap
+    <li>multitooth wheel with or without camsync or simple trigger (with or without camsync), but only one output in use, no overlap
+    <li>multitooth wheel with or without camsync or simple trigger + camsync, but only cyl_nr/2 output in use (and all different), overlap, but max 360_degree_time - minimum_off_time
+    <li>multitooth wheel with camsync or simple trigger + camsync, but cyl_nr output in use (and all different), full overlap, but max 720_degree_time - minimum_off_time
+    </ul>
+		Any dwell limiting either due to non allowed overlapping or minimum_off_time will be represented on dwell gauge in VemsTune for reference.
+    </p>
+
+		<br><p><b>Ignition outputs</b><p>
+		<p><b>Ignition Outputs In Use</b><br>
+		Select how many ignition outputs to use in the <i>Ignition Output Table</i>.
+		</p>
+
+		<p><b>Ignition Driver Type</b><br>
+		Use Normal for all conventional ignition systems, EDIS is only used for custom PnP solutions.
+		</p>
+
+		<p><b>Invert Driver Output</b><br>
+		Normally disabled, use if you need inverted outputs. <b>Only for experts!</b> 
+		</p>
+
+		<p><b>Dual Output Mode</b><br>
+		This function enables "virtual wasted spark" and will drive two
+		ignition outputs at the same time. See <i>Ignition Outputs
+		Dual</i> menu when assigning outputs in this mode.
+		</p>
+
+		<br><p><b>Other</b></p>
+		<p><b>Ign Adjust - Cold</b><br>
+		Adjusts ignition timing on a cold engine, the adjustment is ramped down from 0 degC to warm engine.
+		</p>
+
+		<p><b>Ignition Retard Clamp</b><br>
+		The minimum ignition timing allowed, used to clamp ignition timing for ALS and launch control. Typically 0 down to -20 degrees.
+		</p>
+
+		<br><p><b>Ignition Dwell Settings</b></p>
+		<p><b>Coil Charge Time @13.2V</b><br>
+		This sets the ignition dwell time, set this according to your ignition coil specification. Normal values are 1.5 to 3.0 ms. Too high values will overheat your coils! Take care and use correct fuse size.
+		</p>
+
+		<p><b>Coil Charge Time MAP Scale</b><br>
+		<p>
+		Dwell is extended by (MAP - 70kPa) * <i>Coil Charge Time MAP
+			Scale</i>/4096, but no more than +0.4 (40% extension
+		that is *1.4).  </p>
+		<p>Examples:<br>
+		<ul>
+			<li>0 : no dwell extension at all (neither voltage nor MAP based): <i>Coil Charge Time @13.2 </i> is used. Mainly used to set at fixed pulsewidth for external ignition amplifiers (CDI or smart coils). 
+			<li>1 : The recommended value, only voltage based dwell extension (max *2, when voltage is at or lower than 7 Volts).
+			<li>2 : 40% reached at 890 kPa, and 1.5% at 100 kPa.
+			<li>3 : 40% reached at 616 kPa, and 2.2% at 100 kPa.
+			<li>5 : 40% reached at 400 kPa, and 3.6% at 100 kPa.
+			<li>10 :  max dwell-extension +40% reached at 234 kPa because (234 kPa - 70 kPa) * 10 /4096 = 0.4. This is a lot of extra charge time! Take care if using a higher setting than this.
+			<li>20 : max dwell-extension +40% reached at 152 kPa because (152 kPa - 70 kPa) * 20 /4096 = 0.4
+			<li>values 2..255 : Battery voltage based extension is automatic. Slope of MAP-based dwell-extension is configured with this variable. MAP-based extension is max *1.4 (+40%), while total scaleup (vbattmultiplier * mapmultiplier) is max *2.
+			<li>Do not use values higher than 20, as this is likely to overheat/destroy your coils.
+		</ul>
+		</p>
+		<p>
+		Higher value means higher slope (so max dwell extension reached
+		earlier). Take care not to overload the ignition output or the
+		coil (use lower <i>Coil Charge Time @13.2V</i> so you only get
+		extended dwell when really necessary).
+		</p>
+	       
+	</font></body>
+</html>

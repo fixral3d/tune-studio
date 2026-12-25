@@ -1,0 +1,36 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<b>Injector Staging Settings</b>
+		<div>
+			To disable set TPS thershold to 100% and MAP threshold to 510kPa.<br>
+			To enable this function there are some steps to follow:<br>
+			<ul>
+				<li>Set up correctly your primary injectors in the injector settings dialog.</li>
+				<li>Staging injectors appear in the injector output table in the rows following the 
+				primary injector groups</li>
+				<li>The Number of staging injectors are:</li>
+				<li>&nbsp;&nbsp;&nbsp;for 1 Primary Injector: 1 </li>
+				<li>&nbsp;&nbsp;&nbsp;for 2 Primary Injectors: 2 </li>
+				<li>&nbsp;&nbsp;&nbsp;for 3 Primary Injectors: 3 </li>
+				<li>&nbsp;&nbsp;&nbsp;for 4 Primary Injectors: 4 </li>
+				<li>&nbsp;&nbsp;&nbsp;for 5 Primary Injectors: 2 </li>
+				<li>&nbsp;&nbsp;&nbsp;for 6 Primary Injectors: 2 </li>
+				<li>&nbsp;&nbsp;&nbsp;for 7 Primary Injectors: 0 </li>
+				<li>&nbsp;&nbsp;&nbsp;for 8 Primary Injectors: 0 </li>
+			</ul>
+				<p><b>Transition Fuel Trim</b><br>
+				After activating staging you can trim +/- 2048us injector pulse width to both injectors</p>
+				<p><b>Rate to primary injectors</b><br>
+				Same size = 100%, Smaller secondary stage = lower number, larger injectors = higher number, 630 primaries with 1680 secondary = 266%</p>
+				<p><b>Example:</b></p>
+				<p> number of Primary injectors = 4, <b><br>Rate to Primary Injector Size</b> = 100%,<br> injector 1 pulsewidth = 10ms when staging not active,</p>
+				<p> &nbsp;&nbsp;&nbsp;after activating staging injector 0 pulsewidth will be 5ms  </p>
+				<p> number of Primary injectors = 4, <b><br>Rate to Primary Injector Size</b> = 200%,<br> injector 1 pulsewidth = 10ms when staging not active,</p>
+				<p> &nbsp;&nbsp;&nbsp;after activating staging injector 0 pulsewidth will be 3.33ms  </p>
+				
+				<p><b>Thresholds:</b><br>Secondary stage is activated when both TPS, MAP and RPM thresholds are exceeded.</p>
+		</div>
+	</font></BODY>
+</HTML>

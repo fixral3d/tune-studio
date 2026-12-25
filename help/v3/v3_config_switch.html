@@ -1,0 +1,34 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+
+		<p><b>Config-switch / table-switch function</b><br>
+<ul>
+<li>		(configswitch and table-switch used interchangably) ... switches between 2 sets of config and tables .
+<li>		After firmware upgrade, config must be uploaded manually to both tables: see <a href="../main/file/upload_advanced.html">tableswitch tutorial</a> (do read it if using configswitch !)
+<li>		Before first using of configswitch a proper config (for your ECU) must Upload to table B.
+</ul>
+		<B>after 1.1.83:</B><br>
+		<i>config switch configuration stored in a shared place in the ECU (no need to set in both tables)</i>
+		<ul>
+			<li>Disable : Always use config A.
+			<li>MCP input : When config switch is active (low) then use B table. When config switch is inactive (high) then use A table.
+			<li>MCP & Misc1 : When config switch is active (low) and Misc1 is active then use table B. If any of config switch or Misc1 inactive, then use table A.
+			<br> <i>IMPORTANT: misc1 might be set differently in the two tables</i>.
+			<br> After enabling configswitch, press "BURN" before activating the input (otherwise the setting might change back to "disable"). <b>Switching to the other table loses ALL unburnt changes </b> (so burn before switching tables if you want to keep the changes).
+		</ul><br><br>
+		<b>before 1.1.83:</B><br>
+		<i>config switch configuration stored in both tables in the ECU. MUST be set correctly in both tables</i>
+		<ul>
+			<li>Disabled : Always use config A.
+			<li>Switches A->B : When config switch is active (low) then use B table.
+			<li>Switches B->A : When config switch is inactive (high) then use A table.
+			<li>Switches A->B(misc) : When config switch is active (low) and Misc1 active then use A table.
+			<li>Switches B->A(misc) : When config switch is inactive (high) and Misc1 inactive then use A table.
+		</ul>
+		</p>
+		<p>It is recommended to use matching setting in both config.
+		</p>
+	</font></BODY>
+</HTML>

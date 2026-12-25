@@ -1,0 +1,135 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<title>Live VE Analyzer</title>
+</head>
+
+<body bgcolor="#fcfcfc" text="#222">
+	<font face="Arial">
+	<p>Subpage of <a href="../tools_menu.html"><b>Tools menu</b></a></p>
+	
+	<hr>
+
+	<p><font size="+1"><b>Table Of Contents</b></font><br><br>
+	<a href="#thedialog">The dialog</a><br>
+	<a href="#settings">Setting up the analysis</a><br>
+	<a href="#controlpanel">The controls</a><br>
+	<a href="#tuning">While tuning</a><br>
+	<a href="#aftertuning">After tuning</a><br>
+	<a href="#statistics">Statistics</a><br>
+	</p>
+	
+	<br>
+	<hr>
+
+	<p>
+	<font size='+1'><u><b>Live VE Analyzer, first look on the dialog</b></u></font><br><br>
+	
+	<img src="../../images/liveanalyze/analyze.png"><br><br>
+	
+	See description <a href="#controlpanel">here</a><br>
+	</p>
+	
+	<p>
+	<a name="settings">
+	<font size='+1'><u><b>Setting up the analysis</b></u></font></a><br>
+	<p>First click on the <img src="../../images/liveanalyze/icon_settings_small.png"><i>Settings</i> tab to check settings.<br>
+	If you want to limit the analysis to a rectangular area, set <b>Minimum</b> and <b>Maximum RPM and MAP/TPS</b> values. If you want to do the analysis on the whole VE table, left them empty.<br><br>
+	You can also set the <b>RPM</b> and the <b>MAP/TPS tolerance</b>. The less tolerance means that the difference between the incoming value and the center value should be small. E.g. if RPM tolerance is 0% and the cell center is <i>1500</i>, then the incoming RPM value must be exactly <i>1500</i>. If RPM cell centers are eg. 1300, 1500, 1700 and RPM tolerance is 100%, then in cell with center value 1500, all values between 1400 and 1600 are considered. If tolerance is only <i>50%</i>, then RPM must be between <i>1450 and 1550</i> or it will be an outlier.<br><br>
+    <b>Min. data:</b> minimum count of data needed in a cell to perform tuning.<br>
+    <b>Tuning precision:</b> in continuous tuning, the calculated values may vary. If the difference between the consecutive values is smaller then the precision, the cell will be marked as <b><font color="#00ff00">TUNED</font></b> (background of the cell will be green). Difference means actually the ratio of those values.<br><br>
+    You can set the <b>maximum allowed change</b> in the VE table in positive and negative direction. Note: this is an absolute value, valid for each cell.<br>
+	Let's see an example: you set 8 and 4 for maximum allowed change. (8 in positive, 4 in negative direction). If in the VE cell the original value is <b>106</b>, then the VE table will be tuned only if the calculated value for this cell is <i>between 102 and 114.</i><br><br>
+	If you want to use the <b>Tune Ahead</b> feature, you can enable it by turn on the checkboxes. At the moment only vertical ("Up") and horizontal ("Right") tuning-ahead is supported.<br>
+    Turn on the tune-ahead checkboxes to enable the <a href="#tuning-ta">Tune-Ahead</a> feature (see below).<br><br>
+
+    If you find the settings correct, click on the <img src="../../images/liveanalyze/icon_on_small.png"><i>Control Panel</i> tab.<br>
+    </p>
+	
+	<p>
+	<a name="controlpanel">
+	<font size='+1'><u><b>The controls</b></u></font></a><br><br>
+	
+	Below the control area you can see the 'tuned' VE table. Initially it is intact, the values are the same as in the VE table, and the background of the cells is white. The meaning of the white color is that there were no incoming data in the cell.<br>During the tuning process the background color and the value of the cell will be changed (see below).<br>
+	The current RPM and MAP/TPS values are marked by a colored circle, this cell and its 3x3 neighbourhood is displayed in the right-upper corner of the dialog (<i>Zoomed VE table</i>).<br><br>
+	On the right side of the tuned VE table you can see two tables:
+	<ul>
+	<li>the upper table is a counter table. You can see how many valid values are stored in a cell. If there were no incoming data in the cell, the background of the cell is white. Otherwise the count of the incoming data will be displayed in the cell and the background color will be yellow. When this count reaches the minimal value (see Settings), the background becomes green and the value of this cell in the VE table will be modified according to the statistical analysis.
+	<li>the lower table shows the difference between the original VE and the calculated VE (red color means positive, blue color means negative difference)
+	</ul><br>
+	Edit filter if you want but in most cases you should not change it. The expression is fixed, you can not alter it.<br>
+	Click on the <b>Live analyzer</b> button to start collecting data.<br>
+	If you want to let the analyzer change the VE table automatically, switch on the <b>AutoTune</b> function.<br>
+	</p>
+    <p>
+	<a name="tuning">
+	<font size='+1'><u><b>While tuning</b></u></font></a><br><br>
+
+    The analyzer will collect data and evaluate the expression and the filter. If it passed the filter(s) (including limiting RPM/MAP/TPS values, tolerance etc), the analyzer will do some 
+    statistical calculation. During this process the count table and the tuned VE table will be updated.If the count of data reaches the minimal limit in a cell, the difference table will be updated too.<br>
+	In the control panel the analyzer will show messages:
+	<ul>
+	<li><b>Filter failed</b> - filter failed
+	<li><b><font color="blue">Collecting data</font></b> - the analyzer needs more incoming data
+	<li><b><font color="green">TUNED</font></b> - cell is tuned
+	<li><b><font color="red">Too high difference!</font></b> - the difference between the calculated and the original VE value is too high
+	</ul>
+	
+    Coloring of the tuned VE table:<br><br>
+	<table border='1'>
+	<tr><td bgcolor='#ffffff'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td>There was no incoming value in this cell</td></tr>
+    <tr><td bgcolor='#ff0000'>&nbsp;</td><td>The count of incoming values is between 1 and <i>Min.data</i></td></tr>
+    <tr><td bgcolor='#e0e000'>&nbsp;</td><td>The count of incoming values is greater or equal to <i>Min.data</i>. The VE table will be altered (if AutoTune is enabled), but it may change. Wait until it becomes green</td></tr>
+	<tr><td bgcolor="#00e000">&nbsp;</td><td>The cell is tuned. There was no (or just a minimal) difference between the currently and the previously calculated VE value. (see <a href="#settings">Tuning precision</a>)</td></tr>
+    <tr><td bgcolor='#5a0000'>&nbsp;</td><td>There are enough data in the cell but the difference between the calculated and the original VE value is too high (see <a href="#settings">Maximum allowed change</a>) The cell of the VE table remains unchanged</td></tr>
+    </table><br><br>
+
+	<a name="tuning-ta">
+	<font size="+1"><b>Tuning Ahead feature</b></font></a><br><br>
+	Tuning ahead means that the value of a cell can be calculated by doing extrapolation. See image:<br>
+	<img src="../../images/liveanalyze/tuneahead.png"><br><br>
+	
+	This extrapolation can be done in 3 directions:
+	<ul>
+	<li>horizontally - right
+	<li>vertically - up
+	<li><font color="grey">diagonally - right & up</font> - currently diagonally tune-ahead is not supported
+	</ul>
+	<ul>
+	<li>Tune ahead to <b>RIGHT</b>: if cells <b>A3</b> and <b>B3</b> are tuned already, then the value of the cell <b>C3</b> can be calculated from A3 and B3
+	<li>Tune ahead to <b>UP</b>: if cells <b>A3</b> and <b>A2</b> are tuned already, then the value of the cell <b>A1</b> can be calculated from A2 and A3
+	<li><font color="grey">Tune ahead to <b>RIGHT&amp;UP</b>: if cells <b>A3</b> and <b>B2</b> are tuned already, then the values of the cell <b>C1</b> can be calculated from A3 and B2</font>
+	</ul>
+	<br>
+	
+	<font color="red"><b>Note 1:</b></font> only these directions are supported (eg. you can not extrapolate in lower direction - calculate A3 from A1 and A2)<br>
+	<font color="red"><b>Note 2:</b></font> extrapolation will be done only if the target cell does not have any data (it is "empty")<br>
+
+	<br>
+	</p>
+	
+	<p>
+	<a name="aftertuning">
+	<font size='+1'><u><b>After tuning</b></u></font></a><br><br>
+	If you are satisfied with the result, do not forget to burn your config to the ECU :)
+	<br><br>
+	</p>
+	
+	<p>
+	<a name="statistics">
+	<font size='+1'><u><b>Statistics</b></u></font></a><br><br>
+	Click on the <img src="../../images/liveanalyze/icon_stat_small.png"><i>Statistics</i> tab<br><br>
+	You can see some statistical data of the analysis:
+	<ul>
+	<li>the total number of incoming data
+	<li>the number of outlier values
+	<li>the number of outfiltered values
+	<li>how many cells have been altered
+	<li>the average and maximum cell change
+	</ul>
+	<br>
+	</p>
+	</font>
+</body>
+
+</html>

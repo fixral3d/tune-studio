@@ -1,0 +1,146 @@
+{
+ "aimmenu1": [
+  "rpm_kmh_tps_egt.txt"
+ ],
+ "analoginput": [
+  "sensor115.txt",
+  "sensor250.txt",
+  "sensor300.txt",
+  "sensor400.txt"
+ ],
+ "analoginput2curve": [
+  "VEMS standard MAT.txt",
+  "linear.txt"
+ ],
+ "analoginputcurve": [
+  "VEMS standard MAT.txt",
+  "linear.txt"
+ ],
+ "anytrim1_curve_mcp_fuel": [
+  "115KPa.txt"
+ ],
+ "coolantCurveDialog": [
+  "Bosch standard CLT.txt"
+ ],
+ "coolantSensorCurve": [
+  "Bosch standard CLT.txt"
+ ],
+ "disp_mode": [
+  "mixture-rpm.txt"
+ ],
+ "displaydemo": [
+  "disable_demo_mode.txt"
+ ],
+ "important": [
+  "file_001.txt",
+  "file_002.txt",
+  "file_003.txt"
+ ],
+ "injector_angle": [
+  "inj_curve_no_cam_sync.txt",
+  "inj_curve_with_cam_sync.txt"
+ ],
+ "injtrim": [
+  "default-1.txt"
+ ],
+ "inputcal": [
+  "EGT-ch0.txt"
+ ],
+ "knock1": [
+  "Disabled.txt",
+  "Enabled_All_Ch_1.txt",
+  "Enabled_All_Ch_1_Log_Only.txt",
+  "Enabled_All_Ch_2.txt",
+  "Enabled_All_Ch_2_Log_Only.txt",
+  "Enabled_Alternating_Ch.txt",
+  "Enabled_Alternating_Ch_Log_Only.txt"
+ ],
+ "knockcalib": [
+  "Gain_1_Ref_100.txt"
+ ],
+ "ledDisplayDemo": [
+  "blank_display.txt",
+  "disable_demo_mode.txt",
+  "only_dots.txt",
+  "say_hello.txt",
+  "smiley_face.txt"
+ ],
+ "matCurveDialog": [
+  "Standard.txt",
+  "VEMS standard MAT.txt"
+ ],
+ "matSensorCurve": [
+  "Standard.txt",
+  "VEMS standard MAT.txt"
+ ],
+ "pwm0_settings": [
+  "reduction_temperature_control.txt"
+ ],
+ "pwm4_settings": [
+  "Reduction_temperature_control_from_analog2.txt"
+ ],
+ "soft_fuel_cut": [
+  "disable.txt"
+ ],
+ "spark_delay": [
+  "default-1.txt"
+ ],
+ "trigger": [
+  "4cyl_12+extra_Honda_F20C_05_up_Camsync.txt",
+  "4cyl_12+extra_Honda_F20C_05_up_NoCamsync.txt",
+  "4cyl_12+extra_Honda_K20AX_Camsync.txt",
+  "4cyl_12+extra_Honda_K20AX_NoCamsync.txt",
+  "4cyl_24-1_CamSync.txt",
+  "4cyl_24-1_NoCamSync.txt",
+  "4cyl_36-1_CamSync.txt",
+  "4cyl_36-1_NoCamSync.txt",
+  "4cyl_60-2.txt",
+  "4cyl_8+extra_NoCamsync.txt",
+  "4cyl_C004_CamSync.txt",
+  "4cyl_C004_NoCamSync.txt",
+  "4cyl_c012_Honda_F20C_00_05_Camsync.txt",
+  "4cyl_c024.txt",
+  "4cyl_c130_Porsche_944_NA_divby13.txt",
+  "4cyl_c132_Porsche_944_Turbo_divby11.txt",
+  "5cylAudi_c270_divby27.txt",
+  "5cylAudi_c270_divby9.txt",
+  "5cyl_60-2.txt",
+  "6cylPorsche_c129_divby43.txt",
+  "6cyl_60-2_cam.txt",
+  "6cyl_60-2_no_cam.txt",
+  "6cyl_c024.txt",
+  "BMW M20.txt",
+  "BMW_S54_Double_Vanos_Camsync.txt",
+  "BMW_double_Vanos.txt",
+  "Chrysler-Hemi_m324_Camsync.txt",
+  "Chrysler-Hemi_m324_NoCamsync.txt",
+  "Chrysler_Viper_V10_10+1_Camsync.txt",
+  "Fiat_Stilo_Camsync.txt",
+  "Maserati_z012_Camsync.txt",
+  "Mazda_Miata_NB_4_3_Camsync.txt",
+  "Mitsubishi_Evo_6-7-8.txt",
+  "Nissan_4cyl_SR20_360_16-4-8-12_Camsync.txt",
+  "Nissan_4cyl_SR20_360_8-2-2-2_Camsync.txt",
+  "Nissan_6cyl_Skyline_360_Camsync.txt",
+  "Rover-K_Lotus-Elise_e324_Camsync.txt",
+  "Rover-K_Lotus-Elise_e324_NoCamsync.txt",
+  "Subaru_36-2-2-2_H4_Camsync.txt",
+  "Subaru_36-2-2-2_H4_NoCamSync.txt",
+  "Subaru_36-2-2-2_H6_AVCS_Camsync.txt",
+  "Subaru_36-2-2-2_H6_NoCamsync.txt",
+  "Subaru_6_7_Camsync.txt",
+  "Suzuki_36-2-2-2_Camsync.txt",
+  "Suzuki_36-2-2-2_NoCamsync.txt",
+  "lancia_cosworth.txt",
+  "wankel 2 rotor.txt",
+  "wankel 3 rotor.txt"
+ ],
+ "warmup_enrichment_coolantBins": [
+  "Standard.txt"
+ ],
+ "wideband": [
+  "WBO2-Heater-PID.txt",
+  "WBO2-Pump-PID.txt",
+  "WBO2-Warmup.txt"
+ ]
+}

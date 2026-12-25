@@ -1,0 +1,24 @@
+# Trigger settings for Porsche 944 4cyl 3.0l Turbo C132 trigger with cheated cam sync (actually used as crank sync), audtrigger config, div11.
+# 132+1 on crank
+# primary trigger connected to 132 tooth VR
+# crankhome VR connected to auditrigger ecu ec18-12, make sure to check polarity (inverted results in 1600rpm rev limit)
+# secondary trigger camhall input shorted to GND (if camhall inverter present).
+#
+# first trigger tooth and tdc_delay calibrated and confirmed
+#
+config11=31
+primary_trigger=C3
+secondary_trigger=19
+tooth_wheel=0C
+trigger_tooth=05
+another_trigger_tooth=06
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=78
+ign_tdcdelay=A0
+toothrel_normal=FF
+toothrel_missing=0A
+ignchmax=03
+max_prim_per_sec_count=FF
+secignore=FF
+strig_validation=00
+h[1]=00 06 00 06 00 00 00 00

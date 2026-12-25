@@ -1,0 +1,48 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<p><b>Adjustable Fuel Cut</b><br>
+<ul>
+<li> Adjustable Fuel Cut is an RPM limiter tool which has partial fuel cut option (not recomended), and time delay option.
+<li> <b>Partial fuelcut on high load can be dangerous</b>.
+<li> <b>Partial fuelcut can use only below 99% injector duty cycle</b>.
+<li> Operation:
+	<ul>
+	<li> Under Low RPM limit: no fuel cut.
+	<li> Between Low and High RPM limit:
+		<ul>
+		<li> before Low time limit: no fuel cut.
+		<li> after time limit elapsed from reaching RPM limit: Low cut and Low fuel enrichment 
+		</ul>
+	<li> Above High RPM limit:
+		<ul>
+		<li> before High time limit: no fuel cut.
+		<li> after time limit elapsed from reaching RPM limit: High cut and High fuel enrichment
+		</ul>
+	<li>Normally:
+		<ul>
+		<li>High RPM limit is higher than Low RPM limit,
+		<li>High time limit is lower the Low time limit,
+		<li>High Cut is higher than Low cut.
+		</ul>
+	</ul>
+<li>Disabling:
+	<ul>
+	<li>Set the High and Low rpm limits to the maximum (16320 RPM).
+	</ul>
+<li>Limittations: 
+	<ul>
+	<li> Partial fuelcut idle control can't used with this tool at the same time.
+	<li><i>For more details check <A HREF="v3_partial_idle.html">here</A></i>.
+	</ul>
+<li>Advanced options: 
+	<ul>
+	<li>The RPM limits are trimmable with Anytrim control,
+	<li> for example as traction control with Wheelspeed Anytrim input.
+	</ul>
+</ul>
+	</font>
+	</body>
+
+</html>

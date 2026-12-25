@@ -1,0 +1,18 @@
+#mcp_scale_0 = 117;		//page=16, offset=11 blab[0]
+#mcp_scale_0				= scalar,	U08,	11,	"",	1,0,	0,	255,	0
+
+
+#mcp_mult_0 = 10;
+#mcp_mult_0				= bits,		U08,	17,	[0:1], "/ 10", "x1","x2","x10"
+
+#mcp_offset_0 =15;		//page=16, offset=4 vtstorage[0]
+#mcp_offset_0				= scalar,	U08,	4,	"",	1.0,	-127,	-127,	127,	0
+
+#mcp_offset_mul_0 =/10 
+#mcp_offset_mult_0		= bits,	U08,	18,	[4:5], "/ 10", "x1","x2","x10"
+
+
+vtstorage[0]=8E		// mcp_offset_0
+blab[0]=75			// mcp_scale_0
+blab[6]=FF			// mcp_mult_0, 1, 2, 5
+					// mcp_offset_mult_0

@@ -1,0 +1,44 @@
+
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_outputs_menu.html"><b>Outputs menu</b></A> </p><br>
+		<b>Display settings<br></b>
+
+		<p><b>LCD Code Enabled in FW</b><br>
+		Turns the LCD output off if you don't use it.
+		</p>
+		<p><b>Default View Page</b><br>
+		The default page is 0. It is a good option that shows the most
+		general information in one page and is recommended for everyone.<br>
+		Page descriptions: <A HREF="v3_lcd_pages.html">LCD pages</A>
+	    </p>
+
+		<p><b>LCD Cable Length Delays</b><br>
+		Try raising these values when you have signal problems with
+		garbled characters on the display, this is a value from 0
+		(don't wait) up to 15 (the longest).
+	    </p>
+		
+		<p><b>LCD Control</b><br>
+		<ul>
+			<li><b>Busy Polling</b>: Required to work with some displays.
+			<li><b>Force goto after data</b>: Required to work with some displays.
+			<li><b>Reinitialize after startup</b>: Resets the LCD after engine start. Could be required if low voltage during cranking resetted the display.
+			<li><b>Page change button</b>: When enabled allows page changing of LCD through a button/switch connected to Page change analog input. If unused, disable.
+			<li><b>Page change analog input</b>: Analog input the page change button is connect to.
+		</ul>
+			
+		</p>
+		<p><b>AIM</b><br>
+		<ul>
+			<li><b>Aim Enable</b>: This enables sending data using the AIM protocol via the serial port.	
+			<li><b>Speedsensor divided by 10</b>: For original Aim spec use disabled, if your dash/display shows wheelspeed * 10, enable.
+		</ul>
+
+		</p>
+		<p><b>LEDs</b><br>
+		Enable the internal LED, it is a heartbeat that only flashes when the firmware is up and running, and not in the boot loader mode, normally disabled.
+		</p>
+	</font></body>
+</html>

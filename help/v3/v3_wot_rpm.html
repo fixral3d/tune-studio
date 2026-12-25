@@ -1,0 +1,26 @@
+
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_outputs_menu.html"><b>Outputs menu</b></A> </p><br>
+<ul>
+	<li><b>Wide Open Throttle Actuator</b> 
+	<ul>
+		<li>This activates an output above a chosen <b>Activation RPM +100 RPM</b> limit and only when
+		<li>there is a WOT condition (above 90% TPS).
+		<li>Example: Activation: 2000 RPM : activates at 2100 RPM
+	</ul>
+	<li><b>RPM Actuator</b>
+	<ul>
+	   	<li>The RPM actuator has +-100 RPM hysteresis, configuring to 500 RPM -> activates at 600 RPM, deactivates at 400 RPM
+		<li>From firmware 1.1.86 the 0 RPM and 100 RPM configuration has different result
+	        <li>0 RPM : activates when engine states flag shows "Running On" or "cranking", deactivates if flag shows "Running Off".
+		<ul>
+        		   <li><b> Warning </b>this flag can change very fast many times, use only for leds, or lamps
+		</ul>
+	        <li>100 RPM : activates at 200 RPM, deactivates at 100 RPM
+        </ul>
+</ul>
+	      	</p>
+	</font></body>
+</html>

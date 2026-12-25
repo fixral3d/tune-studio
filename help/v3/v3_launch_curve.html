@@ -1,0 +1,28 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_motorsport_menu.html"><b>Motorsport menu</b></A>
+		</p>
+		
+		<p><b>Launch RPM curve</b><br>
+		<p>
+		As outlined in <A HREF="v3_launch_control.html">Launch control</A>, the Launch control function can operate in either speed or time dependant mode.<br>
+		Make sure you apply the correct firmware for function: PS2 type for time dependence or wheelspeed for speed dependence.
+		</p>
+		
+		<p>
+		If this curve mode is enabled (last Road speed (or time) bin is non-zero) the normal function (enrichment + retard + ignition cut) works while the first Road speed (or time) bin is not reached.<br>
+		After the first Road speed (or time) bin is reached only the ignition cut function works.<br>
+		After the last Road speed (or time) bin is reached, the full functionality turns off.<br>
+		To disable this mode set the last Road speed(or time) bin to 0 or disable in the Lauch Control dialog.<br>
+		If time based launch control is used, the time start to increment when the button released.<br>
+		</p>
+		<p>
+		The launch target RPM can be increased using anytrim, for more details see <A HREF="v3_anytrim_control.html">anytrim dialog</a>.<br>
+		</p>
+
+		<p>
+		<i>note: if have Speed signal, <b>always</b> use curve mode at least static mode (all speed bins 255, all RPM bins your configured Max RPM)</i>.
+		</p>
+	</font></body>
+</html>

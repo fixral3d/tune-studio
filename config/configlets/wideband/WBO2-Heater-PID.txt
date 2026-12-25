@@ -1,0 +1,5 @@
+wbo2_ri_target=a5
+wbo2_heater_pid_kp=45
+wbo2_heater_pid_ki=11
+wbo2_heater_pid_kd=1A
+wbo2_heater_pid_ilimit=81

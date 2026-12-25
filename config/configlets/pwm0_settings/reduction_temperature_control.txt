@@ -1,0 +1,13 @@
+#reduction temperature control configlet with egt target
+#650C -> 95%
+#700C -> 80%
+pwm0=00
+pwm_out0_control_kp=C8
+pwm_out0_control_ki=00
+pwm_out0_control_kd=00
+pwm_out0_control_ilimit=00
+pwm_out0_control_mode=F4
+pwm_out0_control_fixrefdc=E5
+pwm_out0_control_fixtarget=2D
+pwm_out0_control_mindc=CC
+pwm_out0_control_maxdc=FF

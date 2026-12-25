@@ -1,0 +1,39 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+
+<p>
+	<b>Ignition outputs visual</b>
+</p>
+<!--nocomment
+<img src="../images/audi_ignition_out_visual.jpg" ALT="Ignition output visual"></img><br>
+<BR>This example show a somewhat unusual Audi 3B (similar as AAN/ADU/ABY)  5cylinder engine with auditrigger and firing order 1-2-4-5-3 ...
+5 sparkplugs on 1+2*2 wasted spark 5 cylinder engine, non-factory ignition through 3 ignition output drivers...
+cyl 1 alone (ignout5, actually via "logiclevel" ignition output and factory ignition Power output stage and factory ignition transformer),
+cyl2,5 paired (ignout2) and cyl3,4 also paired (ignout3) using aftermarket 2x2 ignition transformer (with power-IGBT outputs: that is internal drivers, not external).
+nocomment-->
+
+
+<p>
+		Arrow shows direction of traverse.
+		<B>"Real cylinder number(s)"</B>, as set here, <B>show up in per cylinder knock and individual power gauges</B>,
+		to show which sparkplug, sparkplug HV-wire or cylinder acts up (without looking up output => wiring each time).
+		"Real cylinder numbers" are for display only,
+		do not (at the time of this writing) effect spark sequence (or engine operation in any way - you can "rotate" without any effect on firing order).
+		The chosen ignition output (and therefore "Shift Up" / "Shift Down" buttons) effect spark sequence of course.
+
+</p>
+<p>
+		<B>Number of ignition outputs</B> can be selected.
+		Enabling the "Dual Output Mode"
+		is NOT recommended unless someone really knows what he is doing and sets proper dwell value (see "Ignition settings" dialog) and makes sure 
+		NOT to overload the ignition outputs/internal or external drivers, blow fuses or ignition transformers (coils).
+		Some coils will only tolerate double frequency sparks at low RPM (might be useful in some case to get engine started first, or just for limp-home),
+		and melt after some time at higher RPM... Active COPs are most prone to this behavior, but more rugged coils might also get damaged.<br>
+		<B>Testing mode:</B> allows manually commanded sparks on any output (useful for testing). Beware: HIGH VOLTAGE is dangerous (potentially deadly).<br>
+		Click the left bullet to show related connector pin graphically.<br>
+</p>
+
+	</font></BODY>
+</HTML>

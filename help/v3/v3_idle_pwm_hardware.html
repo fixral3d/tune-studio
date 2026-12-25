@@ -1,0 +1,37 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_idle_control_menu.html"><b>Idle Control Settings</b></A> </p><br>
+		<p><b>Idle PWM Hardware Settings</b><br></p>
+		
+		<p><b>IAC PWM Frequency</b><br>
+		PWM control frequency for the selected Idle Solenoid Output.
+		</p>
+		
+		<p><b>Max PWM Duty Allowed</b><br>
+		Maximum allowed PWM dutycyle, any command above this will be railed at Max allowed.
+		</p>
+		
+		<p><b>Min PWM Duty Allowed</b><br>
+		Mimimum allowed PWM dutycyle, any command below this will be railed at Min allowed. Helpfull if your IAC valve has a limp home opening which engages below a certain PWM %, in that case limit above this PWM %.
+		</p>
+		
+		<p><b>Iac Close Delay</b><br>
+		Time to wait after idle mode has disengaged before slowly starting to close the IAC valve to <b>0 % PWM</b>.
+		</p>
+		
+		<p><b>Power Off IAC After Close Delay</b><br>
+		Only enabled when using Dual Solenoid; When the not in idle mode and after the slow move to IAC Close Position is complete, Power Down solenoid completely. <br><br>
+		<i>Take care depending on solenoid construction this might cause solenoid to move to undefined slightly open position, when in doubt use Disabled</i>
+		</p>	
+		
+		<p><b>Dual Solenoid</b><br>
+		Enable/Disable usage of a three wire solenoid IAC valve.
+		</p>
+		
+		<p><b>Idle Solenoid Output / Channel (dual) </b><br>
+		Select Idle Solenoid Output facility and channel; For two wire solenoid select a single channel; For three wire solenoids, select dual channels.
+		</p>
+		
+	</font></body>
+</html>

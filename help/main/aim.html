@@ -1,0 +1,91 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="round.html"><b>Round</b></A> </p><br>
+		<b>AIM<br></b>
+AIM is data stream between ECU-s<br>
+
+		<img src="../images/v3_aim_to_round.png"></img>
+<br>
+<ul>
+<li>This is useful to display informations from ECU.
+<li>For example send throttle, rpm... from a VEMS V3 ECU to VEMS round
+<li>This need some step <b>to configure</b> in:
+<ul>
+<li>1: connect to V3 RS232 (serial) port
+<li>2: enable AIM (Output menu/Display settings)
+<li>3: burn configuration to V3
+<li>4: connect to Round
+<li>5: set up what to show (Display menu / Main display settings) for more details see the <a href="#conf_methods">Methods</a>
+<li>6: burn configuration to Round
+<li>7: connect Round to V3 (with adapter)
+<li>8: reboot V3 
+</ul>
+</ul>
+
+<a name="conf_methods"><b>Method of settings for AIM:</b></a>
+<ul>
+<li>	If you have <b>2 serial</b> cables (<i>easiest way</i>):
+<ul>
+<li>		Vt(VemsTune) can receive AIM data on a secondary serial cable from the ECU while configurating the Round unit.
+<li>		The round unit has be to connect to the VemsTune with proper Com settings.
+<li>		Connect your V3 on the secondary serial port to the VemsTune and set the proper Com port in <b>Display menu/ Round main display dialog / AIM port button</b>
+<li>		<i>note: If the test is not successful the AIM data will not received by VemsTune, check:
+<ul>
+<li>			your Com port number
+<li>			if using usb-serial converter maybe replug is needed
+<li>			if your Com port number doesn't exist it can be used by another aplication (VT checks the ports at opening the settings dialog so you need to reopen this)
+<li>			if using V3, if will send AIM data only if AIM is enabled, see: <A HREF="../v3/v3_display_settings.html"><b>Display Menu</b></A> 
+<li>			V3 closes AIM stream if any serial communication was requested (by VT(VemsTune) or terminal), so try to reboot V3</i>
+</ul>
+<li>		Open "Display menu / Main display settings" Dialog and push on "Start AIM" button.
+<li>		You can select the slots you want to see now. <A HREF="../round/round_main_display_settings.html"><b>Main display settings</b></A>
+<li>		The PC will show what the Round will display. (The Round unit does not receive AIM data through PC so it does not display it now) 
+<li>		Burn your config to the ECU
+<li>		Configuration finished, test, modify and enjoy...
+</ul>
+<br><li>	If you have only <b>1 serial</b> cable:<br> In this case you have to configure your round without watching the output of real AIM data (Expert method) or you have to make your config in offline mode (Offline method)
+<ul>
+<li>		<b>Expert method</b> (<i>fast, but needs experience</i>):
+<ul>
+<li>			The round unit has to be connected to the VemsTune with proper com settings.
+<li>			Set the display slots what you want to see.
+<li>			(You will not get any response displayed because VT doesn't receive any AIM data ).
+</ul>
+<li>		<b>Offline method:</b>
+<ul>
+<li>			The round unit has to be connect to the VemsTune with proper Com settings.
+<li>			Save the config to a .VemsCfg file
+<li>			Open this file and press "Go Offline".
+<li>			Connect your V3 to the VemsTune and set the proper Com port in <b>Display menu/ Round main display dialog / AIM port button</b>
+<li>		<i>note: If the test is not successful the AIM data is not received by VemsTune, check:
+<ul>
+<li>			your Com port number
+<li>			if using usb-serial converter maybe replug is needed
+<li>			if your Com port number doesn't exist it can be used by another aplication (VT checks the ports at opening the settings dialog so you need to reopen this)
+<li>			if using V3, it will send AIM data only if AIM is enabled, see: <A HREF="../v3/v3_display_settings.html"><b>Display Menu</b></A> 
+<li>			V3 closes AIM stream if any serial communication was requested (by VT or terminal), so try to reboot V3</i>
+</ul>
+<li>			Open "Display menu / Main display settings" Dialog and push on "Start AIM" button.
+<li>		You can select the slots you want to see now.  <A HREF="../round/round_main_display_settings.html"><b>Main display settings</b></A>
+<li>			The PC will show what the Round will display.
+<li>			Save your config to .VemsCfg file. 
+<li>			Push on "Stop AIM" button to release the serial port.
+<li>			Connect the Round to the PC and push on the "Online" button<br> <img src="../images/online_button.png"></img>
+<li>			Open your recently created .VemsCfg file and press the "Config Upload". Your config will be uploaded to your Round now.
+<li>			Configuration finished, test, modify and enjoy... 
+</ul>
+</ul>
+<li>		Custom AIM settings:
+<ul>
+<li>			If you want to show different values or scaling it is available in the predefined settings, you can set up if you know the:
+<li>			AIM Channel ID <i>maybe from .... .pdf for example: MAP_id=69</i>
+<li>			Scaling(multiplicator) <i>for example: MAP sends 1000 at 100 kPa so multiplicator is 1 for bottom display 0.1 for top display, 1.47 for show in PSI</i>
+<li>			Scaling(offset) <i>for example: MAP has barometric offset ( ~1000 is on free air), to eliminate it -1000 for kPa, -1470 for PSI displaying</i>
+<img src="../images/round/aim_map_psi.png"></img>
+</ul>
+</ul>
+
+	</font>
+	</BODY>
+</HTML>

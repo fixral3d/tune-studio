@@ -1,0 +1,65 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<p><b>Rev limit / Overrun / Safety</b><br>
+		</p>
+
+		<p><b>Fuel Cut RPM Limit</b><br>
+		This is the main rev limiter that is used. It cuts all fuel when limit is reached. This method makes little or no noise from the engine.
+		</p>
+
+		<p><b>Fuel Cut RPM Limit when ALS</b><br>
+		Same method as above, but only active when ALS button is pressed.  </p>
+		<p><b>Soft Ignition Cut - Maximum RPM + Control Range</b><br>
+		This is a soft ignition based rev limiter that ramps up the cut
+		level over the control range, and cuts all spark at <i>maximum
+			RPM + control range</i>.  This method has medium noise,
+		take care when used with power adders (turbo, nitrous,
+		supercharger).
+		</p>
+		<p><b>Hard Spark Cut Limit</b><br>
+		Special mode only recommended when running only ignition control with your VEMS ECU. Sets a hard spark cut limit at <i>Fuel Cut RPM Limit</i> - 200 rpm.
+		This is a very noisy method that is hard on the engine components.
+		</p>
+		<p><b>Overboost Fuelcut Above</b><br>
+		Cuts all fuel above this pressure. Prevents dangerous unplanned boost peaks on engines with forced induction.
+		</p>
+		<p><b>Overrun Fuelcut</b><br>
+		<ul>
+			<li><b>Fuelcut below</b> (Pressure based): Below this pressure, all fuel is cut.
+			<li><b>Fuelcut RPM</b> : Above this RPM, with TPS below  idle threshold, all fuel is cut. 
+				During afterstart 400RPM is added to Fuelcut RPM
+			<li><b>Fuel Resume RPM</b> : At this RPM, fueling is resumed even if TPS is below idle threshold.
+		</ul>
+
+		</p>
+		<p><b>Partial Fuelcut Mode</b><br>
+
+		This is an advanced setting only used with ALS setup without throttle. Only active when <i>Fuelcut - Fuel Resume</i> = 1100 rpm.<br>
+		Don't touch when using PID idle control.<br>
+		Details here: <A HREF="v3_partial_idle.html"><b>Partial iac</b></A></p>
+		
+		<p><b>Boost Target Reduction Above MAT</b><br>
+		Lower the boost target and (optionally) reference duty above this intake air temperature. 
+		<ul>
+		<li>boost reference duty reduction 1.5625 % per degree over threshold
+		<li>boost target reduction 4kpa per degree over threshold
+		</ul 
+		</p>
+		<p><b>Boost Target Reduction Above EGT</b><br>
+		Lower the boost target and (optionally) reference duty above this exhaust temperature, measured on EGT channel 1.
+		<ul>
+		<li>boost reference duty reduction 1.5625 % per 4 degree over threshold
+		<li>boost target reduction 1kpa per degree over threshold
+		</ul 
+		
+		</p>
+		<p><b>Fuel Added Above EGT Limit</b><br>
+		Adds extra fuel above <i>Boost Target Reduction Above EGT</i>.<br>
+		Lambda target will be "enriched" according to this:<br>
+		<ul>
+		<li><b>lambdaTarget * ("EGT channel 1" - "Boost Target Reduction Above EGT")/100 * (Fuel Added Above EGT Limit/100)</b>
+		</ul>
+	</font></body>
+</html>

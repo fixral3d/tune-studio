@@ -1,0 +1,32 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_idle_control_menu.html"><b>Idle Control Settings</b></A> </p><br>
+		<p><b>Idle AC Control</b><br></p>
+		
+		<p><b>AC Request Input</b><br>
+		Input channel used to connect the AC request/Pressure signal.
+		</p>
+		
+		<p><b>AC Turn On Low Speed FAN</b><br>
+		When AC is requested at the same time Low Speed FAN (Water Pump) is switched on.
+		</p>
+		<p><b>AC Request Added RefDC/Steps</b><br>
+		When AC request input is active, this reference Dc/Steps is added to current idle position/dutycycle.
+		</p>
+		<p><b>AC Time Until Compressor ON</b><br>
+		Delay time in miliseconds from AC request input active till compressure clutch is engaged.
+		</p>
+		
+		<p><b>AC Relay Type</b><br>
+		<ul>
+			<li>Hold-Off: Relay output is active when AC requested only during the delay time, relay ON disables clutch engage
+			<li>Engage: Relay is active when AC requested after delay has passed, relay ON enables clutch engage.
+		</ul>
+		</p>
+		
+		<p><b>AC Compressor Relay Output / Channel</b><br>
+		Match to compressor clutch relay output wire connection on ec18/ec36
+		</p>
+	</font></body>
+</html>

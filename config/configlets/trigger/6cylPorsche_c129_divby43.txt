@@ -1,0 +1,15 @@
+# Porsche 6 cyl c129 (3 tooth) divby43
+config11=21
+primary_trigger=C3
+secondary_trigger=19
+strig_validation=00
+sectrig_maxrpm=3C
+toothrel_missing=2A
+tooth_wheel=03
+trigger_tooth=00
+another_trigger_tooth=01
+tooth_wheel_twidth[0]=01
+tooth_wheel_twidth[1]=E0
+ignchmax=05
+h[1]=00 05 04 03 02 01 00 00
+

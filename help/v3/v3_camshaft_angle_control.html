@@ -1,0 +1,115 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_motorsport_menu.html"><b>Motorsport menu</b></A> </p>
+
+		<p><b>Camshaft angle control</b> (control intake and exhaust camshaft angle position)  
+		</p>
+
+<ul>
+	<li>When Camsync is enabled, the intake Cam (secondary) trigger position is measured and logged.
+	<li>When Third trigger input is enabled, the exhaust (or Subaru boxer left intake) Cam trigger position is also measured, using the processor SDA pin, see below
+	<li>The PWM output solenoid is controlled with a PID controller
+	<li>Alternatively (dual Vanos) two outputs are used (eg.: configured ign2,3 ign2= advance / ign3= retard)
+	<li>The control works above 450 RPM. Else (eg.: when engine stalled) output duty cycle=0.
+</ul>
+
+<p><b>Application on an engine with 4 controllable cams</b><br><br>
+		Since Vems firmware currently supports upto 2 controllable cams per ecu, monitoring of 4 cam signals is not supported.
+		When controlling two cam actuators from one cam measurement one can "divert" and end up at different position, therefore feedback for each cam is needed, 
+		but depending on the type of cam-actuator (if for instance 2 exhaust cams are switch only), it is possible to control 4 cams.<br><br>
+		By monitoring 2 cams (which is currently as of 1.2.1x fw, the max number supported), 2 cams can be controlled (usually the 2 intake on a V8 or boxer).<br><br>
+</p>
+
+<ul>
+	<li><b>Usable triggers:</b>
+	<ul>
+		<li>Primary trigger:
+		<ul>
+			<li>missing tooth type, camsync: coil-type and third trigger:coil-type
+			<li><b>OR </b><i>(BMW dual Vanos)</i> Primary trigger: missing tooth type camsync: extrapulse-type and third trigger: coil-type  (last pulse measured)
+			<li><b>OR </b>Primary trigger: coil-type camsync: coil-type and third trigger: coil-type
+			<li><b>OR </b><i>(Honda)</i> Primary trigger: extrapulse-type camsync: extrapulse-type and third trigger: coil-type (last pulse measured)
+			<li><b>OR </b>Primary trigger: Subaru 36-2-2-2 camsync: Subaru special and third trigger: Subaru special
+			<li><b>OR </b>Primary trigger: Suzuki 36-2-2-2 camsync: Suzuki special and third trigger: Suzuki special
+			<li>Any other trigger combination is unsupported.
+		</ul>
+	</ul>
+	<li><b>Measuring method:</b>
+	<ul>
+		<LI> In general, the <B>"measure tooth" should be configured, so the sectrig</B> (and third trig) <B> position measures 5-35 degrees normally </B> (that means appr 40-75 when fully advanced. For example 100 degrees is too high, just lower "measure tooth", and the target table should be lowered accordingly to match the measured values, of course),
+		
+		<li><b>Missing tooth type:</b>
+		<ul>
+			<li>the Camshaft tooth measured to the Tooth count configured in the "Measuring at tooth_cnt" (first tooth (tooth_cnt = 0) is the first after the missing tooth)
+			<li>for example cam angle = 345 degree, measuring at tooth_cnt = 0:
+<br><img src="../images/missing345deg.png"></img>
+		</ul>
+		<li><b>Missing tooth type with extrapulse cam (BMW dual Vanos): </b>
+		<ul>
+			<li>the last camshaft tooth measured before the Tooth count configured in the "Measuring at tooth_cnt". (Tooth_cnt = 0 is the tooth right after missing tooth).
+			<li>the 6+1 extra pulse (exhaust-cam) trigger must be connected to secondary trigger, the evenly-spaced 6 pulse (intake-cam) connected to third trigger input (so the "exhaust target" table is actually for the intake)
+			<li>for example cam angle = 10 degree, measuring at tooth_cnt = 14 (this is just an example, measure tooth is usually lower, see above):
+<br><img src="../images/missing10degBMW.png"></img>
+		</ul>
+		<li><b>Coil type:</b>
+		<ul>
+			<li>the Camshaft tooth measured to the Tooth count configured in the "Measuring at tooth_cnt", <b>next primary tooth</b> is Tooth count = 0,
+			<li>so maximum angle difference can be measured is tooth width
+			<li>for example cam angle = 345 degree(but it is bigger than 72 deg so 345 modulo 72 = 57), measuring at tooth_cnt = 0:
+<br><img src="../images/coil345deg.png"></img><br>
+		</ul>
+		<li><b>Coil type with extrapulse cam (Honda):</b>
+		<ul>
+			<li>the Camshaft tooth measured to the Tooth chosen by "Measuring at tooth_cnt" variable. Tooth count = 0 is the primary pulse after the primary extrapulse after the valid sectrig sync pulse. With the <A HREF="http://www.vems.hu/files/DamirMuha/Honda12Extra/v3.3_u003945-2011-08-14-21.57.33.triggerlog">actual triggerlog</A> (different than this example-shot), good values are apparently measuring at tooth_cnt = 4,10,16 or 22 but rather <B>5</B>,11,17 or 23.
+			<li>the 4+1 extra pulse trigger must be connected to secondary; the evenly placed 4 pulses to third trigger input
+			<li>Example: exhaust cam angle = 31 degree, cam angle=156 degree, measuring at tooth_cnt = 4:
+<br><img src="../images/coil31degHonda.png"></img><br>
+		</ul>
+		<li><b>Subaru 36-2-2-2 under fw 1.1.92:</b> 
+		<ul>
+			<li>the first Camshaft tooth (after the long gap) measured to the Tooth count = 0 
+			<li>for example cam angle = 345 degree:
+<br><img src="../images/subaru345deg.png"></img>
+		</ul>
+		<li><A HREF="http://www.vems.hu/wiki/index.php?page=InputTrigger%2FSubaruThirtySixMinusTwoMinusTwoMinusTwo"><b>Subaru 36-2-2-2 above fw 1.1.92:</b></A> 
+		<li><A HREF="http://www.vems.hu/wiki/index.php?page=MembersPage%2FSuzukiValveControl"><b>Suzuki 36-2-2-2 above fw 1.1.92:</b></A> 
+	</ul>
+	<li><b>Configuring parameters:</b>
+	<ul>
+		<li>The PID  parameters, PWM period and Output type are common to exhaust and intake camshaft control.
+		<li>The PWM period: 25Hz to 375Hz
+		<li>The output channel and reference position can be set separately to each camshaft control (for single PWM only)
+		<li>For exhaust control the <b>third trigger input </b>must enable and reboot ECU to enable position measurement.
+		<li>The target can be set in the target tables (located in the menu under this dialog).
+	</ul>
+	<li><b>Dual Vanos Output type (typically BMW):</b>
+	<ul>
+		<li>Two outputs used for intake and two (optional) for exhaust.
+		<li>Use injector or ignition output (4ohm => 3A current)
+		<li>Control method:
+		<ul>
+			<li> Under 450 RPM : OutputA and OutputB inactive
+			<li> Measured = 0 ... target - 2 deg - PWM-ing range : OutputA active and OutputB inactive , Cam pulse too late
+			<li> Measured = (target - 2 deg - PWM-ing range) ... (target - 2 deg) : OutputA active and OutputB PWM-ing (closer to target = PWM duty higher)
+			<li> Measured = (target - 2 deg) .... (target + 2 deg): OutputA and OutputB both active
+			<li> Measured = (target + 2 deg) .... (target + 2 deg + PWM-ing range): OutputA PWM-ing and OutputB active
+			<li> Measured = (target + 2 deg + PWM-ing range) ... 360 deg: OutputA inactive and OutputB active (Cam pulse too early)
+		</ul>
+	</ul>
+	Above, and <B>PWMing range</B> explained visually:
+	Top image is <B>mild actuation</B>, PWM % changes slowly as cam gets off-target.
+	Bottom image: <B>agressive actuation</B>, PWM % changes with a high rate as cam gets off-target.
+	<br><img src="../images/dual_vanos_graph.png"></img>
+	<li><b>Third trigger input electrical specifications:</b>
+	<ul>
+		<li>The third trigger is a processor input pin <b>without any protection</b>.
+		<li>To set it up, use Pull-up resistor, a 10k protection resistor, and <b>protection Diode</b>, and a 22nF capacitor (min 10nF) between processor pin and GND.
+		<br><img src="../images/sdapin.PNG"></img>
+	</ul>
+	<br><br>
+	<li>Firmware 1.1.81 uses a (slightly) different algoritm, see the details <A HREF="v3_camshaft_angle_control_1.1.81.html">here</A><br> . 
+</ul>
+	</font></body>
+
+</html>

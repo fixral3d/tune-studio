@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+<HEAD>
+	<META HTTP-EQUIV="CONTENT-TYPE" CONTENT="text/html; charset=windows-1252">
+	<TITLE></TITLE>
+	<META NAME="GENERATOR" CONTENT="OpenOffice.org 2.4  (Win32)">
+	<META NAME="CREATED" CONTENT="0;0">
+	<META NAME="CHANGED" CONTENT="20090825;13295850">
+	<STYLE TYPE="text/css">
+	<!--
+		@page { size: 21cm 29.7cm }
+		H2.western { font-family: "Albany", sans-serif; font-size: 14pt; font-style: italic }
+		H2.cjk { font-family: "HG Mincho Light J"; font-size: 14pt; font-style: italic }
+		H2.ctl { font-family: "Arial Unicode MS"; font-size: 14pt; font-style: italic }
+		H3.western { font-family: "Albany", sans-serif }
+		H3.cjk { font-family: "HG Mincho Light J" }
+		H3.ctl { font-family: "Arial Unicode MS" }
+	-->
+	</STYLE>
+</HEAD>
+<BODY LANG="en-US" DIR="LTR">
+<p>Subpage of <A HREF="../main/gauges.html"><b>Gauges</b></A> </p><br>
+<H2 CLASS="western">Table Editor</H2>
+<P>It is important to know that the hot keys for table editor can be
+modified on menu: &ldquo;<I>Preferences-&gt;Hotkey
+config-&gt;VemsTableEditor 2D&rdquo; </I><!--<SPAN STYLE="font-style: normal">-->so
+the below mentioned hot keys are just the default ones.<!--</SPAN>--></P>
+<H3 CLASS="western">Features</H3>
+<OL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Immediate write:</B> Individual
+	cell changes are sent to controller immediately. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Zoom box:</B> The edited
+	table-cell appears in bigger letters, so it is readable in a shaking
+	car. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Hot keys for buttons:</B> 
+	</P>
+	<OL>
+		<LI><P STYLE="margin-bottom: 0cm"><B>Alt+r:</B> Refresh values from
+		controller. 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>Alt+w:</B> Write values to
+		controller. 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>Alt+b:</B> Burn values to
+		controller. 
+		</P>
+	</OL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Value modification:</B> Q,W,E,R
+	change values in the marked site up/down, slow/fast, eg.: 
+	</P>
+	<OL>
+		<LI><P STYLE="margin-bottom: 0cm"><B>q:</B> down quick 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>w:</B> down slow 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>e:</B> up slow 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>r:</B> up quick 
+		</P>
+	</OL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Multi value modification:</B>
+	<SPAN STYLE="font-weight: medium">Select an area with SHIFT+arrow
+	keys use the Value Modification hot keys. This modification </SPAN><FONT COLOR="#ff0000"><SPAN STYLE="font-weight: medium">do
+	not send values immediately to ECU</SPAN></FONT><SPAN STYLE="font-weight: medium">.
+	You need to press Write or use ALT+w. </SPAN>
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Fast copy between cells:</B>
+	When the shift key is pressed the current cell is memorized and
+	automatically copied when moving towards with the arrow keys (while
+	shift is pressed permanently), when the shift is raised the process
+	is finished and we can move with the arrow keys without copying. <FONT COLOR="#ff0000">The
+	values are not sent to ECU immediately.</FONT> You need to press
+	Write or use ALT+w. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Fast interpolation:</B> 2D
+	interpolation based on 4 corner values. 
+	</P>
+	<OL>
+		<LI><P STYLE="margin-bottom: 0cm"><B>Select an area:</B> with
+		keyboard: CTRL + arrow keys or with mouse select 2 corner CTRL+
+		Left Mouse Click (if the user select the 3rd the the first should
+		disappear); 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>Press &quot;i&quot;</B> to do
+		the interpolation, any other keyboard or mouse click event ignore
+		the area selection. All cells in the box are neglected except the 4
+		corner (the value of the 4 corner wont be changed); the neglected
+		cell values replaced by interpolated (calculated from the 4 corner)
+		values. <FONT COLOR="#ff0000">The values are not sent to ECU
+		immediately.</FONT> You need to press Write or use ALT+w. 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>Press Write or Burn Button:</B>
+				</P>
+	</OL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>X-Y axis value
+	modification:</B> Click to the header value and type the new value. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>In 3d mode:</B> Scale Z axis. 
+	</P>
+	<OL>
+		<LI><P STYLE="margin-bottom: 0cm"><B>a:</B> Set min value (origo) 
+		</P>
+		<LI><P STYLE="margin-bottom: 0cm"><B>s:</B> Set max value 
+		</P>
+	</OL>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Show 3D value:</B> Press <B>g: </B>on
+	a table to show 3D view 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Go to load:</B> Press <B>space: </B>on
+	a table to go to the nearest cell to the current load. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm"><B>Remap:</B> Interpolate the table
+	values. It is useful when some headers are out of working range. For
+	example: 12x12 table is loaded table but the current firmware uses
+	16x14. For more details See: <A HREF="table_mapper.html">Table Mapper</A>
+		</P>
+	<LI><P><B>Import:</B> Import table data from config file (*.vemscfg,
+	*.txt). Only the table data will be imported from the file any other
+	table/config values are ignored.</P>
+	<LI><P STYLE="font-weight: medium"><B>Multiply/Divide selected
+	cells:</B></P>
+</OL>
+<P STYLE="font-weight: medium"><B>X,Y axis related features:</B></P>
+<P STYLE="font-weight: medium">Right click on the x,y axis values a
+popup menu will be appeared:</P>
+<UL>
+	<LI><P STYLE="margin-bottom: 0cm; font-weight: medium"><B>Edit:</B>
+	Edit the given axis value without any modification on the table</P>
+	<LI><P STYLE="margin-bottom: 0cm; font-weight: medium"><B>Move:</B>
+	Interpolate the table values (row or col) to the new bin value. 
+	</P>
+	<LI><P STYLE="margin-bottom: 0cm; font-weight: medium"><B>Insert:</B>
+	Insert a new row/or col after the selected values and remove the
+	last row/col.</P>
+</UL>
+
+<P STYLE="font-weight: medium"><B>Hide Unused Columns</B></P>
+<P STYLE="font-weight: medium">Right click on the table, and select Hide Unused Columns to
+hide or reveal unused columns
+</P>
+<P><IMG SRC="../images/table_editor/table_editor_hide_unused_columns_menu.png" NAME="" ALT="table_editor_hide_unused_columns_menu.png" ></P>
+
+<P STYLE="font-weight: medium"><BR><BR>
+</P>
+<P STYLE="font-weight: medium"><B>Refresh</B></P>
+<P>Reads data from controller.</P>
+<P STYLE="font-weight: medium"><B>Write</B></P>
+<P>Sends data to controller. If it turns red means that there is data
+which has not been written yet to the ECU.</P>
+<P STYLE="font-weight: medium"><B>Burn</B></P>
+<P>Burns data to controller's flash permanently. If it turns red means
+that there is data on the ECU which has not been burnt to the EEPROM
+of the ECU.</P>
+<P><IMG SRC="../images/table_editor/table_editor_ve.jpg" NAME="K&eacute;p1" ALT="VE table_editor" ALIGN=MIDDLE WIDTH=680 HEIGHT=352 BORDER=0></P>
+</BODY>
+</HTML>

@@ -1,0 +1,20 @@
+# Default linear curve for round analog input 
+
+
+analin2_curve[0]=00
+analin2_curve[1]=0F
+analin2_curve[2]=1E
+analin2_curve[3]=2D
+analin2_curve[4]=3C
+analin2_curve[5]=4B
+analin2_curve[6]=5A
+analin2_curve[7]=69
+analin2_curve[8]=78
+analin2_curve[9]=87
+analin2_curve[A]=96
+analin2_curve[B]=A5
+analin2_curve[C]=B4
+analin2_curve[D]=C3
+analin2_curve[E]=D2
+analin2_curve[F]=E1
+analin2_curve[G]=F0

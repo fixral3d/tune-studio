@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<title>Trigger play</title>
+</head>
+<body bgcolor="#fcfcfc" text="#222">
+	<font face="Arial">
+	<p>Subpage of <a href="../tools_menu.html.html"><b>Tools menu</b></a></p>	
+
+<P>
+<UL>
+<LI>type is normally <B>1 letter</B> (lower or upper case are inverse polarity) <B>and 3 digits </B> (interpreted as 3 digits or 2+1)
+<LI>c004: coiltype with 4 cyl
+<LI>c008: coiltype with 8 cyl
+<LI>c270: auditrigger (1 sectrig pulse for every 270 primtrig pulse)
+<LI>c...:  3 digits (number of primtrig pulses between 2 following sectrig pulses)
+<LI>m582: missingtooth 60-2 (58 tooth and 2 missing)
+<LI>m351: missingtooth 36-1 (35 tooth and 1 missing)
+<LI>m231: missingtooth 24-1 (23 tooth and 1 missing)
+<LI>m071: missingtooth 8-1 (7 tooth and 1 missing)
+<LI>m031: missingtooth 4-1 (3 tooth and 1 missing)
+<LI>m(2 digits for number of teeth)(1 digit for nr of mission teeth)
+<LI>g582: (or g...) similar to m... but double-pulse camsync (magneti-marelli)
+<LI>f000: fiatstilo
+<LI>e324: Lotus Elise (Rover-K type 36-1-1-1-1 pattern)
+<LI>s060: Subaru EJ series (6+7 type)
+<LI>s362: Subaru and Suzuki 36-2-2-2 type
+<LI>l008: Lancia/Cosworth 4 crank + 2 cam
+<LI>z000: (or z122 or number does not matter?) maserati odd-fire V6  ...30,90,30,90... type trigger with double sectrig pulse
+<LI>h000: (or h121 or number does not matter?) Honda extrapulse trigger.
+<LI>NOTE: there might be more types, if you get hint from wiki page or your expert, use that
+</UL>
+
+<P>
+Note: capital-letter means reverse polarity (eg. "M582"); might be necessary depending on soundcard.
+
+<HR>
+Usage:
+<UL>
+<LI> Enable primary trigger, secondary trigger (and possibly third trigger in Motorsport / Camshaft angle control) if necessary
+<LI> burn and reboot
+<LI> In "Play trigger" dialog, set the trigger type (see list above)
+<LI> Start "Play"
+<LI> Verify that the controller sees the expected pattern. See <a href="tools/triggerlog.html">Analyze/record trigger log</a>. Even if the controller is misconfigured (or configured for different pattern), the input trigger pulses should show up for all the enabled trigger inputs, but than spark event might appear at bad position or not appear at all (naturally, ignition transformers should not be connected at this stage or fuses removed !)
+<LI> If the controller is configured for the correct trigger pattern (configlets in <A HREF="../../v3/v3_primary_trigger_settings.html">primary trigger dialog</A> might help a lot), check that RPM is measured correctly, if there are trigger-errors and see triggerlog again for spark-event positions.
+</UL>
+
+Config:<br></br>
+	The prefered trigger type and RPM start value can be set in:<br>
+	<b>Preferences/Preferences/Trigger log & audio settings.</b><br>
+
+</font>
+</body>
+</html>
+	

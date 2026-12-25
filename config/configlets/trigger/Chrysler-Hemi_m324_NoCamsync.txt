@@ -1,0 +1,21 @@
+# Trigger settings for Chrysler Hemi, m324 trigger, 8cyl without camsync
+# ign_tdc_delay and trigger_tooth checked on actual engine by Emil 
+# Verified against firmware 1.2.27
+ign_tdcdelay=70
+trigger_tooth=00
+another_trigger_tooth=09
+tooth_wheel=20
+primary_trigger=01
+secondary_trigger=02
+ignchmax=07
+alternate=03
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=28
+h[1]=00 1B 12 09 00 1B 12 09
+config11=70
+strig_validation=00
+strig_min_angle=FF
+strig_max_angle=00
+sectrig_maxrpm=FF
+secignore=FF
+max_prim_per_sec_count=FF

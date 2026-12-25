@@ -1,0 +1,24 @@
+# Trigger settings for Porsche 944 4cyl 2.5l NA C130 trigger with cheated cam sync (actually used as crank sync), audtrigger config, div13.
+# 130+1 on crank
+# primary trigger connected to 130 tooth VR
+# crankhome VR connected to auditrigger ecu ec18-12
+# secondary trigger camhall input shorted to GND (if camhall inverter present).
+#
+# first trigger tooth and tdc_delay not calibrated or confirmed
+#
+config11=31
+primary_trigger=C3
+secondary_trigger=19
+tooth_wheel=0A
+trigger_tooth=00
+another_trigger_tooth=05
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=90
+ign_tdcdelay=78
+toothrel_normal=FF
+toothrel_missing=0C
+ignchmax=03
+max_prim_per_sec_count=FF
+secignore=FF
+strig_validation=00
+h[1]=00 05 00 05 00 00 00 00

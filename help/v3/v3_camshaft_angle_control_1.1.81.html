@@ -1,0 +1,50 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_motorsport_menu.html"><b>Motorsport menu</b></A> </p><br>
+
+		<p><b>Camshaft angle control 1.1.81</b><br>
+		</p>
+
+		<p>This feature is made for adjust intake and exhaust camshaft angle position.<br>
+		The V3 measures the intake and exhaust trigger position and control the output solenoids with a PID controller.<br>
+		The intake sensor is the secondary(Camshaft) trigger input and the exhaust sensor is the third(processor SDA pin) trigger input<br>
+		The control works only with higher than 450 Rpm. Under it or when engine stalls output DC=0.
+		</p>
+		<p><b>Application on an engine with 4 controllable cams</b><br><br>
+		Since Vems firmware currently supports upto 2 controllable cams per ecu, monitoring of 4 cam signals is not supported.
+		When controlling two cam actuators from one cam measurement one can "divert" and end up at different position, therefore feedback for each cam is needed, 
+		but depending on the type of cam-actuator (if for instance 2 exhaust cams are switch only), it is possible to control 4 cams.<br><br>
+		By monitoring 2 cams (which is currently as of 1.2.1x fw, the max number supported), 2 cams can be controlled (usually the 2 intake on a V8 or boxer).
+		</p>
+		<p><b>Usable triggers:</b><br>
+
+		Primary trigger: missing tooth type, camsync: coil-type and third trigger:coil-type. <br>
+		<b>OR </b>Primary trigger: Subaru 36-2-2-2 camsync: Subaru special and third trigger: coil-type <br>
+		Any other trigger combination is unsupported.
+		</p>
+		<p><b>Measuring method:</b><br>
+		<b>Coil-type:</b> the Camshaft tooth measured to the Tooth count = 0 (first tooth after the missing tooth)<br>
+		for example cam angle = 15 degree:<br><img src="../images/missing15deg.png"></img><br><br>
+		<b>Subaru 36-2-2-2:</b> the first Camshaft tooth (after the long gap) measured to the Tooth count = 0 
+		for example cam angle = 15 degree:<br><img src="../images/subaru15deg.png"></img><br>
+		</p>
+		<p><b>Configuring parameters:</b><br>
+		<p>
+		The PID  parameters and PWM period are common to exhaust and intake camshaft control.<br>
+		The PWM period can set from 25Hz to 375Hz in 16 steps.<br>
+		The output channel and reference position can be set separately to each camshaft control.<br>
+		For exhaust control the <b>third trigger input </b>must enable and reboot ECU to enable position measurement.
+		The target can be set in the target tables (located in the menu under this dialog).
+		</p>
+		<p><b>Third trigger input electrical specifications:</b><br>
+		<p>
+		The third trigger is a processor input pin <b>without any protection</b>.<br> 
+		To set it up, use Pull-up resistor and <b>protection Diode</b>.<br>
+		<img src="../images/sdapin.PNG"></img><br>
+
+		</p>
+
+	</font></body>
+
+</html>

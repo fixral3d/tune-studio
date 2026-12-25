@@ -1,0 +1,176 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<p><b>Wideband settings</b><br>
+		</p>
+		
+		<p><b>Wideband quickstart checklist</b><br>
+		</p>
+		<p>
+		<ul>
+		<li>Wire up your sensor according to instructions in section <a href="#wideband_hardware">wideband hardware</a></li>
+		<li><b>Configure correct sensor type for each channel (LSU4.9 or LSU4.2)</b></li>
+		<li>Apply WBO2 default settings (from the bottom of dialog dropdown) for heater/pump and warmup, <b>do not change the PID settings (from default) unless you know what you are doing.</b></li>
+		<li>Make sure the factory calibrations for pump zero and nernst DC target are matching your ecu papers</li>
+		<li>Fill default Ri target for both channels (=165)</li>
+		<li>Review <a href="#wideband_extra">additional specific instructions per sensor type</a></li>
+		<li><b>Calibrate per channel (see below)</b></li>
+		</ul>
+		</p>
+
+		<p><b>Calibration</b>
+		<ul>
+		<li><B>Remove the sensor from exhaust, calibrate the sensor in free air</B></li>
+		<li>In the WBO2 calibration dialog:</li>
+			<ul>
+			<li>Select the sensor you want to calibrate (either first or second).</li>
+			<li>Make sure the sensor has power (fuse plugged in)</li>
+			<li>Start calibration with some low calibration value, eg. 50 (not 255) or the previous</li>
+			<li>Press start cal for manual calibration or auto cal for automatic</li>
+			<li>When sensor is warm after ~1 minute, adjust sensor calibration until O2 displayed=20.9% (20..22%); <b>make sure the free air is refreshed by waving the sensor a bit.</b></li>
+			<li>Press burn; it will safe to the selected calibration value (either sensor 1/2), press stop cal to stop.</li>
+			<li>Take note of the value in the install log, preferrably also take note of the sensor Rcal resistance (with sensor unplugged, measured between sensor pump+ and rcal pins, usually between 60..300 Ohm).</li>
+			</ul>
+		<li>Put the sensor back in exhaust, proceed to second sensor if needed</li>
+		</ul>
+		</p>
+		
+		<p>
+		Wideband calibration is a good verification of the setup, necessary to repeat if something is changed in either sensor, connections or configuration.<br><br>
+		<b>Note:</b> While the sensor looks rugged externally, its internal ceramic element is quite fragile. Handle with care, do not drop on the floor and do NOT leave in the exhaust when not controlled (but engine is running, the carbon deposit buildup will kill the sensor). 
+		Therefore ALWAYS remove the sensor from the exhaust when not controlled (or if oil or coolant contamination is expected), before starting the engine.
+		</p>
+		
+		<p><a name="wideband_hardware"><b>Wideband Hardware</b></a>  
+		</p>
+		<p>
+		Both Bosch LSU 4.9 and (the older) LSU 4.2 probes are fully supported by Vems dual internal wideband controllers, under similar conditions LSU 4.9 probe has 
+		<b>faster response</b> (than LSU 4.2) and <b>longer expected lifetime</b>.<br>
+		<br> 	
+		This section will outline connecting and wiring up the wideband probe to your ecu and emphasize the differences between LSU 4.2/4.9 probe hookup.<br>
+		<b>*** Take care, LSU 4.2 and LSU 4.9 have different connector pinouts *** </b>
+		</p>
+		
+		<p>
+		<table cellspacing=0 border=1>
+		<tr>	
+			<td align=center colspan=7><b>Wideband sensor connection to controller</b></td>
+		</tr><tr>	
+			<td align=center><b>Function</b></td>
+			<td align=center><b>Cable color</b></td>
+			<td align=center><b>LSU 4.2 pin</b></td>
+			<td align=center><b>LSU 4.9 pin</b></td>
+			<td align=center><b>V3 WB1 pin</b></td>
+			<td align=center><b>V3 WB2 pin</b></td>
+			<td align=center><b>Notes</b></td>
+		</tr><tr>
+			
+			<td>Pump+</td>
+			<td>Red</td>
+			<td>6</td>
+			<td>1</td>
+			<td>EC18/9</td>
+			<td>EC18/8</td>
+			<td></td>
+		</tr><tr>
+			<td>Pump-</td>
+			<td>Yellow</td>
+			<td>5</td>
+			<td>2</td>
+			<td>EC18/7</td>
+			<td>EC18/7</td>
+			<td></td>
+		</tr><tr>
+			<td>Nernst</td>
+			<td>Black</td>
+			<td>1</td>
+			<td>6</td>
+			<td>EC18/13</td>
+			<td>EC18/1</td>
+			<td><a href="#wideband_extra"><b>LSU 4.9 see pullup resistor note below</b></a></td>
+		</tr><tr>
+			<td>Heater-</td>
+			<td>White</td>
+			<td>4</td>
+			<td>3</td>
+			<td>EC18/18</td>
+			<td>EC18/17</td>
+			<td></td>
+		</tr><tr>
+			<td>Heater+</td>
+			<td>Grey</td>
+			<td>3</td>
+			<td>4</td>
+			<td>+12V fused</td>
+			<td>+12V fused</td>
+			<td></td>
+		</tr><tr>
+			<td>Rcal</td>
+			<td>NC</td>
+			<td>2</td>
+			<td>5</td>
+			<td><b>NC</b></td>
+			<td><b>NC</b></td>
+			<td>no wire to sensor (see Rcal below)</td>
+		</tr><tr>
+			<td colspan=7>
+			<b>Check</b> sensor connector orientation by LSU Rcal pin (<b>sensor wire missing</b>) and by wire color, do not just follow drawings without checking
+			</td>
+		</tr>
+		</table>
+		</p>
+		
+		<p>
+		<table cellspacing=0 border=1>
+		<tr>	
+			<td align=center colspan=4><b>Wideband sensor connector pin numbering</b></td>
+		</tr><tr>	
+			<td align=center colspan=2><b>LSU 4.2</b></td>
+			<td align=center colspan=2><b>LSU 4.9</b></td>
+		</tr><tr>	
+			<td align=center colspan=2>0 258 007 057</td>
+			<td align=center colspan=2>0 258 017 025</td>
+		</tr><tr>
+			<th><img src="../images/wideband/7057_sensor.png"></img></th>
+			<th><img src="../images/wideband/7057_harness.png"></img></th>
+			<th><img src="../images/wideband/17025_sensor.png"></img></th>
+			<th><img src="../images/wideband/17025_harness.png"></img></th>
+		</tr><tr>
+		</table>
+		</p>	
+		
+		<p><a name="wideband_extra"><b>Additional specific instructions per sensor type</b></a> 
+		</p>	
+		<ul>
+		<li><b>LSU 4.2</b>
+		<p>
+		LSU 4.2 must be selected in config (Wideband settings: independently possible for 1st and 2nd WBO2 
+		channel), default PID values work (eg. Ri target is 165), no specific firmware requirements.
+		<B>Warning:</B> Selecting LSU 4.2 for an LSU 4.9 sensor will apply more heat and result in reduced sensor lifetime
+		(and measurement precision suffers also, of course).
+		</p>
+
+		<li><p><b>LSU 4.9</b></p>	
+		<p>
+		If the ECU is for Audi AAN with motronic55 connector, or was ordered with "nernst pullup" requested,
+		than LSU 4.9 can be connected without anything special (other than selecting in config).
+		<BR>Verify with this quick method:
+		Power up ECU and measure nernst voltage (with nothing connected, config does not matter at this point). If 
+		less than 4.3V (above GND), then install a 27k resistor between nernst and +5V for correct operation (pullup 
+		resistor for nernst reference current according to Bosch requirement: nernst reference current replaces the 
+		LSU 4.2 reference oxygen gas connection-tube, which was sensitive to clogging).
+		</p>
+		<p>
+		If the 27k nernstpullup resistor is installed (inside the box or outside), nernst measures >4.3V (typically appr 4.9V) 
+		when open circuit. With a 1k pulldown (test resistor towards GND) measures typically appr 175-180 mV => 
+		don't install another 27k externally if already installed internally.
+		</p>
+		<p>
+		<b>Requires ecu firmware >= 1.2.30, LSU 4.9 must be selected in config (Wideband settings: independently possible for 1st and 2nd WBO2 
+		channel)</b>. 
+		</p>
+		</ul>
+
+	</font></body>
+</html>

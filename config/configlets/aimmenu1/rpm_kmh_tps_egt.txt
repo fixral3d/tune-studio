@@ -1,0 +1,17 @@
+aim_channel[0]=01
+aim_channel[1]=05
+aim_channel[2]=2D
+aim_channel[3]=65
+aim_a[0]=80
+aim_a[1]=0D
+aim_a[2]=0D
+aim_a[3]=0D
+aim_b[0]=20
+aim_b[1]=00
+aim_b[2]=20
+aim_b[3]=00
+aim_b[4]=20
+aim_b[5]=00
+aim_b[6]=1F
+aim_b[7]=9C
+aim_dot=FF

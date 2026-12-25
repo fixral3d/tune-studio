@@ -1,0 +1,62 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<p><b>Ego closed loop control</b><br>
+
+	<p><b>Lean Limit</b><br>
+	Allows this percent of enleanment.
+	</p>
+	<p><b>Rich Limit</b><br>
+	Allows this percent of enrichment.
+	</p>
+	<p><b>Step Size</b><br>
+	0 disables EGO correction.<br>
+	Use 1.
+	</p>
+	<p><b>Speed Limit (or PID kp)</b><br>
+	Must be higher than 32, 40 is recommended.
+	</p>
+	<p><b>Engine Cycles Before Changing Correction</b><br>
+	Use 10 or more cycles, too few may cause oscillation.
+      	</p>
+	<p><b>Reactivation Delay, Cycles</b><br>
+	After any event that causes the EGO correction to be disabled, this shows
+	how many engine cycles it takes before it is re-enabled. For example
+	overrun fuelcut, acceleration enrichment, launch control, shift-cut,
+	transients and other such functions besides the normal limits that you
+	can find below.  
+	</p>
+	<p><b>Freeze Correction When Outside Bounds</b><br>
+	Enabling this will use the last EGO correction value once you exceed
+	the below conditions for enabling. If the EGO correction was 
+	leaning out the mixture, it will reset to no correction to prevent
+	engine failure due to a lean condition.
+	</p>
+       	<p><b>Warmup Time</b><br>
+	The ECU not enables correction until the given seconds have passed from	startup.
+      	</p>
+	<p><b>Maximum TPS</b><br>
+	Disables EGO correction above this TPS threshold.
+	</p>
+	<p><b>Minimum RPM</b><br>
+	Disables EGO correction below this RPM threshold.
+	</p>
+	<p><b>Maximum RPM</b><br>
+	Disables EGO correction above this RPM threshold.
+	</p>
+	<p><b>Minimum MAP</b><br>
+	Disables EGO correction below this MAP threshold.
+	</p>
+	<p><b>Maximum MAP</b><br>
+	Disables EGO correction above this MAP threshold.
+	</p>
+	<p><b>Minimum Temperature</b><br>
+	Disables EGO correction below this coolant temp.
+	</p>
+	<p><b>Narrowband O2 Settings</b><br>
+	Disable this, only used in custom/PnP applications.
+	</p>
+
+	</font></body>
+</html>

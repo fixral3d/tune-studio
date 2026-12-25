@@ -1,0 +1,37 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../main/gauges.html"><b>Gauges</b></A> </p><br>
+		<p></p><b>Tablemapper<br></b>
+
+		VemsTune allows to interpolate table data with different header values.<br><br>
+		An old Config with 12x12 VE table has been uploaded:
+		
+		<p></p><img src="../images/table_mapper/VE-table-12x12to16x14.png"></img>
+		<br><br>
+		Change the RPM/MAP to better resolution:
+		<p></p><img src="../images/table_mapper/VE-table-remapper.png"></img>
+		<br><br>
+		Press remap and check the remapped table:
+		<p></p><img src="../images/table_mapper/VE-table-12x12to16x14-remapped.png"></img>
+		<br><br>
+		Firmware 1.1.49 and above have separate
+header values(bins) for each tables so that from this version it will
+modify only one table while in older firmware version remapper remap
+all tables. The mappers shows the affected tables in the bottom left
+corner which configured in the appropriate vemsTune-*ini file.
+<br>
+Config upload with table conversion 12x12 -> 16x14
+<br>
+<ul>
+<li>Save the old config Firmware -> Config Download it will create a (*.vemscfg) file in logs/ directory.</li>
+<li>Upload a new firmware Firmware->Upload Firmware (16x14).</li>
+<li>Select a config file (*.vemscfg).</li>
+<li>A confirmation message box will appear in which you can see the file table size and the firmware table size.</li>
+<li>Open a table lets say VE table. You can see that the new headers use the last header element of the old table and the new cell values are filled with 0.</li>
+<li>Click Remapper button. In the remmapper window set the appropriate header values descending order! The first element is cant be less then the old and the last cant be higher then the old (there is no extrapolation).</li>
+<li>Finish.</li>
+</ul>
+	</font>
+	</BODY>
+</HTML>

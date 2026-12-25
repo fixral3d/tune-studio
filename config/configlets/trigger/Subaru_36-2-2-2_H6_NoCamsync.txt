@@ -1,0 +1,21 @@
+# Trigger settings Subaru 36-2-2-2 (H6) No Camsync
+# verified on 1.2.27
+# H6 pattern is (19, missing, 10, missing,missing) 
+# Left camshaft sensor as secondary ? Tooth 0 in ref table belongs to 6th cyl ?
+# Coils are smart coils work with logic level trigger 5v
+ignchmax=05
+alternate=05
+config11=51
+config12=00
+primary_trigger=A3
+secondary_trigger=02
+tooth_wheel=0C
+trigger_tooth=02
+another_trigger_tooth=04
+tooth_wheel_twidth[1]=78
+ign_tdcdelay=6A
+secignore=5E
+strig_validation=02
+vvti_measure_tooth=12
+vvti_cold=1B
+h[1]=00 08 04 00 08 04 00 00

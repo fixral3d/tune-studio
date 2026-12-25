@@ -1,0 +1,17 @@
+# Trigger settings for, 12+1extrapulse 4cyl Honda F20C early type 2000-2005 with camsync (not possible without camsync)
+# All trigger sensors VR
+trigger_tooth=00
+another_trigger_tooth=06
+tooth_wheel=0C
+primary_trigger=03
+secondary_trigger=18
+ignchmax=03
+alternate=03
+tooth_wheel_twidth[0]=00
+tooth_wheel_twidth[1]=78
+toothrel_normal=FF
+h[1]=00 12 0C 06 00 00 00 00
+config11=30
+strig_validation=08
+secignore=FF
+max_prim_per_sec_count=6

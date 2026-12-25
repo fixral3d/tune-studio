@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+	<title>ECU Communication over TCP</title>
+</head>
+<body>
+
+<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+	<p>Subpage of <A HREF="preferences/ecu_comm_overview.html"><b>ECU Communication Dialog Overview</b></A> </p>
+	
+	<p><font size="+1"><b>ECU Communication over TCP - Table Of Contents</b></font><br><br>
+	<a href="#whatsthis">What good is it?</a><br>
+	<a href="#setup_server">Set up and start the server</a><br>
+	<a href="#setup_client">Setting up the connection on the client side</a><br>
+	</p>
+
+	<hr>
+	
+	<a name="#whatsthis"></a>
+	<p><font size="+1"><b>What good is it?</b></font></p>
+	With a serial-tcp bridge you can connect to a remote ECU over TCP. On the remote computer there must a server run which will send the incoming data from the ECU to the TCP socket and vice versa.<br>
+	Read the next section to see how to setup a tcp-serial bridge.<br><br>
+	Please read also the information on our <a href="http://www.vems.hu/wiki/index.php?page=OverTCPWireless">Wiki</a>.
+	<br><br>
+	
+	<a name="setup_server"></a>
+	<p><font size="+1"><b>Set up and start the server</b></font></p>
+	<b>On Linux</b> we recommend the <b>ser2net</b> utility. You can download and install it with your package manager. If you want to compile it, the source code is available
+	<a href="http://ser2net.sourceforge.net/">on the SourceForge</a>. You may also try to compile it under Cygwin.
+	<br><br>
+	<b>Under Windows</b> these are the recommended programs:<br>
+	<ul>
+	<li><b>VemsTCPSerialBridge</b> - developed by us. <a href="http://svn.x-dsl.hu/uploaded/ser2net/" target="_blank">Download </a></li>
+	<li>or <b>serproxy</b> - developed by Stefano Busti. This program is bundled with VemsTune (it has a GPL license), you can find it in the <i>3rdparty</i> directory.</li>
+	</ul>
+	<br>
+	ser2net and serproxy are command line programs, VemsTCPSerialBridge has a GUI to configure the settings.
+	<br><br>
+	
+	<p><font size="+1"><b>Configuring and starting ser2net</b></font></p>
+	<ol>
+	<li>Open <i>/etc/ser2net.conf</i> to edit</li>
+	<li>You need the following:
+	<ul>
+		<li>an open port to listen on (receiving incoming connection): <i>tcpport</i></li>
+		<li>timeout in seconds: <i>timeout</i>. Timeout means the duration after that the port will be disconnected it there is no activity. Use 0 value to disable this feature.</li>
+		<li>the communication port which the ECU is connected to (e.g. /dev/ttyS0 or /dev/ttyUSB0): <i>comport</i></li>
+		<li>the baudrate: <i>br</i></li>
+	</ul></li>
+	<li>Add the settings to the end of the config file in the following format:<br>
+	<pre><i>tcpport</i>:raw:<i>timeout</i>:<i>comport</i>:<i>br</i></pre>
+	For example: if the ECU is connected on COM1 = /dev/ttyS0 with 19200 baudrate and 1000 ms timeout, and you want to use the 4400 TCP port for communication, you may add this line:<br>
+	<pre>4400:raw:1:/dev/ttyS0:19200</pre>
+	</li>
+	<li>You may add extra config parameters, please read the documentation in the config file</li>
+	<li>That's all, save the config file and you may start the server now with the <i>./ser2net</i> command</li>
+	</ol>
+	<br>
+	
+	<p><font size="+1"><b>Configuring and starting serproxy</b></font></p>
+	<ol>
+	<li>Open the config file (<i>VemsTune directory\3rdparty\serproxy.cfg</i>) with a text editor.</li>
+	<li>You need the following:
+	<ul>
+		<li>an open port to listen on (receiving incoming connection): <i>tcpport</i></li>
+		<li>timeout in seconds: <i>timeout</i> Timeout means the duration after that the port will be disconnected it there is no activity.</li>
+		<li>the communication port which the ECU is connected to: <i>comport</i> (e.g. in case of COM5, comport will be '5')</li>
+		<li>the baudrate: <i>br</i></li>
+	</ul></li>
+	<li>Find the <i>comm_ports=</i> and set it to the com port number: <b>comm_ports=<i>&lt;comport&gt;</i></b></li>
+	<li>Set the baudrate: <b>comm_baud=<i>&lt;br&gt;</i></b></li>
+	<li>Set the timeout: <b>timeout=<i>&lt;timeout&gt;</i></b></li>
+	<li>Set the communication port: <b>net_port<i>&lt;comport&gt;</i>=<i>&lt;tcpport&gt;</i></b></li>
+	<li>If you do not find one of these settings, just add it to the end of the file</li>
+	<li>Save the file and exit editor</li></ol>
+	<br>A sample config file may look like this: (ECU is connected on COM5, 19200 baudrate. TCP port is 4242)
+	<pre>
+	# Sample config file for serproxy
+	# See serproxy's README file for documentation
+
+	# Transform newlines coming from the serial port into nils
+	# true (e.g. if using Flash) or false
+	newlines_to_nils=true
+
+	# Comm ports used (we use only the COM5)
+	comm_ports=5
+
+	# Default settings
+	comm_baud=19200
+	comm_databits=8
+	comm_stopbits=1
+	comm_parity=none
+
+	# Idle time out in seconds
+	timeout=300
+	
+	# Default this line is not in the config file, so we added it
+	net_port5=4242
+	</pre>
+	
+	<br>
+	Now you can start the server: <b>serproxy.exe</b><br>
+	
+	<p><font size="+1"><b>Configuring and starting VemsTCPSerialBridge</b></font></p>
+	<a href="TCPSerialBridge.html"> >>> </a><br>
+	
+	<br><br>
+	
+	<a name="setup_client"></a>
+	<p><font size="+1"><b>Setting up the connection on the client side</b></font></p>
+	
+	To connect to a remote ECU you should set up the IP and the port of the remote computer that the ECU is connected to.
+	You can do this on the <a href="ecu_comm_dialog.html">Preferences/ECU Communication Dialog</a><br>
+	<img src="../../images/ecucomm_tcp1.png"><br>
+	
+	<ol>
+	<li>Enable communication</li>
+	<li>Select <i>TCP</i> radio button</li>
+	<li>Enter the IP and the port of the remote computer in IP:port format (eg. 127.0.0.1:4242)</li>
+	<li>If you experience timeout problems, increase the value in the Timeout textbox (usually 1000-1500 should be great enough)</li>
+	<li>Click on Save, and the VemsTune will try to connect to the remote ECU</li>
+	</ol>
+	
+	<hr>
+	
+</body>
+</html>

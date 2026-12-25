@@ -1,0 +1,254 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+	<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A></p>
+	<hr>
+	
+	<p><font size="+1"><b>Table Of Contents</b></font><br><br>
+		<a href="#Normal_ETC">Direct PWM ETC Control</a><br>
+		<a href="#BMW_S65_S85_ETC">BMW S65/S85 CAN ETC Control</a><br>
+	</p>	
+	<hr>
+	
+	<p>
+	<a name="Normal_ETC"><b>VEMS v3 ECU Electronic Throttle (ETC) Overview</b></a>
+	<br><br>	
+	<img src="../images/etc/VEMS_ETC_overview_ElectronicThrottle_BridgeOutputDriver.png" ALT="VEMS_ETC_overview_ElectronicThrottle_BridgeOutputDriver"></img>
+	</p>
+	<p>
+	<b>Wiring:</b><br>
+	The motor of your throttle is always connected through a safety shutoff relay, this output is enabled when all sensor readings makes sense.
+	The electronic throttle has 2 position sensors, one is wired to the ECU's TPS input, one is wired to a spare analog input, and configured as TPS2.
+	The pedal also has 2 sensors, which are both wired to spare analog inputs, and named PPS1 and PPS2. Some pedals are using internal HALL sensors (lowside only feedback), 
+	these pedals require a 2k7 pullup to 5v on both PPS1/PPS2 analog channels on v3 side.
+	In the case one of the 2 sensors has a higher resolution, this goes to the TPS and PPS1 for better control resolution.
+	</p>
+
+	<p>
+	<b>HW Setup:</b><br>
+	Select your safety relay channel
+	Choose channel numbers for PPS1, PPS2 and TPS2
+	</p>
+
+	<p><b>Calibration:</b><br>
+	<ul>
+	<li>Start with your safety relay detached, so no power goes through to the throttle motor.</li>
+	<li>Enter your high and low voltage of your PPS1 input</li>
+	<li>Open the ETC Gauge group (View -> gauge groups -> ETC)</li>
+	<li>Calibrate the PPS2 curve by slowly depressing the pedal and fill in the PPS2 voltage in each cell</li>
+	<li>Fill your "ETC reference curve" with 50% to start with if you cannot find a good example setting for your throttle. This will be set later by watching your throttle duty cycle and input for each cell, most important for throttles with limp home mode. </li>
+	<li>Make sure your PPS to throttle target table is set, a somewhat progressive curve is recommended. </li>
+	<li>If it is possible, use your hands to move the throttle to repeat the calibration process for TPS2 curve. If that isn't possible, the safety relay has to be bypassed for this calibration by changing "sensor threshold" to a very high value, and use pedal to calibrate this.
+	<B>Do NOT drive the car with the safety function bypassed, or before the throttle is perfectly tuned.</b></li>
+	<LI><b><font color="red">Firmware upgrade must always be done under an expert's supervision (via local, or remote assistance), and new settings must be set properly / verifed carefully.
+	This is especially important for an install with electronic throttle.</font></b>
+	</ul>
+	</p>
+	
+	<p>
+	Defaults for the PID controller as included on the dialog picture below is a good starting point, watch the throttle and/or the throttle target/throttle position diff gauge and adjust the pid settings accordingly.
+	<br>
+	There is a separate PPS to target table for ALS.<br>
+	</p>
+
+	<p>
+	Idle control can be set up with an external valve and / or the electronic throttle in any combination, to use the ETC for idle control, calibrate the 
+	"Idle control max ETC position" accordingly, the value set here is what the ETC target will be with commanded IAC duty = 100%.
+	So use IAC (idle) controller even if you don't have a dedicated IAC valve, this variable will command actuation.<br>
+	</p>
+
+	<p>
+	<img src="../images/etc/etc_settings.png" ALT="ETC settings"></img>
+	<br><br>
+	<B>New settings since 1.2.31-1.2.32 firmware:</b>
+	<br>
+	<ul>
+	<li><b>I max positive/negative effect (duty%):</B> Positive/negative absolute duty limits on total integral effect. Start conservative, if all other settings have been optimized they can be increased to increase the controller stiffness around target.
+	<li><b>D scaling</b>: Scaledown factor for D term effect when setpoint changes, prevents against D term "derivative kick". When in doubt, disable (0).
+	<li><b>Vbatt Compensation</b>: Percentage of theoretical Vbatt compensation applied against difference from center dutycycle (50%) in direction of change. Suggested default 94%.
+	</ul>
+	<br>
+	</p>
+	
+	<p>
+	<img src="../images/etc/throttletarget.png" ALT="Throttle target table"></img>
+	<br><br>
+	<b>IAC tricks in the ETC PPS=>TPS table is a bad idea</b>.
+	</p>
+	
+	<p>
+	<img src="../images/etc/etc_integral_action_curve.png" ALT="ETC Integral Scaling curve"></img>
+	<BR><br>
+	<b>ETC integral action window curve:</b>
+	<br><br>
+	When on target and getting a sudden target step up (or down), the I staying active could actually dim the control reaction.
+	This is <B>where the integral scaling curve can help</B>.
+	<BR>
+	Obviously, in the example, integral contribution (to actuator PWM action) is 0 when seriously off-target, so in that case control depends on P term and reference position:
+	Reasonably reference positions and PID P term needed.
+	</p><br>
+	
+	<P>A useful example as a lesson (how to make ETC tuning extremely difficult and frustrating: this actually happened)
+	<UL> 
+	<LI> Chosing a LARGE ETC valve (for the engine)
+	<LI> Not using a dedicated IAC valve
+	<LI> Using large injectors (relative to cyl displacement), with shitty response
+	<LI> Not reading ETC Help text, and as a result:
+	<LI> Instead of using IAC control and IAC DC "max effect", trying to set ETC PPS => throttle target table (with 5 bins from 500..1500 RPM, and 1 bin at 7000 RPM) so that engine behaves even if AC or coolant fan suddenly turns on.
+	 (this strategy is often used by less sophisticated controllers, but it's very limited and should not be used except as a last resort)
+	<LI> Not asking for professional <A HREF="../main/error_reporting.html">support</A>
+	  (by firing vemslog and a few sentences about the situation)
+	</UL>
+	They managed to tune (proper injectors were needed for perfect result), but it took several days (and quite a bit of frustration, most likely).
+	Would have been easier by some study and summarizing the situation (+ vemslog) so it's possible for experts to help.
+	<hr>
+	
+	<p>
+	<a name="BMW_S65_S85_ETC"><b>VEMS v3 ECU BMW S65/S85 CAN ETC Control</b></a>
+	</p>
+	<p>
+	<b>DISCLAIMER: The S65/S85 engine is a very complicated engine, the wiring and setup of CAN ETC/Idle control should only be attempted by VERY experienced installers, removing the stock management will break (or limit) functionality of the stock car (everything except the engine might no longer work).</b>
+	</p>
+	<p>
+	<b>Requirements:</b><br>
+	<ul> 
+	<li>Vems V3 ecu ordered with special CAN upgrade</li>
+	<li>Vems V3 firmware version 1.2.34 (or higher)</li>
+	<li>BMW S65/S85 engine</li>
+	</ul>
+	</p>
+
+	<p>
+	<b>Wiring:</b><br>
+	</p>
+	
+	
+	<p>
+	<table cellspacing=0 border=1>
+	<tr>	
+		<td align=center colspan=9><b>BMW S65/S85 ETC/Idle actuator connections to V3 controller</b></td>
+	</tr><tr>	
+		<td align=center><b>Function</b></td>
+		<td align=center><b>V3 Pin</b></td>
+		<td align=center><b>ETC actuator side pin</b></td>
+		<td align=center><b>ETC ecu side pin</b></td>
+		<td align=center><b>ETC wire color</b></td>
+		<td align=center><b>Idle actuator side pin</b></td>
+		<td align=center><b>Idle ecu side pin</b></td>
+		<td align=center><b>Idle wire color</b></td>
+		<td align=center><b>Notes</b></td>
+	</tr><tr>
+		
+		<td><b>CAN High</b></td>
+		<td>breakout CAN_H</td>
+		<td>X5392/6</td>
+		<td>X60005/20</td>
+		<td>Yellow/Black</td>
+		<td>X6939/2</td>
+		<td>X60005/21</td>
+		<td>Yellow/Black</td>
+		<td>ETC #2 connector X5393, Idle #2 connector X6938</td>
+	</tr><tr>
+		<td><b>CAN Low</b></td>
+		<td>breakout CAN_L</td>
+		<td>X5392/5</td>
+		<td>X60005/42</td>
+		<td>Yellow/Brown</td>
+		<td>X6939/1</td>
+		<td>X60005/43</td>
+		<td>Yellow/Brown</td>
+		<td>ETC #2 connector X5393, Idle #2 connector X6938</td>
+	</tr><tr>
+		<td><b>Safety Output</b></td>
+		<td>P259/X</td>
+		<td>X5392/1</td>
+		<td>X60005/17</td>
+		<td>Blue/Yellow</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>ETC #2 connector X5393/1, ecu side X60005/39 (Blue/Green)</td>
+	</tr><tr>
+		<td><b>TPS</b></td>
+		<td>EC36/1</td>
+		<td>X62521/3</td>
+		<td>X60005/37</td>
+		<td>Violet/White</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>ETC #2 TPS2 connect to v3 analog in, connector X62522/3, ecu side X60005/36 (Violet/Black)</td>
+	</tr><tr>	
+		<td><b>5v Supply</b></td>
+		<td>breakout 5v</td>
+		<td>X62521/6</td>
+		<td>X60005/14</td>
+		<td>Red/Violet</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>ETC #2 connector X62522/6, ecu side same as ETC #1</td>
+	</tr><tr>
+		<td><b>GND</b></td>
+		<td>EC36/26</td>
+		<td>X62521/5</td>
+		<td>X60005/38</td>
+		<td>Brown/Violet</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>ETC #2 connector X62522/5, ecu side same as ETC #1</td>
+	</table>
+	</p>
+	
+	
+	<p></p>
+	The CAN controlled ETC actuators are using a common safety output channel (P259/X) to control their enable lines (X5392/1 and X5393/1), this output is enabled when all sensor readings make sense.<br><br>
+	Connect the CAN bus lines of your v3 to the CAN_H and CAN_L of the ETC actuators (see table for pin numbers) and join this CAN bus with the CAN bus of the Idle actuators CAN_H and CAN_L, termination of 120ohm is inside the ecu.<br><br>
+	The S65/S85 electronic throttle system has 2 position sensors (one per bank), one is wired to the ECU's TPS input the other one (other bank) is wired to a spare analog input and configured as TPS2.
+	The pedal also has 2 sensors, which are both wired to spare analog inputs, and named PPS1 and PPS2, do not forget to wire up PPS sensor supply and GND. Some pedals are using internal HALL sensors (lowside only feedback), 
+	these pedals require a 2k7 pullup to 5v on both PPS1/PPS2 analog channels on v3 side.
+	In the case one of the 2 sensors has a higher resolution, this goes to the TPS and PPS1 for better control resolution.
+	</p>
+
+	<p>
+	<b>HW Setup:</b><br>
+	Select your safety relay channel, important control will be disabled without this channel filled.
+	Choose channel numbers for PPS1, PPS2 and TPS2
+	</p>
+
+	<p><b>Calibration:</b><br>
+	<ul>
+	<li>Start with your safety output (going to ETC enable lines) detached, so throttle motor driver is disabled.</li>
+	<li>Select ETC mode: "BMW S65/S85 CAN" and power cycle your ecu.</li>
+	<li>Fill all ETC/Idle target offsets and mults with zero (0.0).</li>
+	<li>Calibrate your TPS signal (manually moving the throttle of the bank in question) min (closed) to max (full open).</li>
+	<li>Calibrate the TPS2 calibration curve, (manually moving throttle of other bank) fill min (closed) voltage at TPS 1% 0, fill max (full open) voltage at TPS 1% 100 (last cell) interpolate in between.</li>
+	<li>Enter your min and max voltage of your PPS1 input (pedal up to fully pressed pedal).</li>
+	<li>Calibrate the PPS2 curve by slowly depressing the pedal and fill in the PPS2 voltage in each cell.</li>
+	<li>Select RPM RT reused as "CAN ETC #1 Pos", your RPM gauge will now show the selected variable; Calibrate the ETC#1 target offset (closed), fill with RPM value/10; Next move throttle to full position manually 
+	and fill ETC #1 target mult with (RPM/10) - offset (normally around 100.0%).</li>
+	<ul>
+	<li>If your RPM gauge shows 65535 for all selected position variables make sure your actuators are wired correctly and powered; This value indicates an communication problem between ecu and actuators.</li>
+	<li>If your RPM gauge shows 2047 for one (or more) of the selected position variables this indicates an error with the actuator itself, check wiring from position sensor to actuator.</li>
+	<li>If your RPM gauge shows 0 for all of the selected position variables this indicates an error in the communication between CAN module and v3 mainboard, e.g. module not present.</li>
+	</ul>
+	<li>Same procedure for but select RPM RT reused as "CAN ETC #2 Pos"; Calibrate the ETC #2 target offset and ETC #2 target mult.</li>
+	<li>Select RPM RT reused as "CAN IDLE #1 Pos"; Calibrate the IDLE #1 target offset (0.5-0.8%) and IDLE #1 target mult (100.0%).</li>
+	<li>Same procedure for second IDLE valve but select RPM RT reused as "CAN IDLE #2 Pos"; Calibrate the IDLE #2 target offset (0.5-0.8%) and IDLE #2 target mult (100.0%).</li>
+	<li>Disable Idle DC Max effect on target (0.0%) when using the stock idle valve(s).</li>
+	<li>Make sure your PPS to throttle target table is set, a somewhat progressive curve is recommended.</li>
+	<li>Select RPM RT reused as "RPM" after calibration.</li>
+	<li>Reconnect your safety output (going to ETC enable lines), throttle motor driver is now enabled.</li>
+	</ul>
+	</p>
+	
+	<p><b>Example default settings:</b>
+	</p>
+	
+	<p>
+	<img src="../images/etc/etc_settings_s65.png" ALT="ETC settings S65"></img>
+	</p>
+		
+	</font></body>
+</html>

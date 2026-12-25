@@ -1,0 +1,27 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p><br>
+		<b>Injector Outputs</b>
+	<p>
+	This screen will setup which output pins that relates to each injector group. 
+	The table will be traversed backwards, according to the <i>Injector Settings'</i>screen.
+	</p>
+
+	<p>
+	For each table entry, choose which injector outputs you want to fire. 
+	In most installs, only 1 output is choosen for each table entry as that
+	means 1 injector output is wired to 1 unique cylinder.
+	</p>
+
+	<p>
+	To properly setup sequential injection with <A HREF="v3_injector_angle.html">end-angle timing</A> (also requires cam sync) you need to set the corresponding injector for each
+	cylinder in the ignition table to get the proper relation to the cylinder TDC on the power stroke.<br>
+	Example:  If ignition output for cyl 1 is at the top row of the ignition table, make sure the cyl 1 fuel injector is also activated in the injector group at the top row of this table.
+	</p>
+
+	<p>
+	If you want to use injector outputs for other purposes than actual fuel injectors, then you must remember to assign those pins to unused injector groups.
+	</p>
+</font></BODY>
+</HTML>

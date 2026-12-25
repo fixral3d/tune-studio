@@ -1,0 +1,129 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="round_analog_menu.html"><b>Analog Menu</b></A> </p>
+		<p><b>Analog output</b><br>
+		The Round Unit can send Analog signal to other ECU-s or instruments.<br>
+		<br>
+		Relevant pins on the DSUB15 :<br><ul>
+			<li> dsub15pin1: Vout (Lambda output signal +) - configurable as either Narrow band, wideband 0-1v through to 0-5v; or 0-5V EGT output</li>
+			<li>dsub15pin9: Vout-gndref (voltage output signal) -. Remember to connect to GND or max 2..5V potential (with higher voltage on this pin, max output voltage on Vout will be limited)</li>
+</ul>
+<b>Configuration</b> - Vout modes of operation<br>
+
+Analog output / vout_conf setting determines the Vout mode of operation:
+    <ul>
+    <li>linear EGT output</li>
+    <li>NBO2 - nonlinear</li>
+    <li>old DIY-style WBO2 output (if you don't know about this, you don't need it)</li>
+    <li>wideband linear N Volt/lambda (note: the modes below allow higher resolution)</li>
+    <li>wideband high resolution linear outout (only lambda=0.68 .. 1.36 used, stretched to 0..5V)</li>
+    <li>wideband custom curve - the most powerful</li>
+	</ul>
+
+<b>Linear 0-5V EGT output</b><br>
+vout_conf=0<br>
+0V at -50C; 4mV/C, so 4.8V = 1150 C. Useful with a non-versatile ECU that can't accept the K-thermocouple signal directly. Eg. it allows head-temp measurement in an air-cooled engine with an ECU that does not support k-thermocouple signal directly<br>
+<br>
+<b>NBO2 nonlinear output</b><br>
+vout_conf=01<br>
+NB sensor simulator, LSM11 reference curve. This curve is mostly useful for old type NBO2 input equipped factory ECU-s only, since it has very low slope (=> hard to tune, prone to noise) at lambda=0.8 which is kind of unfortunate.<br>
+Only use it if the better wideband output modes are not practical for some reasons (factory ECU?).<br>
+It works with many factory ECU-s, but some might get confused by the lack of heater current, or the rate of output voltage change (the NBO2 sensor fluctuates quickly during stoich condition, which is slightly different than the wideband behavior. Stoich is not too special for wideband, while it is very special for an NBO2 sensor that can basically only sense stoich threshold).<br>
+NBO2 is the "factory default" setting (it seems to work with Link ECU when the Link is set up for TechEdge? lambda curve). But set (or verify) the vout_conf yourself when using vout.<br>
+<br>
+<b>Old DIY-style 0..5V output</b><br>
+vout_conf=02<br>
+If you don't know about this, you don't need it.<br>
+2.08V best power, 2.5V stoich. Higher is leaner. Lower is richer. (this is Ip based)<br>
+<br>
+<b>Wideband high resolution linear output</b><br>
+
+Note: round_2007-04-25 or newer firmware required for this mode<br>
+vout_conf=5 0..5V is<br>
+<ul><li>linear 0.68 .. 1.36 lambda</li>
+    <li>AFR 10-20 on gasoline</li></ul>
+Note: negative curve would make more sense (0V assigned to 1.36 lambda and 5V assigned to 0.68 lambda), but this same curve is also used by other systems, so we can call it traditional:<br>
+<p style="margin-left:45px">
+Volt&nbsp;&nbsp;&nbsp;&nbsp;lambda&nbsp;&nbsp;&nbsp;AFR gasoline<br>
+0,00&nbsp;&nbsp;&nbsp;0,68&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10<br>
+0,50&nbsp;&nbsp;&nbsp;0,75	 <br>
+1,00&nbsp;&nbsp;&nbsp;0,82	 <br>
+1,50&nbsp;&nbsp;&nbsp;0,95	 <br>
+2,00&nbsp;&nbsp;&nbsp;0,95	 <br>
+2,50&nbsp;&nbsp;&nbsp;1,02&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;15<br>
+3,00&nbsp;&nbsp;&nbsp;1,09	 <br>
+3,50&nbsp;&nbsp;&nbsp;1,16	 <br>
+4,00&nbsp;&nbsp;&nbsp;1,22	 <br>
+4,50&nbsp;&nbsp;&nbsp;1,29	 <br>
+5,00&nbsp;&nbsp;&nbsp;1,36&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20<br></p>
+
+<br>
+<b>Wideband custom curve</b> - the most versatile, allows any output voltage for any lambda or O2%<br>
+vout_conf=4 is the fully configurable lambda output. In this case, 17 points (lambda => voltage) determine the output curve. Interpolation is applied between points.<br>
+Even very sharp curves possible near 1.0 lambda, for custom (nonlinear) NBO2 output.<br>
+
+<!--nocomment
+<img src="../images/round/analog_output_curve.png"></img><br>
+nocomment-->
+
+
+
+
+
+<br>
+Any special curves can be set in this mode, eg:<br>
+
+    <ul>
+	<li> Autronic standard, 0-1v= AFR10-30</li>
+	<ul>
+         <li>using the near 0V part of the curve is very unfortunate (much better is 0V = error or unknown)</li>
+          <li>10 AFR (0.68 lambda) minimum is a bit unfortunate as well</li>
+		  </ul>
+		  </ul>
+
+For MegaSquirt users it may be easiest to chose Innovate LC-1 custom curve:<br>
+<p style="margin-left:45px">
+Volt&nbsp;&nbsp;&nbsp;&nbsp;lambda&nbsp;&nbsp;&nbsp;AFR gasoline<br>
+0,00&nbsp;&nbsp;&nbsp;0,5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7.35<br>
+2,50&nbsp;&nbsp;&nbsp;1,0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14.70<br>
+5,00&nbsp;&nbsp;&nbsp;1,5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;22.05<br></p>
+
+<b>Wideband linear N Volt/lambda</b><br>
+
+Note: the "Wideband high resolution linear output" mode has better resolution in the lambda range that is most interesting for most applications. This has better fail-mode (the ECU does not try to lean out when seeing 0V !). You need the custom mode to get the best of both.<br>
+
+vout_conf set to 32 or higher (51, 102 or 153 for 1V/lambda, 2V/lambda or 3V/lambda, respectively). Other values, like 154 also work, this can be used for finetuning with the logger or receiving system.<br>
+
+Useful with ECU-s that has no embedded WBO2 controller, but can accept linear WBO2 signal! Also useful if the other ECU has real WBO2 input but you don't want to use 2 WBO2 sensor.<br>
+
+This was tried with 3V/lambda wired in (connected to a motec).<br>
+
+0V (well, say < 0.2V) used for unknown (eg. sensor not heated yet)<br>
+
+	<ul>
+         <li> vout_conf=51 1V / lambda 0.65v@lambda=0.65, 1.5v@Lambda=1.5</li>
+		 <ul>
+         <li>use just when this is the only choice; or when viewing with a handheld DVM</li>
+         </ul>
+    </ul>
+	<ul>
+         <li> vout_conf=153 in MegaTune (but you can finetune with DVM or readings from the connected device) 3V / lambda was successfully tried with motec input. The input curve in Motec can be configured (allows 0..5V input range);</li>
+         <ul>
+		 <li>o 0.8 lambda => 2.4V obviously</li>
+         <li>o 1.0 lambda => 3.0V obviously</li>
+         <li>o for the curious TerminalProgram user: (Man)mttg13mttc99(mcs) to set vout_conf (position 0x13) to value 0x99(=153) manually</li>
+		 </ul>
+	 </ul>
+	<ul>
+         <li> not recommended (proportionally higher vout_conf):</li>
+		 <ul>
+          <li>o 4V / lambda : maximum practical (max 1.25 lambda limited by output range)</li>
+</ul></ul>
+<b>Vout filter frequency</b><br>
+
+Vout is an analog signal, it is updated whenever new measurement is available. Time-constant is appr 60msec (theoretical limit is appr 1 update/15 msec, but the sensors are not this fast anyway)<br>
+		</p>
+
+	</font></BODY>
+</HTML>

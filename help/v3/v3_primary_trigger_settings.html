@@ -1,0 +1,133 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p><br>
+		<b>Primary trigger settings<br></b>
+
+		<p><b>Trigger Edge</b><br>
+		Always rising for VR type sensors, typically falling for Hall sensors. 
+		<br><br><b>Changes to Trigger Edge, when burned to ecu, are applied on next ecu powerup; make sure to power cycle the ecu for changes to take effect.</b></p>
+
+		<p><b>Trigger Type</b><br>
+		Coil-type is for all trigger setups without missing tooth.</p>
+
+		<p><b>Missing Tooth Type</b><br>
+		Set how many missing teeth you have on your trigger wheel in one crank rotation.    
+		</p>
+
+		<p><b>Special Trigger Type</b><br>
+		<ul>
+		<li>Lancia Cosworth
+		<li>Fiat Stilo, Subaru
+		<li>Audi Divby3 : for 135 teeth on the flywheel, divides total tooth count by 3 to handle the large teeth count.
+		<li>Audi Divby2 : For other Audi type trigger wheels not evenly divisible by 3
+		</ul>
+		</p>
+
+		<p><b>TDC After The Trigger</b><br>
+		Number of crankdegrees from the trigger tooth to TDC.
+		This is where you calibrate the ignition angle using your strobe light.
+		Recommended range between 60 and 80 degrees; Absolute minimum minimum 40 degree, some motorbikes needs ~10degree for cranking </p>
+
+        <p><b>Number Of Teeth On Wheel</b> and <b>Number Of Teeth Of Full Engine Cycle</b><br>        
+        If your firmware version is</b> 
+        <ul>
+        <li> <b>&gt;= 1.1.90</b>
+            <ul>
+            <li>For <i>Trigger Type</i> = <b><u>Missing-tooth</u></b>, <b>Number Of Teeth On Wheel</b> is enabled: the number of actual teeth on your trigger wheel<br/>
+            <i>Example: 58 teeth for a 60-2 wheel.</i>
+            <li>For <i>Trigger Type</i> = <b><u>Coil-type</u></b>, the <b>Number Of Teeth Of Full Engine Cycle</b> textbox is enabled: the number of primtrig pulses (divided by divider if divider is enabled) between secondary trigger pulses (usually the number of crankwheel teeth * 2)<br>
+            </ul>
+        <li> <b>&lt; 1.1.90</b> you see only <i>Number Of Teeth On Wheel</i><br>           
+            In case of
+            <ul>
+                <li><b>Missingtooth:</b> number of actual teeth on your trigger wheel<br>
+                <i>Example: 58 teeth for a 60-2 wheel.</i>
+                <li><b>Coil-type:</b> number of teeth of full engine cycle (2 * number of actual teeth on your trigger wheel)
+            </ul>            
+		</ul>
+		</p>
+
+		<p><b>First Trigger Tooth</b><br>
+		This determines what tooth to start counting <i>TDC After The Trigger</i> from.
+		This can never be larger than <i>Next Trigger Tooth</i> - 1. 
+		The first actual tooth after the missing one(s) has index 0. If TDC after the trigger is outside of recommended range, adjust trigger tooth.
+
+		<p><b>Next Trigger Tooth</b><br> 
+		Enter the number of teeth between cylinder events.<br>
+		Example: On a 4 cyl 4-stroke engine with 60-2 wheel, this value would be: total_teeth (actual+missing) / number_of_cyl = (2 * 60) / 4 = 30.<br>
+		<b>Remember to set the <i>tooth reference table</i>! </b></p>
+
+		<p><b>Angular Width Of Tooth</b><br> Actual angle between two teeth on the wheel.</p>
+		<p><b>Example of angular width of tooth</b>
+		<ul>
+			<li>60-2 the toothwidth is 360/60=6 degrees
+			<li>18-1 where a tooth is 360/18=20 degrees
+			<li>36-1 where a tooth is 360/36=10 degrees
+			<li>10+1 (5 crank+1 cam) where a tooth is 360/5=72 degrees
+			<li>24+1 (12 crank+1 cam) where a tooth is 360/12=30 degrees
+			<li>Audi 270+1 (135+1 crank+1 cam) divby3 where a tooth is 360/45=8 degrees
+		</ul>
+		Generally value should be 360/(Number of teeth per crank rotation (+1 or 2 if missingtooth))
+		</p>
+
+		<!-- Seems this variable in nolonger available and instead a fixed maximum period is used - DB
+		<p><b>Crank Min. Period</b><br> Only used for coil-type as a simple filter. 
+		This parameter is the shortest time allowed between trigger teeth.
+		It lowers the risk of false triggering, especially on low count trigger wheels.</p>
+		-->
+		<p><b>Delayed reenable filtering</b><br>
+		The simple filter is mostly used for coil-type trigger, do not use with missing-tooth triggers. It disables triggering for the first half of the
+		trigger period to avoid noise problems.</p>
+		
+		<p><b>RPM filter, cam based trigger</b><br> Applies filtering on RPM reading by 3 periods, this helps when triggering from CAM which might suffer from unstable period from belt slap/chain rattle. 
+		Recommended on Nissan Triggers.</p>
+	
+		<p><b>Advanced Filtering</b><br>
+		This is only for missing-tooth, you can specify the relative time
+		difference allowed for a normal tooth and the missing tooth.  </p>
+		
+		<p>RPM can change relatively much during 30 degrees (12 cranktooth) during cranking, 
+		especially with a high compression engine. Not an issue with 60-2. 
+		We had to enable multitooth advanced filter on a home-grinded 12-1 (made from 12 tooth) VR trigger to crank. 
+		Otherwise the normal toothtimes (as shown by external triggerlog analysis) were sometimes x1.59 or even x1.62 of previous tooth, 
+		therefore misdetected as missing tooth by the normal 150% threshold -> no start. 
+		175% threshold seems to work: missing tooth was between x2.02 to x2.31. </p>
+
+		<p>These are the settings for the advanced filter:<br>
+		<ul>
+			<li><b>Tooth Normal Relative min %</b> : Minimum % compared to last tooth time to consider as normal tooth, not missing.
+			<li><b>Tooth Normal Relative max %</b> : Maximum % compared to last tooth time to consider as normal tooth, not missing.
+			<li><b>Tooth Missing Relative min %</b> : Minimum % compared to last tooth time to consider as a missing tooth.
+			<li><b>Tooth Missing Relative max %</b> : Maximum % compared to last tooth time to consider as a missing tooth.
+		</ul>
+
+		<p><b>Example of advanced filter settings</b><br>
+		x-1 trigger, Normal=25..169%, missing=169..288%<br>
+		x-2 trigger, Normal=25..175%, missing=200..413%<br>
+		</p>
+
+		<p><b>For 12-1 missing tooth wheel</b> "advanced missing tooth filter=enabled" with normal_tooth_max=175 
+		and missing_tooth_min=175 recommended. (especially if it does not start with cranking, and trigger wheel errors occur. 
+		Try triggerlog during cranking).
+		</p>
+		<p>
+		Explanation: 
+		RPM can change relatively much during 30 degrees (12 cranktooth) during cranking, especially with a high compression engine.
+		</p>
+		
+		<p><b>Special extra pulse trigger:</b>
+		This needs to be used on engines which instead of a missing tooth, have an extra tooth to sync; Best known are Honda F20/K20 engines.
+		</p>
+				
+		<p><b>Hall dirac filtering:</b>
+		In some installation with Hall sensors there can occasionally exist very small noise pulses (like dirac pulses).
+		Use only for problematic, noisy low toothcount Hall sensor with max 24 teeth AND trigger signal stays minimum 10 crankdegrees after chosen edge.
+		It is not recommended anyway, unless it is really needed.<br>
+		<b>Must not be set for VR trigger at all.</b><br><br>
+		</p>
+		<p>
+		For other special triggers use the configlets below this dialog.
+		</p>
+	</font></BODY>
+</HTML>

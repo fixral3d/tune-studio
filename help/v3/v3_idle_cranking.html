@@ -1,0 +1,30 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_idle_control_menu.html"><b>Idle Control Settings</b></A> </p><br>
+		<p><b>Idle Cranking / Reference Curve</b><br></p>
+		
+		
+		<p>
+		To get any control over the IAC you will need to define both the Cranking Positions and the Reference Curve first! 
+		</p>
+		
+		<p><b>Position at -40 deg C</b><br>
+		IAC postion during cranking at -40 deg C
+		</p>
+		
+		<p><b>Position at 77 deg C</b><br>
+		IAC postion during cranking at 77 deg C
+		</p>
+
+		<p><b>Recommended calibration procedure:</b></p>
+		<p>
+		The direct control method (open loop) is preferrable when setting the baseline reference values.
+	    </p>
+		<p>
+		We therefore allow the engine to run stable (without rpm fluctuation) without Idle PID enabled first (P = I = D = 0) when setting up the reference table.
+		That way the ECU directly uses the values in these tables to set the IAC valve duty cycle (open loop). <br><br>
+		After the open loop tuning has been completed over several cold to warm cycles (adjusting the reference values in each cell as the engine warms up), PID controller can be enabled if desired.
+		</p>
+	</body>
+</html>

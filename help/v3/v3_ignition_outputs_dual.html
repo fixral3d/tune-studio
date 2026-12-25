@@ -1,0 +1,27 @@
+<HTML>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p><br>
+		<b>Ignition outputs dual<br></b>
+
+		<p>
+		The ignition outputs can be set here.<br>
+		The firing order depends on the trigger reference tooth table for example:<br>
+
+		ref tooth:0,3,2,1<br>
+		the ignition output 0 has a reference tooth = 0,<br>
+		the ignition output 1 has a reference tooth = 3....<br>
+
+		Unlike the normal ignition output table, you choose pairs of
+		outputs that fire on the same ignition event to create a
+		"virtual wasted spark" using regular coils, one on each spark
+		plug, instead of real wasted spark coils.
+	      	</p>
+
+		<p>
+		This is useful on engines where you have a missing-tooth
+		trigger and no cam sync signal, it enables you to use
+		individual coils per cylinder without using a cam sync sensor.
+		</p>
+	</font></BODY>
+</HTML>

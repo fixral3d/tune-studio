@@ -1,0 +1,4 @@
+#default setting for 400 kPa sensors
+
+analin_cal=37
+analin_offset=04

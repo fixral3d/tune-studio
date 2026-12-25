@@ -1,0 +1,102 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+		<p><b>ECU calibration</b><br>
+
+	      	<ul>
+	<li><b>Safety mode</b>
+	<ul>
+		<li> Safe-mode is to <b>prevent accident fuel-flooding of cylinders</b> (blow of ign-fuses, etc...) in certain cases when user forgets to unplug injectors during firmware upload.
+		<LI> When does firmware enter safe mode? From firmware version 1.1.83 the Injector and ignition outputs are disabled by default right after firmware upload, until they are <b>enabled by</b>
+		<li>either:
+		<ul>
+			<li>a special firmware-version dependent configuration word (named <u>prohibit, 2 bytes</u>) <b>re-enables</b> it
+			<li>naturally, after firmware upgrade, this word will be wrong, and need to be set. <B>VemsTune sets correct value automatically after upload of full (.vemscfg) config</B> (to leave "safe-mode")
+		</ul>
+		<li><b>or</b> if you use Anti-theft iButton(from fw 1.1.84), <b>enabled by touching on the configured iButton</b>:
+		<ul>
+			<li>Enable iButton anti-theft
+			<li>And set the prohibit/iButton low byte, and prohibit/iButton high byte
+			<li>For example : iButton serial code(6 byte hexadecimal format): 000000FBC52B <IMG SRC="../images/DS1990A_serialnr_fair_use.png" ALT="DS1990A serialnr" >
+			<ul>
+				<li>prohibit/iButton high byte = <B>C5</B> hexadecimal -> <B>197</B> (in the example)
+				<li>prohibit/iButton low byte = <B>2B</B> hexadecimal -> <B>43</B> (in the example, last byte of the iButton serial code)
+				<li>prohibit/iButton2 (high and low byte) is very similar: touching a second iButton (matching this code) activates page-B (config and tables).
+				Important: Input-based configswitch, when enabled, actually overrides the page A/B choice made by iButton, so select "disabled" or "Ibutton" for configswitch (not "MCP..." ) there.
+				Normally Page-A would be wallet-mode and Page-B selected by second iButton would be high-power mode for the owner.
+			</ul>
+			<li>iButton ADC keepalive: to keep the ECU operating (not going into safe mode) at sudden unintentional reboot (because of contact problem or anything):
+			<ul>
+				<li> depends on "keepalive" special hardware (on the mainboard)
+				<li> it keeps the ECU enabled (prevent safe-mode) if rebooted within a few seconds ( within approximately 3-8 sec) after power-off.
+				<li> but after reboot, page-A will be active, even if page-B was originally selected by second iButton
+			</ul>
+		</ul>
+		<li>Needless to say, <B>do NOT touch on I-button, before correct config is uploaded</B> (only after reboot, and preferrably review)
+		<LI>The above (I-button touchon when using I-button, config-upload otherwise) is the correct method and should be enough to leave safe-mode. Writing 190, 239 (into prohibit high,low bytes respectively means bypassing this nice safety feature!!!) is counterrecommended, only left as a  last-chance, with that, installer really must disconnect injectors, ign-coils, etc... before firmware upload like in the old days (or possibly get cylinders filled with fuel when forgotten), <A HREF="http://www.vems.hu/wiki/index.php?page=SafetyMode">More info here</A> but don't do that.
+	</ul>
+
+	<li><b>Factory Calibration for WBO2</b>
+	<ul>
+		<li>These values are supplied with your ECU.
+	</ul>
+	<li><b>Wideband Sensor Free Air Calibration</b>
+	<ul>
+        <li>Before sensor is calibrated (or heated up for any reason), read <A HREF="v3_wideband_settings.html">Wideband settings</A>:
+		<li>This is calibrated using the <i>WBO2 Calibration</i> dialog.
+	</ul>
+	<li><b>TPS Settings</b><br>
+	<ul>
+		<li>This is calibrated using the <i>TPS Calibration</i> dialog, and can be altered manually here.
+	</ul>
+	<li><b>MAP Sensor Range (slope)</b>
+	<ul>
+		<li>These are the recommended ranges for the standard MAP sensors.
+	      	<ul>
+			<li>115 : 104 kPa
+			<li>250 : 250 kPa
+			<li>300 : 304 kPa
+			<li>400 : 414 kPa
+			<li>700 : set "MAP range unit"> 510 and MAP range=778 kPa (=390 kPa in old VT where max is 510)  
+		</ul>
+		<li>It is recommended to use the offset (which can be positive or negative) to calibrate the sensors to 
+		show the actual barometric pressure at your location. This information can be found at <a href="http://weatherandtime.com/">www.weatherandtime.com</a>.
+		Average barometric pressure is 101 (101.3) kPa at see level,
+		and declines 11.7kPa the first 1000m (airdensity * gravitationalacceleration * height = 1.2 * 9.81 * 1000 = 11772 but airdensity depends on temperature also).
+		If no actual <A HREF="http://en.wikipedia.org/wiki/Atmospheric_pressure">barometric pressure</A> data available, rough numbers: 101 kPa(see level), 90 kPa (1000m altitude), 80 kPa (2000m altitude), 70kPa (3000m altitude), 61kPa (4000m altitude)...
+		Calibrations in general should be done BEFORE engine tuning. Changing calibration values afterwards usually have negative effect (fuel, spark, air, ...).
+	</ul>
+	<li><b>MAP Range Unit</b><br>
+		<ul>
+		<li>This is set to '2' for all standard MAP sensors. Other settings is for custom sensors.
+	</ul>
+	<li><b>Table kPa Unit</b><br>
+	<ul>
+		<li>This is usually set to '2' for standard MAP sensors.
+	</ul>
+	<li><b>MAP Filter</b><br>
+	<ul>
+		<li>This function smooths out the MAP sensor signal. Good starting values are :
+		<ul>
+			<li>4 cyl : Triggers num = 1, MAP samples = 15
+			<li>6 cyl : Triggers num = 2, MAP samples = 10
+		</ul>
+	</ul>
+	<li><b>Battery Calibration</b><br>
+	<ul>
+		<li>Use a volt meter at the ECU to measure the exact voltage, the recommended setting is near 192.
+	</ul>
+	<li><b>EGT Sensor Calibration</b><br>
+	<ul>
+		<li>This value is supplied with your ECU.
+	</ul>
+	<li><b>Temperature Sensors Curve Source</b><br>
+	<ul>
+		<li>Choose if you want to use the flash table uploaded with the firmware, or if you want to use the 17 point curve.
+	</ul>
+</ul>
+	</font>
+	</body>
+
+</html>

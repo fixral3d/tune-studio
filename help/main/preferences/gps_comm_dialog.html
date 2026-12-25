@@ -1,0 +1,45 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<HTML>
+<head>
+<title>GPS Communication Dialog</title>
+</head>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="../preferences_menu.html"><b>Preferences menu</b></A> </p>
+		<p><font size="+1"><b>How to set up GPS</b></font>
+		<ol>
+			<li>Open <b>Preferences >> GPS Communication</b> dialog</li>	
+			<li>Enable GPS if it is disabled</li>
+			<li>Select COM port and baudrate <i>(usually it is 4800)</i> if you know the exact settings and press on <b>Test</b> button <b>OR</b></li>
+			<li>click on <b>Detect</b> button to let VemsTune detect the port and baudrate (this may take a while)</li>
+		</ol>
+		</p>
+		<p style="margin-left:45px;">If everything is fine, you should see your current position (like on this dialog)<br><br>
+		<img src="../../images/gps_settings_dialog.png"></p>
+	
+		<p>
+		<ol start="5">
+		<li>Click on <b>Save</b> to save settings and close dialog, or <b>Close</b> to close window without saving</li>
+		</ol></p>
+
+	<HR><B>Expert examples (ini change)</B>
+<BR>
+	<B>VemsTune can show Knots instead of Km/h (unit used on boats and airplanes, 1 Knot = 1.852 Km/h )</B>
+<UL>
+<LI>In file VT_install_dir/config/include/section-gpsdata.ini around line 23 change
+<LI>gpsSpeed =   { rawKnots / 10 * 1.852 }
+<LI>to
+<LI>gpsSpeed =   { rawKnots / 10  }
+</UL>
+<BR>
+
+<B>VemsTune calculates consumption in L/Knot (from GPS Speed, not roadspeed) :</B>
+<UL>
+<LI>In file VT_install_dir/config/vemsTune-v3-1.2.23.ini  around line 2230 change
+<LI>l_100km_temp  = { roadSpeed ? (lphr * 100.0 / roadSpeed) : 255.0 }
+<LI>to
+<LI>l_100km_temp  = { gpsSpeed ? (lphr / gpsSpeed ) : 255.0 }
+</UL>
+</font>
+	</BODY>
+</HTML>

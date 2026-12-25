@@ -1,0 +1,50 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_base_setup_menu.html"><b>Base setup menu</b></A> </p>
+
+		<p><b>Edge(s) For Sensor</b><br>
+			The setting is typically "rising". "Both edges" results in (2x) higher reading but only works with very precise signal with exactly 50% duty (not needed for any known setup; might be dropped in future)
+		</p>
+		
+		<p><b>"Sensor signal min length" (speed_min_time, 64 usec resolution)</b><br>
+		    0: disables filtering. NonZero: pulses closer than this (64-16320 usec) are dropped (considered noise). 
+		</p>
+		<p><b>Speed Sensor Calibration</b><br>
+			Enter the frequency of your sensor at 100 km/h (or 100 mph if mph reading is desired).
+			0: disable speed input (after reenable+burn: reboot ECU to start sensing).
+		</p>
+		
+		<p><b>Speed Sensor divider</b><br>
+			Divide the sensor frequency by this value.
+		</p>
+		
+		<p><b>Example:</b><br>
+			Edge(s) For Sensor = rising<br>
+			k = number of wheel sensor pulses per rotation<br>
+			f = frequency of the sensor<br>
+			d = wheel diameter<br>
+			v = velocity of the car<br>
+			<br>
+			d*pi*f/k = v<br>
+			f = k*v/(d*pi)<br>
+			<br>
+			v= 100km/h = 27.77m/s  (alternatively for 100 mph: 44.7 m/s)<br>
+			d= 0.6m<br>
+			k= 10<br>
+			f=147.3Hz<br>
+			then frequency of your sensor at 100 km/h = 147Hz<br>
+		</p>
+		
+		<P>
+		<B>Second wheelspeed sensor calibration</B> = 1 is special: wheelspeed2 pulses will be used for sectrig position measurement. Useful for subaru 4 trigger system. <B>DO NOT configure 2nd wheelspeed sensor calibration = 1 if not having 4th trigger sensor.</B>
+		Value=0 to disable, or actual calibration (2-255) if using 2nd wheelspeed input as wheelspeed input (frequency measurement). 
+		
+		<p><b>Gear Detection Settings</b> (based on first speed sensor)<br>
+		Enter your speed for each gear at 5000 rpm.<br>
+		If Shiftcut input is chosen for drum position sensor, each gear is defined by voltage for each gear, and shift cut thresholds is based on the difference from these voltages. The table for this is found under Motorsports menu.
+		</p>
+
+	</font></body>
+
+</html>

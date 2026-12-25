@@ -1,0 +1,44 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_starting_idle_menu.html"><b>Starting / Idle menu</b></A> </p><br>
+		<p><b>Priming, Cranking Afterstart Setup</b><br>
+
+		<p><b>Primepulse</b><br>
+		To help cold starts the ECU can pulse
+		the injectors once when it starts up
+		before the engine is running. You can
+		adjust how many % of that pulse
+		will be applied on a warm engine
+		(usually very low or none).
+		</p>
+
+		<p><b>Cranking</b><br>
+		Below the <i>Cranking Threshold</i> the
+		engine will run with a fixed <i>Crank
+			Advance</i> and fixed <i>Crank VE</i>
+		value for the fuel calculation.<br> It is important
+		to use the calculated req fuel value if you want to
+		be able to use the same default cranking tables for
+		different fuels on other engine setups with
+		different fuel injectors and cylinder volume.
+		</p>
+		<p>
+		<b>Flood clear</b><br>
+		Below cranking threshold and TPS > 70% enables flood clear mode, injector Pulsewidth = 0 in this situation, very helpfull to clear the engine of excess fuel when flooded.
+		</p>
+
+		<p><b>Afterstart</b><br>
+		When starting a cold engine you usually
+		need a longer afterstart enrichment than
+		on a warmer engine. Adjust the number of
+		engine cycles required here.
+		</p>
+
+		<p><b>Warmup Scaling</b><br>
+		If there is no need for 100% of the
+		warmup enrichment at higher engine loads
+		you can decrease them here. 
+	       	</p>
+	</font></body>
+</html>

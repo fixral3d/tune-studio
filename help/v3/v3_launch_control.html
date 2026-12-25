@@ -1,0 +1,77 @@
+<html>
+	<BODY bgcolor="#FCFCFC" text="#222">
+	<font face="Arial">
+		<p>Subpage of <A HREF="v3_motorsport_menu.html"><b>Motorsport menu</b></A> 
+		</p>
+		
+		<p><b>Launch control</b><br>
+		</p>
+		
+		<p>
+		The launch control function can be used in several modes which will be outlined below, its main task is to be able to create a consistent starting rpm and/or boost level when leaving the starting line during motorsport applications; 
+		it can also optionally provide off starting line, traction like control to facilitate the most effective take off traction.
+		</p>
+		
+		<p>
+		Depening on the ecu firmware type (either wheelspeed or ps2) there are different modes of operation:
+		<ul>
+		<li><b>wheelspeed launchcontrol (speed based)</b>
+		<ul>
+		<li><b>speedbase control disabled</b>: launch function activates when switch active, limit rpm by launch control max rpm (using sparkcut), over rpm enrich retard margin (slope) retard/enrich; deactivate launch function when switch deactivated</li>
+		<li><b>speedbase control enabled</b>: launch function activates when switch active, limit rpm by launch control max rpm (using sparkcut), over rpm enrich retard margin (slope) retard/enrich; when wheelspeed (selected sensor) goes over first speed bin
+		retard and enrich deativate, rpm limit is interpolated from table (based on wheelspeed), limited using sparkcut; launch function is deactived if wheelspeed goes over highest bin in table or after 15 seconds after switch input deactivation.</li>
+		</ul>
+		</li>
+		<li><b>ps2 launchcontrol (time based)</b>
+		<ul>
+		<li><b>timebase control disabled</b>: launch function activates when switch active, limit rpm by launch control max rpm (using sparkcut), over rpm enrich retard margin (slope) retard/enrich; deactivate launch function when switch deactivated</li>
+		<li><b>timebase control enabled</b>: launch function activates when switch active, limit rpm by launch control max rpm (using sparkcut), over rpm enrich retard margin (slope) retard/enrich; when input is deactivated retard and enrich deativate, 
+		launchtime starts to run, rpm limit is interpolated from table (based on time since deactivate), limited using sparkcut; launch function is deactived if launchtime goes over highest bin in table or after 15 seconds after switch input deactivation.</li>
+		</ul>
+		</li>
+		</ul>
+		</p>
+
+		<p>
+		<b>Launch settings:</b><br>
+		</p>
+		
+		<p>
+		<img src="../images/launch_settings.png"></img>
+		</p>
+		
+		<p>
+		<b>Input Channel</b>: Select what input channel you have wired your button to. Remember to use input with pullup to 5V<br>
+		<b>LaunchTime count up on deact of</b>: This launchtime variable is used for miscout launchtime condition and anytrim and separate from the ps2 only lauchtime curve index and available in both firmwares.Select when you want LaunchTime counter to start counting, on Launch input or Launch function deactivation. <br>
+		<b>Max RPM</b>:	This is base control RPM, the actual revlimit will start from this RPM, and end at RPM+Range<br>
+		The base RPM can be incremented using anytrim control, for more details see  <A HREF="v3_anytrim_control.html">anytrim control</a>.<br>
+		<b>Control Range</b>: This is the control range for rev limiter, recommended: 300 RPM<br>
+
+		<img src="../images/launch_revlimit.png"></img>
+		
+		<hr></hr>
+		
+		<b>Fuel Enrichment</b>: Maximum amount of added fuel<br>
+		<b>Ignition Retard</b>: Maximum ignition retard, Can also be limited by <i>Ignition Settings - Retard Clamp</i><br>
+		<b>Enrich/Retard RPM Margin</b>: Enrichment + Retard will activate from Max RPM - this margin.<br>
+		
+		<img src="../images/launch_margin.png"></img>
+		
+		<hr></hr>
+		
+		<b>Start boost decrease</b>: Start decreasing Enrichment + Retard at this pressure.<br>
+		<b>Range for boost decrease</b>: Softly remove Enrichment+Retard from boost decrease pressure with this margin.<br>
+
+		<img src="../images/launch_boost.png"></img>
+		
+		<hr></hr>
+
+		<b>Output Settings</b>: Enable here and choose your output from <i>Output Channels</i> dialog.<br>
+		<b>Disable Launch curve</b>: There is a curve available to slowly ramp up revlimit rpm over time or speed, select Disable here to use normal launch behaviour.<br>
+		for more information please check:
+		 <A HREF="v3_launch_curve.html">Launch curve</A><br> 
+		<i>note: if have Speed signal, always use curve mode at least static mode (all speed bins 255, all RPM bins your configured Max RPM)
+		
+		</p>
+	</font></body>
+</html>
