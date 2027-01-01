@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://extreme-tuner.vercel.app/" />
+    <title>Extreme Tuner taşındı</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a0a0c; color: #eee; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+      a { color: #ff5a4d; }
+    </style>
+    <noscript><meta http-equiv="refresh" content="0; url=https://extreme-tuner.vercel.app/" /></noscript>
+    <script>
+      // The program moved. What this browser stored here (cockpit, presets, locks) is left alone.
+      (async () => {
+        try {
+          // the worker of the program that used to live here; pages still open keep theirs until they are closed
+          const here = new URL('/tune-studio/', location.origin).href;
+          for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope === here) await r.unregister();
+        } catch {
+          /* no workers here */
+        }
+        location.replace('https://extreme-tuner.vercel.app/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Extreme Tuner taşındı: <a href="https://extreme-tuner.vercel.app/">extreme-tuner.vercel.app</a></p>
+  </body>
+</html>
